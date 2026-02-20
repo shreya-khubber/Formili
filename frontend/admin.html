@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Admin</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Admin tabs ── */
+    .admin-tab-nav {
+      display: flex; gap: 2px; margin-bottom: 28px;
+      border-bottom: var(--border); padding-bottom: 0;
+    }
+    .admin-tab-btn {
+      padding: 8px 16px; border: none; background: none; cursor: pointer;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--gray-400);
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.1s, border-color 0.1s;
+    }
+    .admin-tab-btn:hover { color: var(--black); }
+    .admin-tab-btn.active { color: var(--black); border-bottom-color: var(--accent); }
+    .admin-tab-panel { display: none; }
+    .admin-tab-panel.active { display: block; }
+
+    /* ── Audit log ── */
+    .audit-filters {
+      display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;
+    }
+    .audit-filters select, .audit-filters input[type="text"] {
+      padding: 6px 10px; font-size: 12px; border: var(--border);
+      border-radius: var(--radius); font-family: var(--font-mono);
+      color: var(--gray-800); background: var(--white); outline: none;
+    }
+    .audit-filters select:focus, .audit-filters input:focus { border-color: var(--accent); }
+    .audit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .audit-table th {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400);
+      text-align: left; padding: 8px 12px; border-bottom: var(--border);
+      background: var(--gray-25); white-space: nowrap;
+    }
+    .audit-table td { padding: 10px 12px; border-bottom: 1px solid var(--gray-50); vertical-align: middle; }
+    .audit-table tr:hover td { background: var(--gray-25); }
+    .audit-table tr:last-child td { border-bottom: none; }
+    .audit-ts { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); white-space: nowrap; }
+    .audit-user { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .audit-avatar {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--black);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 600; color: var(--white);
+    }
+    .audit-action-badge {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px;
+      border-radius: 3px; white-space: nowrap;
+    }
+    .badge-updated { background: var(--accent-light); color: var(--accent); }
+    .badge-created { background: #dcfce7; color: #16a34a; }
+    .badge-uploaded { background: #fef3c7; color: #d97706; }
+    .badge-accepted { background: #dcfce7; color: #16a34a; }
+    .badge-rejected { background: #fee2e2; color: #dc2626; }
+    .badge-deleted  { background: #fee2e2; color: #dc2626; }
+    .badge-invited  { background: #f3e8ff; color: #7c3aed; }
+    .audit-field { font-family: var(--font-mono); font-size: 11px; color: var(--gray-600); }
+    .audit-change { font-size: 11px; color: var(--gray-800); max-width: 260px; }
+    .audit-change .old { color: var(--gray-400); text-decoration: line-through; margin-right: 6px; }
+    .audit-change .new { color: var(--black); }
+    .audit-source { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); }
+    .audit-empty { padding: 40px; text-align: center; color: var(--gray-400); font-size: 13px; }
+
+    /* ── Team table ── */
+    .member-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .member-table th {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400);
+      text-align: left; padding: 8px 16px; border-bottom: var(--border);
+      background: var(--gray-25);
+    }
+    .member-table td { padding: 12px 16px; border-bottom: 1px solid var(--gray-50); vertical-align: middle; }
+    .member-table tr:last-child td { border-bottom: none; }
+    .member-table tr:hover td { background: var(--gray-25); }
+    .member-info { display: flex; align-items: center; gap: 10px; }
+    .member-avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--black);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--white);
+    }
+    .member-email { font-size: 13px; font-weight: 500; color: var(--black); }
+    .member-joined { font-size: 11px; color: var(--gray-400); margin-top: 1px; font-family: var(--font-mono); }
+    .role-select {
+      font-family: var(--font-mono); font-size: 11px; border: var(--border);
+      border-radius: var(--radius); padding: 3px 6px; background: var(--white);
+      color: var(--gray-800); cursor: pointer; outline: none;
+    }
+    .role-select:focus { border-color: var(--accent); }
+    .api-toggle-label {
+      display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+    }
+    .last-active { font-family: var(--font-mono); font-size: 11px; color: var(--gray-400); }
+    .remove-member-btn {
+      font-family: var(--font-mono); font-size: 10px; color: var(--gray-400);
+      background: none; border: 1px solid var(--gray-200); border-radius: var(--radius);
+      padding: 3px 9px; cursor: pointer;
+    }
+    .remove-member-btn:hover { color: #dc2626; border-color: #dc2626; }
+
+    /* ── Integrations / API Key ── */
+    .api-key-row {
+      display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+      background: var(--gray-25); border: var(--border); border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 13px;
+    }
+    .api-key-masked { flex: 1; color: var(--black); letter-spacing: 0.04em; }
+    .webhook-row {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 8px;
+      align-items: center; margin-bottom: 8px;
+    }
+    .tool-status {
+      display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+      border: var(--border); border-radius: var(--radius); margin-bottom: 8px;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .status-dot.connected { background: #22c55e; }
+    .status-dot.pending   { background: #f59e0b; }
+    .status-dot.offline   { background: var(--gray-300); }
+
+    /* ── Workflow ── */
+    .workflow-card {
+      border: var(--border); border-radius: var(--radius-lg);
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .workflow-card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; background: var(--gray-25); border-bottom: var(--border);
+    }
+    .workflow-card-body { padding: 20px; }
+    .pending-change-card {
+      display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start;
+      padding: 14px 16px; border: var(--border); border-radius: var(--radius);
+      margin-bottom: 8px; background: var(--white);
+    }
+    .pending-change-card.approved { border-color: #22c55e; background: #f0fdf4; }
+    .pending-change-card.declined { opacity: 0.45; }
+    .change-section { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+    .change-field { font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 6px; }
+    .change-value { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+    .change-meta { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); margin-top: 6px; }
+
+    /* ── Notifications ── */
+    .notif-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 14px 0; border-bottom: var(--border); gap: 20px;
+    }
+    .notif-row:last-child { border-bottom: none; }
+    .notif-title { font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 2px; }
+    .notif-desc { font-size: 12px; color: var(--gray-400); line-height: 1.4; }
+    .notif-controls { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+
+    /* ── Misc ── */
+    .section-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+    .stat-mini {
+      display: flex; flex-direction: column; padding: 14px 18px;
+      border: var(--border); border-radius: var(--radius);
+    }
+    .stat-mini-val { font-size: 22px; font-weight: 600; color: var(--black); letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+    .stat-mini-label { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">Formili</a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Configure</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Brand Kit</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Integrate</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Extension Setup</a>
+        <a href="learn-from-samples.html">Learn from Docs</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="pricing.html">Pricing &amp; Plans</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Admin</div>
+      <nav class="sidebar-nav">
+        <a href="admin.html" class="active">Admin Panel</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div style="font-size:12px; color: var(--gray-400); margin-bottom: 8px;" id="company-name"></div>
+      <span class="plan-badge trial" id="plan-badge">trial</span>
+      <div style="margin-top: 12px;">
+        <a href="#" onclick="logout()" style="font-size: 11px; color: var(--gray-400); text-decoration: none; font-family: var(--font-mono);">Sign out</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Admin</h1>
+        <p class="page-subtitle">Monitor changes, manage team access, and configure integrations.</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-secondary" onclick="exportAuditLog()">Export log</button>
+      </div>
+    </div>
+
+    <!-- Summary stats -->
+    <div class="stats-row" id="admin-stats">
+      <div class="stat-mini"><div class="stat-mini-val" id="stat-members">—</div><div class="stat-mini-label">Team members</div></div>
+      <div class="stat-mini"><div class="stat-mini-val" id="stat-changes">—</div><div class="stat-mini-label">Changes this month</div></div>
+      <div class="stat-mini"><div class="stat-mini-val" id="stat-pending">—</div><div class="stat-mini-label">Pending approvals</div></div>
+      <div class="stat-mini"><div class="stat-mini-val" id="stat-violations">—</div><div class="stat-mini-label">Violations caught</div></div>
+    </div>
+
+    <!-- Tab nav -->
+    <div class="admin-tab-nav">
+      <button class="admin-tab-btn active" onclick="showTab('audit')">Audit Log</button>
+      <button class="admin-tab-btn" onclick="showTab('team')">Team &amp; Access</button>
+      <button class="admin-tab-btn" onclick="showTab('integrations')">Integrations</button>
+      <button class="admin-tab-btn" onclick="showTab('workflows')">Approval Workflow</button>
+      <button class="admin-tab-btn" onclick="showTab('notifications')">Notifications</button>
+    </div>
+
+    <!-- ── TAB: AUDIT LOG ── -->
+    <div class="admin-tab-panel active" id="tab-audit">
+      <div class="form-section">
+        <div class="form-section-header">
+          <h2>Change History</h2>
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--gray-400);">All brand kit modifications logged in real time</span>
+        </div>
+        <div class="form-section-body">
+          <div class="audit-filters">
+            <select id="filter-section" onchange="renderAuditLog()">
+              <option value="">All sections</option>
+              <option>Brand Foundation</option>
+              <option>Voice &amp; Tone</option>
+              <option>Terminology</option>
+              <option>Logo System</option>
+              <option>Colours</option>
+              <option>Typography</option>
+              <option>AI Learning</option>
+              <option>Team</option>
+            </select>
+            <select id="filter-user" onchange="renderAuditLog()">
+              <option value="">All users</option>
+            </select>
+            <select id="filter-action" onchange="renderAuditLog()">
+              <option value="">All actions</option>
+              <option>updated</option>
+              <option>created</option>
+              <option>uploaded</option>
+              <option>accepted</option>
+              <option>rejected</option>
+              <option>invited</option>
+              <option>deleted</option>
+            </select>
+            <input type="text" id="filter-search" placeholder="Search changes…" oninput="renderAuditLog()" style="min-width:180px;">
+            <button class="btn btn-secondary btn-sm" onclick="clearFilters()">Clear</button>
+          </div>
+
+          <div class="table-container">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Action</th>
+                  <th>Section</th>
+                  <th>Field</th>
+                  <th>Change</th>
+                  <th>Tool</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: TEAM & ACCESS ── -->
+    <div class="admin-tab-panel" id="tab-team">
+
+      <!-- Invite -->
+      <div class="form-section" style="margin-bottom: 20px;">
+        <div class="form-section-header"><h2>Invite team member</h2></div>
+        <div class="form-section-body">
+          <div style="display:flex; gap:10px; align-items:flex-end; max-width:560px;">
+            <div class="form-group" style="flex:1; margin-bottom:0;">
+              <label>Email address</label>
+              <input type="email" id="invite-email" placeholder="colleague@company.com">
+            </div>
+            <div class="form-group" style="width:140px; margin-bottom:0;">
+              <label>Role</label>
+              <select id="invite-role">
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="inviteMember()">Send invite</button>
+          </div>
+          <p style="margin-top:10px;font-size:11px;color:var(--gray-400);font-family:var(--font-mono);">
+            <strong style="color:var(--gray-600);">Admin</strong> — full access, can edit brand kit and manage team.
+            &nbsp;·&nbsp;<strong style="color:var(--gray-600);">Member</strong> — can view and edit brand kit.
+            &nbsp;·&nbsp;<strong style="color:var(--gray-600);">Viewer</strong> — read-only.
+          </p>
+        </div>
+      </div>
+
+      <!-- Member list -->
+      <div class="form-section">
+        <div class="form-section-header"><h2>Team members</h2></div>
+        <div class="form-section-body" style="padding:0;">
+          <table class="member-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Role</th>
+                <th>API Key Access</th>
+                <th>Last Active</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="member-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: INTEGRATIONS ── -->
+    <div class="admin-tab-panel" id="tab-integrations">
+
+      <!-- API Key -->
+      <div class="form-section" style="margin-bottom:20px;">
+        <div class="form-section-header"><h2>API Key</h2></div>
+        <div class="form-section-body">
+          <p class="form-section-desc">Use this key to authenticate the Chrome extension and direct API calls. Only members with API access (set in Team &amp; Access) can use it.</p>
+
+          <div class="api-key-row" style="margin-bottom:10px;">
+            <span class="api-key-masked" id="api-key-display-admin">bve_••••••••••••••••••••••••••••</span>
+            <button class="btn btn-secondary btn-sm" id="reveal-btn" onclick="toggleRevealKey()">Reveal</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyAdminApiKey()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="regenerateApiKey()" style="color:#dc2626;border-color:#fca5a5;">Regenerate</button>
+          </div>
+          <p style="font-size:11px;color:var(--gray-400);font-family:var(--font-mono);">
+            Regenerating invalidates the current key immediately. All extensions and integrations using the old key will stop working.
+          </p>
+        </div>
+      </div>
+
+      <!-- Webhooks -->
+      <div class="form-section" style="margin-bottom:20px;">
+        <div class="form-section-header"><h2>Webhooks</h2></div>
+        <div class="form-section-body">
+          <p class="form-section-desc">POST requests sent to your endpoints when brand kit changes are published. Useful for cache-busting, Slack alerts, or CI/CD triggers.</p>
+
+          <div id="webhook-list"></div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <input type="url" id="webhook-url-input" placeholder="https://hooks.yourapp.com/brand-kit" style="flex:1;">
+            <select id="webhook-event" style="font-family:var(--font-mono);font-size:12px;border:var(--border);border-radius:var(--radius);padding:6px 8px;background:var(--white);outline:none;">
+              <option value="any">Any change</option>
+              <option value="published">On publish</option>
+              <option value="major">Major changes only</option>
+            </select>
+            <button class="btn btn-secondary" onclick="addWebhook()">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected tools -->
+      <div class="form-section">
+        <div class="form-section-header"><h2>Connected tools</h2></div>
+        <div class="form-section-body">
+          <div class="tool-status">
+            <div class="status-dot connected"></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--black);">Chrome Extension</div>
+              <div style="font-size:11px;color:var(--gray-400);font-family:var(--font-mono);">Last seen 2 hours ago · 3 installs</div>
+            </div>
+            <button class="btn btn-secondary btn-sm">Manage</button>
+          </div>
+          <div class="tool-status">
+            <div class="status-dot pending"></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--black);">Slack</div>
+              <div style="font-size:11px;color:var(--gray-400);font-family:var(--font-mono);">Connect to get violation alerts in Slack — coming soon</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" disabled>Connect</button>
+          </div>
+          <div class="tool-status">
+            <div class="status-dot offline"></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--black);">Google Docs Add-on</div>
+              <div style="font-size:11px;color:var(--gray-400);font-family:var(--font-mono);">Real-time brand checking inside Google Docs — coming soon</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" disabled>Connect</button>
+          </div>
+          <div class="tool-status">
+            <div class="status-dot offline"></div>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;color:var(--black);">Notion</div>
+              <div style="font-size:11px;color:var(--gray-400);font-family:var(--font-mono);">Brand kit sync to Notion workspace — coming soon</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" disabled>Connect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: APPROVAL WORKFLOW ── -->
+    <div class="admin-tab-panel" id="tab-workflows">
+      <div class="form-section" style="margin-bottom:20px;">
+        <div class="form-section-header"><h2>Approval settings</h2></div>
+        <div class="form-section-body">
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-label">Require admin approval before changes go live</div>
+              <div class="toggle-desc">When on, member edits to the brand kit are queued for admin review. The live brand kit isn't updated until an admin approves each change.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="approval-required" onchange="toggleApprovalMode()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-label">Allow members to propose AI-extracted fields</div>
+              <div class="toggle-desc">Members who run "Learn from Docs" can queue AI-proposed field values for admin review rather than applying them directly.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="ai-proposals-queue" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <div class="toggle-label">Lock brand kit for members when pending approvals exist</div>
+              <div class="toggle-desc">Prevents concurrent edits while changes are awaiting review.</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="lock-pending">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section" id="pending-changes-section">
+        <div class="form-section-header">
+          <h2>Pending changes</h2>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="approveAll()">Approve all</button>
+            <button class="btn btn-secondary btn-sm" onclick="declineAll()">Decline all</button>
+          </div>
+        </div>
+        <div class="form-section-body" id="pending-changes-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: NOTIFICATIONS ── -->
+    <div class="admin-tab-panel" id="tab-notifications">
+      <div class="form-section">
+        <div class="form-section-header"><h2>Email notifications</h2></div>
+        <div class="form-section-body">
+          <div class="form-group" style="max-width:360px; margin-bottom:24px;">
+            <label>Notification email <span class="label-hint">— where to send admin alerts</span></label>
+            <input type="email" id="notif-email" placeholder="admin@company.com">
+          </div>
+
+          <div class="notif-row">
+            <div>
+              <div class="notif-title">Any brand kit change</div>
+              <div class="notif-desc">Instant email whenever a team member edits any field in the brand kit.</div>
+            </div>
+            <div class="notif-controls">
+              <select style="font-family:var(--font-mono);font-size:11px;border:var(--border);border-radius:var(--radius);padding:4px 8px;background:var(--white);outline:none;">
+                <option>Off</option><option>Instant</option><option>Daily digest</option>
+              </select>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div>
+              <div class="notif-title">Change pending approval</div>
+              <div class="notif-desc">When a member proposes a change that needs your approval before going live.</div>
+            </div>
+            <div class="notif-controls">
+              <select style="font-family:var(--font-mono);font-size:11px;border:var(--border);border-radius:var(--radius);padding:4px 8px;background:var(--white);outline:none;">
+                <option>Off</option><option selected>Instant</option><option>Daily digest</option>
+              </select>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div>
+              <div class="notif-title">High-volume violations</div>
+              <div class="notif-desc">Alert when violations exceed a threshold — suggests a team member needs coaching.</div>
+            </div>
+            <div class="notif-controls">
+              <select style="font-family:var(--font-mono);font-size:11px;border:var(--border);border-radius:var(--radius);padding:4px 8px;background:var(--white);outline:none;">
+                <option>Off</option><option selected>Instant</option><option>Daily digest</option>
+              </select>
+              <input type="number" placeholder="> 20" min="1" style="width:70px;font-size:12px;border:var(--border);border-radius:var(--radius);padding:4px 8px;outline:none;font-family:var(--font-mono);">
+            </div>
+          </div>
+          <div class="notif-row">
+            <div>
+              <div class="notif-title">New team member</div>
+              <div class="notif-desc">When someone accepts an invitation and joins your workspace.</div>
+            </div>
+            <div class="notif-controls">
+              <select style="font-family:var(--font-mono);font-size:11px;border:var(--border);border-radius:var(--radius);padding:4px 8px;background:var(--white);outline:none;">
+                <option>Off</option><option selected>Instant</option><option>Daily digest</option>
+              </select>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div>
+              <div class="notif-title">API key used from new location</div>
+              <div class="notif-desc">Security alert when the API key is used from an IP address or tool not seen before.</div>
+            </div>
+            <div class="notif-controls">
+              <select style="font-family:var(--font-mono);font-size:11px;border:var(--border);border-radius:var(--radius);padding:4px 8px;background:var(--white);outline:none;">
+                <option>Off</option><option selected>Instant</option><option>Daily digest</option>
+              </select>
+            </div>
+          </div>
+          <div class="notif-row">
+            <div>
+              <div class="notif-title">Weekly brand compliance digest</div>
+              <div class="notif-desc">Summary of violations caught, most-triggered rules, and team activity every Monday.</div>
+            </div>
+            <div class="notif-controls">
+              <select style="font-family:var(--font-mono);font-size:11px;border:var(--border);border-radius:var(--radius);padding:4px 8px;background:var(--white);outline:none;">
+                <option>Off</option><option>Instant</option><option selected>Daily digest</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <button class="btn btn-primary" onclick="saveNotifSettings()">Save notification settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  requireAuth();
+
+  // ── Mock data ──────────────────────────────────────────────────────
+  const AUDIT_LOG = [
+    { ts: '2026-02-20 14:32', user: 'shreya@formili.com', action: 'updated', section: 'Voice & Tone', field: 'Formality', old: '50', new: '72', tool: 'Brand Kit' },
+    { ts: '2026-02-20 14:28', user: 'shreya@formili.com', action: 'updated', section: 'Terminology', field: 'Banned Words', old: '"synergy"', new: '"synergy", "leverage", "circle back"', tool: 'Brand Kit' },
+    { ts: '2026-02-20 13:55', user: 'alex@formili.com',   action: 'uploaded', section: 'AI Learning', field: 'brand-guidelines-v3.pdf', old: '', new: '14 rules extracted', tool: 'Learn from Docs' },
+    { ts: '2026-02-20 13:40', user: 'alex@formili.com',   action: 'accepted', section: 'Voice & Tone', field: 'AI Rule', old: '', new: 'Never start a sentence with "Actually"', tool: 'Learn from Docs' },
+    { ts: '2026-02-20 13:38', user: 'alex@formili.com',   action: 'rejected', section: 'Colours', field: 'AI Rule', old: '', new: 'Use #FF6B35 as primary — rejected', tool: 'Learn from Docs' },
+    { ts: '2026-02-19 16:12', user: 'shreya@formili.com', action: 'updated', section: 'Brand Foundation', field: 'Brand Mission', old: '', new: 'To make brand consistency effortless for every team.', tool: 'Brand Kit' },
+    { ts: '2026-02-19 15:45', user: 'shreya@formili.com', action: 'updated', section: 'Logo System', field: 'Primary Logo', old: 'empty', new: 'formili-logo-primary.svg uploaded', tool: 'Brand Kit' },
+    { ts: '2026-02-19 11:02', user: 'shreya@formili.com', action: 'invited', section: 'Team', field: 'alex@formili.com', old: '', new: 'Role: Member', tool: 'Admin' },
+    { ts: '2026-02-18 11:20', user: 'alex@formili.com',   action: 'updated', section: 'Colours', field: 'Primary Colour', old: '#000000', new: '#0066FF', tool: 'Brand Kit' },
+    { ts: '2026-02-18 09:14', user: 'shreya@formili.com', action: 'updated', section: 'Typography', field: 'Primary Font', old: '', new: 'DM Sans', tool: 'Brand Kit' },
+    { ts: '2026-02-17 09:04', user: 'shreya@formili.com', action: 'created', section: 'Brand Kit', field: 'Default Kit', old: '', new: 'Initial kit created', tool: 'Brand Kit' },
+  ];
+
+  const MEMBERS = [
+    { email: 'shreya@formili.com', role: 'admin',  apiAccess: true,  joined: '17 Feb 2026', lastActive: '2 min ago',  self: true },
+    { email: 'alex@formili.com',   role: 'member', apiAccess: true,  joined: '19 Feb 2026', lastActive: '3 hours ago', self: false },
+    { email: 'priya@formili.com',  role: 'viewer', apiAccess: false, joined: '20 Feb 2026', lastActive: 'Never',       self: false },
+  ];
+
+  const PENDING_CHANGES = [
+    { section: 'Voice & Tone', field: 'Formality', proposedValue: '65 (was 72)', submittedBy: 'alex@formili.com', submittedAt: '2026-02-20 14:10', state: 'pending' },
+    { section: 'Terminology',  field: 'Customer Term', proposedValue: '"clients" (was "customers")', submittedBy: 'alex@formili.com', submittedAt: '2026-02-20 13:58', state: 'pending' },
+    { section: 'Brand Foundation', field: 'Brand Promise', proposedValue: 'Brand without friction.', submittedBy: 'priya@formili.com', submittedAt: '2026-02-20 12:30', state: 'pending' },
+  ];
+
+  let webhooks = [];
+  let apiKeyRevealed = false;
+  let fullApiKey = '';
+
+  // ── Init ────────────────────────────────────────────────────────────
+  function init() {
+    initSidebar();
+    const { user, company } = getSession();
+    if (user && user.role !== 'admin') {
+      showToast('Admin access required', 'error');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+      return;
+    }
+    if (company) {
+      fullApiKey = company.api_key || 'bve_demo_key_not_available';
+      document.getElementById('notif-email').value = user?.email || '';
+    }
+    updateStats();
+    renderAuditLog();
+    renderMembers();
+    renderPendingChanges();
+    populateUserFilter();
+  }
+
+  // ── Stats ────────────────────────────────────────────────────────────
+  function updateStats() {
+    document.getElementById('stat-members').textContent = MEMBERS.length;
+    document.getElementById('stat-changes').textContent = AUDIT_LOG.filter(e => e.action === 'updated' || e.action === 'created').length;
+    document.getElementById('stat-pending').textContent = PENDING_CHANGES.filter(c => c.state === 'pending').length;
+    document.getElementById('stat-violations').textContent = '47';
+  }
+
+  // ── Tab switching ────────────────────────────────────────────────────
+  function showTab(id) {
+    document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ── Audit Log ────────────────────────────────────────────────────────
+  function populateUserFilter() {
+    const sel = document.getElementById('filter-user');
+    const users = [...new Set(AUDIT_LOG.map(e => e.user))];
+    users.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u; opt.textContent = u;
+      sel.appendChild(opt);
+    });
+  }
+
+  function clearFilters() {
+    ['filter-section','filter-user','filter-action'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('filter-search').value = '';
+    renderAuditLog();
+  }
+
+  function renderAuditLog() {
+    const section = document.getElementById('filter-section').value;
+    const user    = document.getElementById('filter-user').value;
+    const action  = document.getElementById('filter-action').value;
+    const search  = document.getElementById('filter-search').value.toLowerCase();
+
+    const filtered = AUDIT_LOG.filter(e => {
+      if (section && e.section !== section) return false;
+      if (user   && e.user   !== user)   return false;
+      if (action && e.action !== action) return false;
+      if (search && !JSON.stringify(e).toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    const tbody = document.getElementById('audit-tbody');
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="audit-empty">No entries match your filters.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = filtered.map(e => {
+      const initials = e.user.split('@')[0].slice(0,2).toUpperCase();
+      const badgeClass = `badge-${e.action}`;
+      const changeHtml = e.old
+        ? `<span class="old">${escapeHtml(e.old)}</span><span class="new">${escapeHtml(e.new)}</span>`
+        : `<span class="new">${escapeHtml(e.new)}</span>`;
+      return `
+        <tr>
+          <td><span class="audit-ts">${e.ts}</span></td>
+          <td><div class="audit-user"><div class="audit-avatar">${initials}</div>${escapeHtml(e.user)}</div></td>
+          <td><span class="audit-action-badge ${badgeClass}">${e.action}</span></td>
+          <td><span class="audit-field">${escapeHtml(e.section)}</span></td>
+          <td><span class="audit-field">${escapeHtml(e.field)}</span></td>
+          <td><div class="audit-change">${changeHtml}</div></td>
+          <td><span class="audit-source">${escapeHtml(e.tool)}</span></td>
+        </tr>`;
+    }).join('');
+  }
+
+  function exportAuditLog() {
+    const rows = [['Time','User','Action','Section','Field','Old Value','New Value','Tool']];
+    AUDIT_LOG.forEach(e => rows.push([e.ts, e.user, e.action, e.section, e.field, e.old, e.new, e.tool]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `formili-audit-log-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  // ── Team ─────────────────────────────────────────────────────────────
+  function renderMembers() {
+    const tbody = document.getElementById('member-tbody');
+    tbody.innerHTML = MEMBERS.map((m, i) => `
+      <tr>
+        <td>
+          <div class="member-info">
+            <div class="member-avatar">${m.email.slice(0,2).toUpperCase()}</div>
+            <div>
+              <div class="member-email">${escapeHtml(m.email)}${m.self ? ' <span style="font-family:var(--font-mono);font-size:9px;color:var(--gray-400);">you</span>' : ''}</div>
+              <div class="member-joined">Joined ${m.joined}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <select class="role-select" onchange="changeMemberRole(${i}, this.value)" ${m.self ? 'disabled' : ''}>
+            <option value="admin"  ${m.role==='admin'  ? 'selected':''}>Admin</option>
+            <option value="member" ${m.role==='member' ? 'selected':''}>Member</option>
+            <option value="viewer" ${m.role==='viewer' ? 'selected':''}>Viewer</option>
+          </select>
+        </td>
+        <td>
+          <label class="api-toggle-label">
+            <label class="toggle" style="width:34px;height:20px;">
+              <input type="checkbox" ${m.apiAccess ? 'checked' : ''} onchange="toggleApiAccess(${i}, this.checked)">
+              <span class="toggle-slider"></span>
+            </label>
+            <span style="font-size:12px;color:var(--gray-600);">${m.apiAccess ? 'Enabled' : 'Disabled'}</span>
+          </label>
+        </td>
+        <td><span class="last-active">${m.lastActive}</span></td>
+        <td>${m.self ? '' : `<button class="remove-member-btn" onclick="removeMember(${i})">Remove</button>`}</td>
+      </tr>
+    `).join('');
+  }
+
+  function changeMemberRole(i, role) {
+    MEMBERS[i].role = role;
+    showToast(`Role updated to ${role}`, 'success');
+    logChange('updated', 'Team', MEMBERS[i].email, '', `Role: ${role}`);
+  }
+
+  function toggleApiAccess(i, val) {
+    MEMBERS[i].apiAccess = val;
+    renderMembers();
+    showToast(`API access ${val ? 'enabled' : 'disabled'} for ${MEMBERS[i].email}`, val ? 'success' : 'default');
+  }
+
+  function removeMember(i) {
+    if (!confirm(`Remove ${MEMBERS[i].email} from your team?`)) return;
+    logChange('deleted', 'Team', MEMBERS[i].email, '', 'Member removed');
+    MEMBERS.splice(i, 1);
+    renderMembers();
+    updateStats();
+    showToast('Member removed', 'default');
+  }
+
+  function inviteMember() {
+    const email = document.getElementById('invite-email').value.trim();
+    const role  = document.getElementById('invite-role').value;
+    if (!email || !email.includes('@')) { showToast('Enter a valid email address', 'error'); return; }
+    if (MEMBERS.find(m => m.email === email)) { showToast('Already a team member', 'error'); return; }
+    MEMBERS.push({ email, role, apiAccess: false, joined: 'Pending', lastActive: 'Never', self: false });
+    logChange('invited', 'Team', email, '', `Role: ${role}`);
+    renderMembers();
+    updateStats();
+    document.getElementById('invite-email').value = '';
+    showToast(`Invitation sent to ${email}`, 'success');
+  }
+
+  // ── Integrations: API Key ─────────────────────────────────────────────
+  function toggleRevealKey() {
+    apiKeyRevealed = !apiKeyRevealed;
+    const display = document.getElementById('api-key-display-admin');
+    const btn = document.getElementById('reveal-btn');
+    display.textContent = apiKeyRevealed ? fullApiKey : 'bve_••••••••••••••••••••••••••••';
+    btn.textContent = apiKeyRevealed ? 'Hide' : 'Reveal';
+  }
+
+  function copyAdminApiKey() {
+    navigator.clipboard.writeText(fullApiKey).then(() => showToast('API key copied', 'success'));
+  }
+
+  function regenerateApiKey() {
+    if (!confirm('Regenerate the API key? This immediately invalidates the current key — all extensions will stop working until reconfigured.')) return;
+    showToast('API key regenerated — update your extensions', 'success');
+  }
+
+  // ── Webhooks ──────────────────────────────────────────────────────────
+  function addWebhook() {
+    const url = document.getElementById('webhook-url-input').value.trim();
+    const event = document.getElementById('webhook-event').value;
+    if (!url.startsWith('http')) { showToast('Enter a valid URL', 'error'); return; }
+    webhooks.push({ url, event, active: true });
+    document.getElementById('webhook-url-input').value = '';
+    renderWebhooks();
+    showToast('Webhook added', 'success');
+  }
+
+  function renderWebhooks() {
+    const list = document.getElementById('webhook-list');
+    if (!webhooks.length) { list.innerHTML = '<p style="font-size:12px;color:var(--gray-400);margin-bottom:8px;">No webhooks configured.</p>'; return; }
+    list.innerHTML = webhooks.map((w, i) => `
+      <div class="webhook-row">
+        <span style="font-family:var(--font-mono);font-size:12px;color:var(--gray-800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(w.url)}</span>
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--gray-400);">${w.event}</span>
+        <button class="btn btn-secondary btn-sm" onclick="removeWebhook(${i})" style="color:#dc2626;">Remove</button>
+      </div>
+    `).join('');
+  }
+
+  function removeWebhook(i) { webhooks.splice(i, 1); renderWebhooks(); }
+
+  // ── Approval Workflow ─────────────────────────────────────────────────
+  function toggleApprovalMode() {
+    const on = document.getElementById('approval-required').checked;
+    showToast(on ? 'Approval mode enabled — member changes queue for review' : 'Approval mode disabled', on ? 'success' : 'default');
+  }
+
+  function renderPendingChanges() {
+    const body = document.getElementById('pending-changes-body');
+    if (!PENDING_CHANGES.length) {
+      body.innerHTML = '<p style="font-size:13px;color:var(--gray-400);padding:20px 0;">No pending changes.</p>';
+      return;
+    }
+    body.innerHTML = PENDING_CHANGES.map((c, i) => `
+      <div class="pending-change-card ${c.state !== 'pending' ? c.state : ''}" id="pc-${i}">
+        <div>
+          <div class="change-section">${escapeHtml(c.section)}</div>
+          <div class="change-field">${escapeHtml(c.field)}</div>
+          <div class="change-value">${escapeHtml(c.proposedValue)}</div>
+          <div class="change-meta">Proposed by ${escapeHtml(c.submittedBy)} · ${c.submittedAt}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button class="btn btn-primary btn-sm" onclick="resolveChange(${i}, 'approved')" ${c.state!=='pending'?'disabled':''}>Approve</button>
+          <button class="btn btn-secondary btn-sm" onclick="resolveChange(${i}, 'declined')" ${c.state!=='pending'?'disabled':''} style="color:#dc2626;">Decline</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function resolveChange(i, state) {
+    PENDING_CHANGES[i].state = state;
+    renderPendingChanges();
+    updateStats();
+    showToast(state === 'approved' ? 'Change approved and applied' : 'Change declined', state === 'approved' ? 'success' : 'default');
+  }
+
+  function approveAll() {
+    PENDING_CHANGES.forEach((_, i) => { if (PENDING_CHANGES[i].state === 'pending') PENDING_CHANGES[i].state = 'approved'; });
+    renderPendingChanges(); updateStats(); showToast('All pending changes approved', 'success');
+  }
+
+  function declineAll() {
+    PENDING_CHANGES.forEach((_, i) => { if (PENDING_CHANGES[i].state === 'pending') PENDING_CHANGES[i].state = 'declined'; });
+    renderPendingChanges(); updateStats(); showToast('All pending changes declined');
+  }
+
+  // ── Notifications ─────────────────────────────────────────────────────
+  function saveNotifSettings() {
+    showToast('Notification settings saved', 'success');
+  }
+
+  // ── Helpers ───────────────────────────────────────────────────────────
+  function logChange(action, section, field, old_, new_) {
+    const { user } = getSession();
+    AUDIT_LOG.unshift({
+      ts: new Date().toISOString().replace('T',' ').slice(0,16),
+      user: user?.email || 'admin',
+      action, section, field, old: old_, new: new_, tool: 'Admin'
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function logout() { clearSession(); window.location.href = 'login.html'; }
+
+  init();
+</script>
+</body>
+</html>

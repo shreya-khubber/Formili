@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Brand Kit</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* Colour rows */
+    .colour-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .colour-row {
+      display: grid;
+      grid-template-columns: 36px 120px 90px 1fr 1fr 1fr 32px;
+      gap: 8px;
+      align-items: center;
+    }
+    .colour-row-swatch {
+      width: 36px; height: 36px; border-radius: var(--radius);
+      border: var(--border); cursor: pointer; flex-shrink: 0;
+    }
+    .colour-row input[type="text"], .colour-row input[type="color"] {
+      width: 100%;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      outline: none;
+    }
+    .colour-row input[type="color"] { padding: 2px; height: 36px; cursor: pointer; }
+    .colour-row input:focus { border-color: var(--black); }
+    .colour-row-remove {
+      cursor: pointer; color: var(--gray-300); font-size: 16px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .colour-row-remove:hover { color: var(--black); }
+    .colour-row-headers {
+      display: grid;
+      grid-template-columns: 36px 120px 90px 1fr 1fr 1fr 32px;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .colour-col-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+    .add-row-btn {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .add-row-btn:hover { text-decoration: underline; }
+
+    /* Type scale table */
+    .type-scale-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .type-scale-table th {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--gray-400);
+      text-align: left; padding: 6px 10px; border-bottom: var(--border);
+      font-weight: 500;
+    }
+    .type-scale-table td { padding: 6px 8px; border-bottom: 1px solid var(--gray-50); }
+    .type-scale-table td:first-child {
+      font-family: var(--font-mono); font-size: 11px; color: var(--gray-600); font-weight: 500;
+    }
+    .type-scale-table input {
+      width: 100%; border: 1px solid var(--gray-200); border-radius: var(--radius);
+      padding: 4px 8px; font-size: 11px; font-family: var(--font-mono); outline: none;
+    }
+    .type-scale-table input:focus { border-color: var(--black); }
+
+    /* Spacing scale chips */
+    .spacing-scale { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .spacing-chip {
+      display: flex; align-items: center; gap: 4px;
+      padding: 4px 10px; background: var(--gray-100); border-radius: 4px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--gray-600);
+      cursor: pointer;
+    }
+    .spacing-chip.selected { background: var(--black); color: var(--white); }
+
+    /* Section anchor — no scroll-margin needed (one section at a time) */
+
+    /* Logo upload widget */
+    .logo-upload-area {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; min-height: 88px; border: 2px dashed var(--gray-200); border-radius: var(--radius);
+      cursor: pointer; padding: 14px; text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+      background: var(--white); position: relative;
+    }
+    .logo-upload-area:hover { border-color: var(--black); background: var(--gray-25); }
+    .logo-upload-area.has-image { border-style: solid; border-color: var(--gray-200); }
+    .logo-upload-area img { max-height: 60px; max-width: 200px; object-fit: contain; display: none; }
+    .logo-upload-area.has-image img { display: block; }
+    .logo-upload-area.has-image .logo-upload-placeholder { display: none; }
+    .logo-upload-icon { font-size: 20px; color: var(--gray-300); margin-bottom: 2px; }
+    .logo-upload-label { font-size: 12px; font-weight: 500; color: var(--gray-600); }
+    .logo-upload-sub { font-size: 10px; font-family: var(--font-mono); color: var(--gray-400); }
+    .logo-upload-clear {
+      position: absolute; top: 6px; right: 8px; font-size: 15px; line-height: 1;
+      color: var(--gray-400); cursor: pointer; display: none;
+    }
+    .logo-upload-clear:hover { color: var(--black); }
+    .logo-upload-area.has-image .logo-upload-clear { display: block; }
+
+    /* AI-learned rules */
+    .learned-rules-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .learned-rule-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 9px 12px; background: #f0f9ff;
+      border: 1px solid #bae6fd; border-radius: var(--radius);
+    }
+    .learned-rule-badge {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 2px 6px; border-radius: 3px;
+      background: #0ea5e9; color: white;
+      white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+    }
+    .learned-rule-text { font-size: 12px; color: var(--gray-800); flex: 1; line-height: 1.5; }
+    .learned-rule-cat {
+      font-size: 10px; font-family: var(--font-mono); color: var(--gray-400);
+      white-space: nowrap; flex-shrink: 0; text-transform: capitalize;
+    }
+
+    /* ── Sub-section group labels (clean, no color) ── */
+    .sub-label {
+      display: block; font-family: var(--font-mono); font-size: 9px;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gray-400); margin-bottom: 6px; margin-top: 20px;
+    }
+    /* Inside a form-group flex column, kill the top margin — grid gap handles separation */
+    .form-group > .sub-label { margin-top: 0; margin-bottom: 3px; }
+    /* All color variants map to the same neutral style */
+    .sub-purple,.sub-blue,.sub-amber,.sub-green,.sub-indigo,.sub-rose,.sub-gray,.sub-teal {
+      background: none; color: var(--gray-400); padding: 0; border-radius: 0;
+    }
+
+    /* ── Two-panel kit layout ── */
+    .kit-layout { display: flex; gap: 0; align-items: flex-start; }
+    .kit-section-nav {
+      width: 192px; flex-shrink: 0; position: sticky; top: 0;
+      max-height: 100vh; overflow-y: auto; scrollbar-width: none;
+      border-right: var(--border); padding: 4px 0 60px;
+    }
+    .kit-section-nav::-webkit-scrollbar { display: none; }
+    .kit-nav-group { padding: 0 8px; }
+    .kit-nav-group-label {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400);
+      padding: 14px 10px 4px; display: block;
+    }
+    .kit-nav-item {
+      display: block; width: 100%; text-align: left; padding: 7px 10px;
+      border-radius: var(--radius); font-size: 13px; font-weight: 400;
+      color: var(--gray-600); background: none; border: none; cursor: pointer;
+      transition: color 0.1s, background 0.1s; position: relative; margin-bottom: 1px;
+    }
+    .kit-nav-item:hover { color: var(--black); background: var(--gray-50); }
+    .kit-nav-item.active { color: var(--black); background: var(--gray-100); font-weight: 500; }
+    .kit-nav-item.active::before {
+      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 2px; height: 14px; background: var(--accent); border-radius: 0 2px 2px 0;
+    }
+    .kit-nav-item.premium-locked { color: var(--gray-400); }
+    .kit-nav-item.premium-locked .nav-lock { font-size: 9px; color: var(--accent); margin-left: 4px; }
+    .kit-section-content { flex: 1; min-width: 0; padding: 0 0 60px 32px; }
+
+    /* One section shown at a time */
+    .form-section.section-anchor { display: none; }
+    .form-section.section-anchor.section-active { display: block; }
+
+    /* ── Advanced fields toggle ── */
+    .advanced-toggle-btn {
+      display: flex; align-items: center; gap: 6px; background: none; border: none;
+      cursor: pointer; font-family: var(--font-mono); font-size: 11px;
+      color: var(--accent); padding: 10px 0 4px; margin-top: 4px;
+    }
+    .advanced-toggle-btn:hover { text-decoration: underline; }
+
+    /* ── Premium teaser (replaces full overlay) ── */
+    .section-premium-body { position: relative; max-height: 240px; overflow: hidden; padding-bottom: 0 !important; }
+    .section-premium-fade {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to bottom, transparent, white);
+      pointer-events: none; z-index: 2;
+    }
+    .premium-upgrade-bar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 20px; background: var(--gray-50);
+      border: 1px solid var(--gray-200); border-top: 2px solid var(--accent-light);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .premium-upgrade-bar .prem-star { font-size: 15px; flex-shrink: 0; color: var(--accent); }
+    .premium-upgrade-bar .prem-label { flex: 1; font-size: 12px; color: var(--gray-600); line-height: 1.4; }
+    .premium-upgrade-bar .prem-label strong { color: var(--black); font-weight: 600; }
+
+    /* ── Required / optional field demarcation ── */
+    .form-group.field-required { border-left: 2px solid var(--accent-light); padding-left: 10px; margin-left: -12px; }
+    .advanced-fields-container {
+      margin-top: 8px;
+      padding-top: 16px; border-top: 1px solid var(--gray-100);
+      display: none; flex-direction: column; gap: 20px;
+    }
+    .advanced-fields-container.open { display: flex; }
+    .advanced-fields-label {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-300);
+      margin-bottom: 12px; display: block;
+    }
+
+    /* ── Section admin controls ── */
+    .section-admin-controls { display: flex; align-items: center; gap: 6px; }
+    .section-ctrl-btn {
+      display: flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 20px;
+      border: 1px solid var(--gray-200); background: white; cursor: pointer;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+      color: var(--gray-400); letter-spacing: 0.04em;
+      transition: all 0.15s; white-space: nowrap;
+    }
+    .section-ctrl-btn:hover { border-color: var(--gray-400); color: var(--gray-800); background: var(--gray-50); }
+    .section-ctrl-btn.ctrl-on { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+    .section-ctrl-btn.ctrl-muted { color: var(--gray-300); border-color: var(--gray-100); text-decoration: line-through; background: var(--gray-50); }
+    .section-not-enforced-banner {
+      display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+      background: var(--gray-50); border-bottom: var(--border);
+      font-family: var(--font-mono); font-size: 10px; color: var(--gray-400);
+      letter-spacing: 0.04em;
+    }
+    .section-not-enforced-banner span { flex: 1; }
+    .field-req-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 8px;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 1px 5px; border-radius: 3px; margin-left: 5px; vertical-align: middle;
+      background: var(--accent-light); color: var(--accent); cursor: pointer;
+    }
+    .field-req-badge.opt { background: var(--gray-100); color: var(--gray-400); }
+
+    /* ── AI Proposals review banner ── */
+    #proposals-banner {
+      display: none; margin-bottom: 16px;
+      border: 1px solid #bae6fd; border-radius: var(--radius);
+      background: #f0f9ff; overflow: hidden;
+    }
+    .proposals-banner-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid #bae6fd;
+    }
+    .proposals-banner-icon { font-size: 18px; flex-shrink: 0; }
+    .proposals-banner-title { font-size: 13px; font-weight: 600; color: #0c4a6e; flex: 1; }
+    .proposals-banner-meta { font-size: 11px; font-family: var(--font-mono); color: #0ea5e9; }
+    .proposals-banner-dismiss {
+      background: none; border: none; cursor: pointer; font-size: 15px;
+      color: #7dd3fc; line-height: 1; padding: 0 0 0 8px;
+    }
+    .proposals-banner-dismiss:hover { color: #0c4a6e; }
+    .proposals-list { display: flex; flex-direction: column; gap: 0; }
+    .proposal-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 1fr 80px 90px;
+      gap: 10px; align-items: start;
+      padding: 10px 16px; border-bottom: 1px solid #e0f2fe;
+      font-size: 12px;
+    }
+    .proposal-row:last-child { border-bottom: none; }
+    .proposal-section-tag {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9;
+      padding-top: 2px;
+    }
+    .proposal-field-label { font-weight: 500; color: var(--gray-800); line-height: 1.4; padding-top: 2px; }
+    .proposal-value {
+      color: var(--gray-600); line-height: 1.4; font-style: italic;
+      background: white; border: 1px solid #bae6fd; border-radius: 4px;
+      padding: 4px 8px; font-size: 11px;
+    }
+    .proposal-conf {
+      display: flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-size: 10px; color: var(--gray-400);
+      padding-top: 4px;
+    }
+    .conf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-200); }
+    .conf-dot.filled { background: #0ea5e9; }
+    .proposal-actions { display: flex; gap: 5px; }
+    .prop-accept-btn, .prop-reject-btn {
+      border: none; border-radius: var(--radius); cursor: pointer;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      padding: 4px 10px; letter-spacing: 0.04em; transition: opacity 0.1s;
+    }
+    .prop-accept-btn { background: #0ea5e9; color: white; }
+    .prop-accept-btn:hover { background: #0284c7; }
+    .prop-reject-btn { background: var(--gray-100); color: var(--gray-500); }
+    .prop-reject-btn:hover { background: var(--gray-200); color: var(--gray-700); }
+    .proposal-row.prop-accepted { background: #f0fdf4; border-color: #bbf7d0; }
+    .proposal-row.prop-rejected { opacity: 0.45; }
+    .proposals-footer {
+      display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+      border-top: 1px solid #bae6fd; background: #e0f2fe;
+    }
+    .proposals-footer span { font-size: 12px; color: #0c4a6e; flex: 1; }
+
+    /* ── Brand values chip row (tag-style in Foundation) ── */
+    .values-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .value-chip {
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 10px 5px 12px; background: var(--gray-50);
+      border: 1px solid var(--gray-200); border-radius: 20px;
+      font-size: 12px; font-weight: 500; color: var(--gray-700);
+    }
+    .value-chip button {
+      background: none; border: none; cursor: pointer;
+      color: var(--gray-400); padding: 0; font-size: 14px; line-height: 1;
+      display: flex; align-items: center;
+    }
+    .value-chip button:hover { color: var(--black); }
+    .value-chip-add {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 12px; background: none; border: 1px dashed var(--gray-300);
+      border-radius: 20px; font-size: 12px; color: var(--gray-400); cursor: pointer;
+      font-family: inherit;
+    }
+    .value-chip-add:hover { border-color: var(--black); color: var(--black); }
+    .value-chip-input-row { display: flex; gap: 6px; margin-top: 6px; }
+    .value-chip-input-row input { flex: 1; }
+    .value-chip-input-row button { flex-shrink: 0; }
+
+    /* ── Add Custom Section ── */
+    .add-custom-section-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 16px 20px; border: 2px dashed var(--gray-200);
+      border-radius: var(--radius); background: none; cursor: pointer;
+      font-family: var(--font-mono); font-size: 11px; color: var(--gray-400);
+      margin-bottom: 0; transition: border-color 0.15s, color 0.15s;
+    }
+    .add-custom-section-btn:hover { border-color: var(--black); color: var(--black); }
+    .custom-section-name-input {
+      font-size: 17px; font-weight: 600; border: none;
+      border-bottom: 2px solid var(--gray-200); border-radius: 0;
+      padding: 4px 0; width: 100%; outline: none; background: transparent;
+      color: var(--black);
+    }
+    .custom-section-name-input:focus { border-bottom-color: var(--black); }
+    .custom-section-remove-btn {
+      font-family: var(--font-mono); font-size: 10px; color: var(--gray-400);
+      background: none; border: 1px solid var(--gray-200); border-radius: var(--radius);
+      padding: 3px 9px; cursor: pointer; flex-shrink: 0;
+    }
+    .custom-section-remove-btn:hover { color: var(--black); border-color: var(--gray-400); }
+
+    /* ── Archetype selector ── */
+    .archetype-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .archetype-chip {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 10px 8px; border: 2px solid var(--gray-200); border-radius: var(--radius);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; text-align: center;
+    }
+    .archetype-chip:hover { border-color: var(--gray-400); }
+    .archetype-chip.selected { border-color: var(--black); background: var(--black); color: var(--white); }
+    .archetype-chip .arch-icon { font-size: 18px; }
+    .archetype-chip .arch-name { font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em; }
+    .archetype-chip .arch-trait { font-size: 9px; color: var(--gray-400); }
+    .archetype-chip.selected .arch-trait { color: rgba(255,255,255,0.6); }
+
+    /* ── Audience persona cards ── */
+    .audience-card {
+      padding: 14px; border: 1px solid var(--gray-200); border-radius: var(--radius);
+      background: var(--white); position: relative;
+    }
+    .audience-card-remove {
+      position: absolute; top: 10px; right: 10px; cursor: pointer;
+      color: var(--gray-300); font-size: 15px; line-height: 1;
+    }
+    .audience-card-remove:hover { color: var(--black); }
+    .audience-card .form-grid { margin-top: 0; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">Formili</a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Configure</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="active">Brand Kit</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Integrate</div>
+      <nav class="sidebar-nav">
+        <a href="#" onclick="showExtensionInstructions()">Extension Setup</a>
+        <a href="learn-from-samples.html">Learn from Docs</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="pricing.html">Pricing &amp; Plans</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" id="admin-sidebar-section" style="margin-top: 16px; display:none;">
+      <div class="sidebar-label">Admin</div>
+      <nav class="sidebar-nav">
+        <a href="admin.html">Admin Panel</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div style="font-size:12px; color: var(--gray-400); margin-bottom: 8px;" id="company-name"></div>
+      <span class="plan-badge trial" id="plan-badge">trial</span>
+      <div style="margin-top: 12px;">
+        <a href="#" onclick="logout()" style="font-size: 11px; color: var(--gray-400); text-decoration: none; font-family: var(--font-mono);">Sign out</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Brand Kit</h1>
+        <p class="page-subtitle">Your complete brand system. Everything enforced across all employee tools.</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-secondary" onclick="openSandbox()">Test Rules</button>
+        <button class="btn btn-primary" id="save-btn" onclick="saveKit()">Save Changes</button>
+      </div>
+    </div>
+
+    <!-- Trial Banner -->
+    <div class="upgrade-banner" id="upgrade-banner" style="display:none;">
+      <div>
+        <h3>Trial — 14 days remaining</h3>
+        <p>Upgrade to keep your team compliant after the trial ends.</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="upgradePlan('starter')">Starter — £99/mo</button>
+        <button class="btn btn-accent" onclick="upgradePlan('growth')">Growth — £299/mo</button>
+      </div>
+    </div>
+
+    <!-- ── AI Proposals Banner ── -->
+    <div id="proposals-banner">
+      <div class="proposals-banner-header">
+        <span class="proposals-banner-icon">✦</span>
+        <span class="proposals-banner-title">AI-proposed field updates from your uploaded docs</span>
+        <span class="proposals-banner-meta" id="proposals-count-label"></span>
+        <button class="proposals-banner-dismiss" title="Dismiss" onclick="dismissProposals()">×</button>
+      </div>
+      <div class="proposals-list" id="proposals-list"></div>
+      <div class="proposals-footer">
+        <span id="proposals-footer-msg">Review each field below — accept to apply, reject to skip.</span>
+        <button class="btn btn-secondary btn-sm" onclick="rejectAllProposals()">Reject all</button>
+        <button class="btn btn-primary btn-sm" onclick="acceptAllProposals()">Accept all remaining</button>
+      </div>
+    </div>
+
+    <div class="kit-layout">
+
+    <!-- ── Left section navigator ── -->
+    <nav class="kit-section-nav" id="kit-section-nav">
+      <div class="kit-nav-group">
+        <button class="kit-nav-item" data-section="brand-foundation" onclick="showSection('brand-foundation')">Brand Foundation</button>
+      </div>
+      <div class="kit-nav-group">
+        <span class="kit-nav-group-label">Language</span>
+        <button class="kit-nav-item" data-section="voice-tone" onclick="showSection('voice-tone')">Voice &amp; Tone</button>
+        <button class="kit-nav-item" data-section="terminology" onclick="showSection('terminology')">Terminology</button>
+      </div>
+      <div class="kit-nav-group">
+        <span class="kit-nav-group-label">Identity</span>
+        <button class="kit-nav-item" data-section="logo" onclick="showSection('logo')">Logo System</button>
+        <button class="kit-nav-item" data-section="colours" onclick="showSection('colours')">Colour Palette</button>
+        <button class="kit-nav-item" data-section="typography" onclick="showSection('typography')">Typography</button>
+      </div>
+      <div class="kit-nav-group">
+        <span class="kit-nav-group-label">Content</span>
+        <button class="kit-nav-item" data-section="imagery" onclick="showSection('imagery')">Imagery &amp; Photography</button>
+        <button class="kit-nav-item" data-section="illustration" onclick="showSection('illustration')">Illustration &amp; Icons</button>
+        <button class="kit-nav-item" data-section="graphic-elements" onclick="showSection('graphic-elements')">Graphic Elements</button>
+      </div>
+      <div class="kit-nav-group">
+        <span class="kit-nav-group-label">Digital</span>
+        <button class="kit-nav-item" data-section="layout" onclick="showSection('layout')">Layout &amp; Spacing</button>
+        <button class="kit-nav-item premium-locked" data-section="ui-components" onclick="showSection('ui-components')">UI Components <span class="nav-lock">★</span></button>
+        <button class="kit-nav-item premium-locked" data-section="motion" onclick="showSection('motion')">Motion &amp; Animation <span class="nav-lock">★</span></button>
+        <button class="kit-nav-item premium-locked" data-section="video" onclick="showSection('video')">Video &amp; Moving Image <span class="nav-lock">★</span></button>
+      </div>
+      <div class="kit-nav-group">
+        <span class="kit-nav-group-label">Comms</span>
+        <button class="kit-nav-item" data-section="print" onclick="showSection('print')">Print &amp; Stationery</button>
+        <button class="kit-nav-item" data-section="social" onclick="showSection('social')">Social Media</button>
+        <button class="kit-nav-item premium-locked" data-section="cobranding" onclick="showSection('cobranding')">Co-branding <span class="nav-lock">★</span></button>
+        <button class="kit-nav-item" data-section="legal" onclick="showSection('legal')">Legal &amp; Compliance</button>
+      </div>
+      <div class="kit-nav-group">
+        <span class="kit-nav-group-label">Other</span>
+        <button class="kit-nav-item premium-locked" data-section="custom-sections" onclick="showSection('custom-sections')">Custom Sections <span class="nav-lock">★</span></button>
+      </div>
+    </nav>
+
+    <!-- ── Right content panel ── -->
+    <div class="kit-section-content">
+
+    <!-- ── 0. BRAND FOUNDATION ───────────────────────────────── -->
+    <div class="form-section section-anchor" id="brand-foundation">
+      <div class="form-section-header"><h2>Brand Foundation</h2></div>
+      <div class="form-section-body">
+        <p class="form-section-desc">The strategic core of your brand — the "why" that informs every creative decision. Fill this out first.</p>
+
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <span class="sub-label sub-purple">Purpose &amp; Mission</span>
+            <label>Brand Mission <span class="label-hint">— why does your brand exist beyond making money?</span></label>
+            <textarea id="brand_mission" rows="2" placeholder="e.g. To make enterprise software as intuitive as consumer apps, so every employee can do their best work."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Brand Vision <span class="label-hint">— the future state you're working toward</span></label>
+            <textarea id="brand_vision" rows="2" placeholder="e.g. A world where no one loses hours to clunky software."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Brand Promise / Tagline <span class="label-hint">— the single sentence you want customers to remember</span></label>
+            <input type="text" id="brand_promise" placeholder="e.g. Work flows better.">
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <span class="sub-label sub-purple">Brand Values</span>
+          <label style="display:block; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--gray-500); font-weight:500; margin-bottom:4px;">Core Values <span style="text-transform:none; letter-spacing:0; font-size:11px;">— the principles your brand never compromises on (3–6 ideal)</span></label>
+          <div class="values-chip-row" id="brand-values-chips"></div>
+          <div class="value-chip-input-row" id="brand-values-add-row" style="margin-top:8px; display:none;">
+            <input type="text" id="brand-value-new-input" placeholder="e.g. Transparency" onkeydown="if(event.key==='Enter'){addBrandValue();event.preventDefault();}">
+            <button class="btn btn-secondary btn-sm" onclick="addBrandValue()">Add</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('brand-values-add-row').style.display='none'">Cancel</button>
+          </div>
+          <button class="value-chip-add" style="margin-top:8px;" onclick="document.getElementById('brand-values-add-row').style.display='flex'; document.getElementById('brand-value-new-input').focus()">+ Add value</button>
+        </div>
+
+        <div class="form-grid" style="margin-top: 24px;">
+          <div class="form-group full-width">
+            <span class="sub-label sub-blue">Positioning</span>
+            <label>Brand Positioning Statement <span class="label-hint">— for [audience], [brand] is the [category] that [differentiator]</span></label>
+            <textarea id="brand_positioning" rows="2" placeholder="For mid-size operations teams, Formili is the compliance tool that enforces brand standards automatically — so no one needs to be a brand expert."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Key Differentiators <span class="label-hint">— what makes you genuinely different from competitors</span></label>
+            <textarea id="brand_differentiators" rows="3" placeholder="1. Real-time enforcement (not a style guide PDF nobody reads)&#10;2. Works inside the tools employees already use&#10;3. AI learns from your actual brand documents, not generic rules"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <span class="sub-label sub-amber">Brand Archetype</span>
+          <label style="display:block; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--gray-500); font-weight:500; margin-bottom:4px;">Primary Archetype <span style="text-transform:none; letter-spacing:0; font-size:11px;">— click to select the character your brand most embodies</span></label>
+          <div class="archetype-grid" id="archetype-grid">
+            <div class="archetype-chip" data-arch="hero" onclick="selectArchetype('hero')"><span class="arch-icon">⚔️</span><span class="arch-name">Hero</span><span class="arch-trait">Bold · Driven</span></div>
+            <div class="archetype-chip" data-arch="sage" onclick="selectArchetype('sage')"><span class="arch-icon">📚</span><span class="arch-name">Sage</span><span class="arch-trait">Expert · Truth</span></div>
+            <div class="archetype-chip" data-arch="creator" onclick="selectArchetype('creator')"><span class="arch-icon">✨</span><span class="arch-name">Creator</span><span class="arch-trait">Innovative · Artistic</span></div>
+            <div class="archetype-chip" data-arch="caregiver" onclick="selectArchetype('caregiver')"><span class="arch-icon">🤝</span><span class="arch-name">Caregiver</span><span class="arch-trait">Empathetic · Nurturing</span></div>
+            <div class="archetype-chip" data-arch="ruler" onclick="selectArchetype('ruler')"><span class="arch-icon">👑</span><span class="arch-name">Ruler</span><span class="arch-trait">Authority · Premium</span></div>
+            <div class="archetype-chip" data-arch="rebel" onclick="selectArchetype('rebel')"><span class="arch-icon">🔥</span><span class="arch-name">Rebel</span><span class="arch-trait">Disruptive · Edgy</span></div>
+            <div class="archetype-chip" data-arch="explorer" onclick="selectArchetype('explorer')"><span class="arch-icon">🗺️</span><span class="arch-name">Explorer</span><span class="arch-trait">Freedom · Adventure</span></div>
+            <div class="archetype-chip" data-arch="jester" onclick="selectArchetype('jester')"><span class="arch-icon">🎭</span><span class="arch-name">Jester</span><span class="arch-trait">Playful · Witty</span></div>
+          </div>
+          <input type="hidden" id="brand_archetype" value="">
+        </div>
+
+        <div class="form-grid" style="margin-top: 24px;">
+          <div class="form-group full-width">
+            <span class="sub-label sub-green">Target Audience</span>
+            <label>Primary Audience <span class="label-hint">— who is your most important customer or reader?</span></label>
+            <textarea id="brand_audience_primary" rows="3" placeholder="Role: Marketing Directors and Brand Managers at mid-market B2B SaaS companies (50–500 employees)&#10;Goal: Consistent brand communication across a growing distributed team&#10;Pain point: They can't review every piece of content their team produces — things slip through"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Secondary Audience <span class="label-hint">— additional audience segments who also need to understand your brand</span></label>
+            <textarea id="brand_audience_secondary" rows="2" placeholder="Design agencies, freelancers, and contractors who produce content on behalf of the brand."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>What Your Brand Is NOT <span class="label-hint">— guard rails for anyone creating on your behalf</span></label>
+            <textarea id="brand_is_not" rows="2" placeholder="We are NOT: corporate and stiff / flashy and hype-driven / overly technical and jargon-heavy / preachy or activist-led"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 1. VOICE & TONE ─────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="voice-tone">
+      <div class="form-section-header"><h2>Voice &amp; Tone</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Formality <span class="label-hint">— Casual to Formal</span></label>
+            <div class="slider-group">
+              <input type="range" id="tone_formal" min="0" max="100" value="50">
+              <div class="slider-labels"><span>Casual</span><span>Formal</span></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confidence <span class="label-hint">— Gentle to Bold</span></label>
+            <div class="slider-group">
+              <input type="range" id="tone_bold" min="0" max="100" value="50">
+              <div class="slider-labels"><span>Gentle</span><span>Bold</span></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Length <span class="label-hint">— Detailed to Concise</span></label>
+            <div class="slider-group">
+              <input type="range" id="tone_concise" min="0" max="100" value="50">
+              <div class="slider-labels"><span>Detailed</span><span>Concise</span></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Reading Level</label>
+            <select id="reading_level">
+              <option value="simple">Simple — clear and accessible</option>
+              <option value="professional" selected>Professional — standard business</option>
+              <option value="academic">Academic — technical and precise</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Emoji Policy</label>
+            <select id="emoji_policy">
+              <option value="never">Never — no emojis anywhere</option>
+              <option value="internal_only" selected>Internal only — Slack/internal OK</option>
+              <option value="always_ok">Always OK — emojis allowed everywhere</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Exclamation Marks</label>
+            <select id="exclamation_policy">
+              <option value="never">Never use them</option>
+              <option value="sparingly" selected>Sparingly — max one per message</option>
+              <option value="ok">Fine to use freely</option>
+            </select>
+          </div>
+        </div>
+        <div class="toggle-block" style="margin-top: 24px;">
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <span class="toggle-label">Active Voice</span>
+              <span class="toggle-desc">Flag passive constructions and suggest active alternatives</span>
+            </div>
+            <label class="toggle"><input type="checkbox" id="active_voice" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <span class="toggle-label">Oxford Comma</span>
+              <span class="toggle-desc">Require serial commas in lists (red, white, and blue)</span>
+            </div>
+            <label class="toggle"><input type="checkbox" id="oxford_comma" checked><span class="toggle-slider"></span></label>
+          </div>
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <span class="toggle-label">British English</span>
+              <span class="toggle-desc">Prefer -ise spellings, 'whilst', etc. Uncheck for American English.</span>
+            </div>
+            <label class="toggle"><input type="checkbox" id="british_english"><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top: 24px;">
+          <div class="form-group full-width">
+            <label>Brand Personality <span class="label-hint">— 3–5 adjectives that describe your brand voice</span></label>
+            <input type="text" id="brand_personality" placeholder="e.g. bold, warm, direct, expert, approachable">
+          </div>
+          <div class="form-group full-width">
+            <label>Tone by Context <span class="label-hint">— how tone shifts across different situations</span></label>
+            <textarea id="tone_context_rules" rows="3" placeholder="External emails: formal and confident&#10;Slack/internal: relaxed, casual OK&#10;Social media: upbeat, punchy, no jargon&#10;Legal docs: precise, neutral, no contractions"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. TERMINOLOGY ─────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="terminology">
+      <div class="form-section-header"><h2>Terminology &amp; Language</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Banned Words &amp; Phrases <span class="label-hint">— type and press Enter</span></label>
+            <div class="tag-input-container" id="banned-words-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Preferred Alternatives <span class="label-hint">— format: wrong → right, one per line</span></label>
+            <textarea id="preferred_alternatives" rows="4" placeholder="leverage → use&#10;circle back → follow up&#10;synergy → collaboration&#10;touch base → check in"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Company Name Usage</label>
+            <input type="text" id="company_name_usage" placeholder="Always 'Acme', never 'the company' or 'we'">
+          </div>
+          <div class="form-group">
+            <label>What Do You Call Customers?</label>
+            <select id="customer_term">
+              <option value="customers">Customers</option>
+              <option value="clients">Clients</option>
+              <option value="users">Users</option>
+              <option value="members">Members</option>
+              <option value="partners">Partners</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Number, Date &amp; Currency Rules</label>
+            <textarea id="number_rules" rows="2" placeholder="Write numbers one to nine in full. Use £ not GBP. Dates: 12 January 2025 (no ordinals). Percentages: 45% not 45 per cent."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 3. LOGO SYSTEM ─────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="logo">
+      <div class="form-section-header"><h2>Logo System</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Primary Logo <span class="label-hint">— full version with symbol + wordmark</span></label>
+            <div class="logo-upload-area" id="logo-primary-area" onclick="triggerLogoUpload('primary', event)">
+              <span class="logo-upload-clear" onclick="clearLogoUpload('primary', event)">×</span>
+              <img id="logo-primary-img" alt="Primary logo">
+              <div class="logo-upload-placeholder" id="logo-primary-ph">
+                <div class="logo-upload-icon">↑</div>
+                <div class="logo-upload-label">Upload primary logo</div>
+                <div class="logo-upload-sub">SVG · PNG · JPG — max 2 MB</div>
+              </div>
+            </div>
+            <input type="file" id="logo-primary-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleLogoUpload('primary', this)">
+            <textarea id="logo_primary_desc" rows="2" placeholder="Optional: describe usage (e.g. Default horizontal lockup)" style="margin-top:8px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Secondary Logo <span class="label-hint">— simplified or condensed version</span></label>
+            <div class="logo-upload-area" id="logo-secondary-area" onclick="triggerLogoUpload('secondary', event)">
+              <span class="logo-upload-clear" onclick="clearLogoUpload('secondary', event)">×</span>
+              <img id="logo-secondary-img" alt="Secondary logo">
+              <div class="logo-upload-placeholder" id="logo-secondary-ph">
+                <div class="logo-upload-icon">↑</div>
+                <div class="logo-upload-label">Upload secondary logo</div>
+                <div class="logo-upload-sub">SVG · PNG · JPG — max 2 MB</div>
+              </div>
+            </div>
+            <input type="file" id="logo-secondary-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleLogoUpload('secondary', this)">
+            <textarea id="logo_secondary_desc" rows="2" placeholder="Optional: describe usage (e.g. Stacked version for compact spaces)" style="margin-top:8px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Icon / Logomark <span class="label-hint">— symbol only, no text</span></label>
+            <div class="logo-upload-area" id="logo-icon-area" onclick="triggerLogoUpload('icon', event)">
+              <span class="logo-upload-clear" onclick="clearLogoUpload('icon', event)">×</span>
+              <img id="logo-icon-img" alt="Icon logomark">
+              <div class="logo-upload-placeholder" id="logo-icon-ph">
+                <div class="logo-upload-icon">↑</div>
+                <div class="logo-upload-label">Upload icon / logomark</div>
+                <div class="logo-upload-sub">SVG · PNG · JPG — max 2 MB</div>
+              </div>
+            </div>
+            <input type="file" id="logo-icon-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleLogoUpload('icon', this)">
+            <input type="text" id="logo_icon_desc" placeholder="Optional: usage note (e.g. For favicons and watermarks)" style="margin-top:8px;">
+          </div>
+          <div class="form-group">
+            <label>Wordmark <span class="label-hint">— text only, no symbol</span></label>
+            <div class="logo-upload-area" id="logo-wordmark-area" onclick="triggerLogoUpload('wordmark', event)">
+              <span class="logo-upload-clear" onclick="clearLogoUpload('wordmark', event)">×</span>
+              <img id="logo-wordmark-img" alt="Wordmark">
+              <div class="logo-upload-placeholder" id="logo-wordmark-ph">
+                <div class="logo-upload-icon">↑</div>
+                <div class="logo-upload-label">Upload wordmark</div>
+                <div class="logo-upload-sub">SVG · PNG · JPG — max 2 MB</div>
+              </div>
+            </div>
+            <input type="file" id="logo-wordmark-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleLogoUpload('wordmark', this)">
+            <input type="text" id="logo_wordmark_desc" placeholder="Optional: usage note (e.g. For editorial contexts)" style="margin-top:8px;">
+          </div>
+          <div class="form-group">
+            <label>Clear Space Rules</label>
+            <input type="text" id="logo_clear_space" placeholder="Minimum 1× the height of the logo mark on all four sides">
+          </div>
+          <div class="form-group">
+            <label>Minimum Size Rules</label>
+            <input type="text" id="logo_min_size" placeholder="Digital: 120px wide. Print: 30mm wide. Below this, use icon only.">
+          </div>
+          <div class="form-group full-width">
+            <label>Colour Variants Available <span class="label-hint">— press Enter to add</span></label>
+            <div class="tag-input-container" id="logo-variants-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Background Colours <span class="label-hint">— colours the logo may sit on (press Enter)</span></label>
+            <div class="tag-input-container" id="logo-bg-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>What You Must Never Do <span class="label-hint">— one rule per line</span></label>
+            <textarea id="logo_dont_dos" rows="4" placeholder="Never stretch or distort the logo&#10;Never rotate it&#10;Never add drop shadows or effects&#10;Never change the logo colours&#10;Never place it on a busy or patterned background&#10;Never outline or add a stroke"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>File Formats</label>
+            <input type="text" id="logo_file_formats" placeholder="SVG for digital (scalable), EPS for print, PNG with transparent background for overlays">
+          </div>
+        </div>
+        <div style="margin-top: 0;">
+          <label style="display:block; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 5px;">Additional Logo Rules <span style="text-transform:none; letter-spacing:0; font-size:11px;">— anything not covered above</span></label>
+          <textarea id="logo_rules" rows="2" placeholder="Any additional logo rules not covered above"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 4. COLOUR PALETTE ──────────────────────────────────── -->
+    <div class="form-section section-anchor" id="colours">
+      <div class="form-section-header"><h2>Colour Palette</h2></div>
+      <div class="form-section-body">
+        <p class="form-section-desc">For each colour enter HEX, RGB, CMYK, and Pantone where available.</p>
+
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span class="sub-label sub-amber">Primary Colours</span>
+            <button class="add-row-btn" onclick="addColourRow('primary-colours')">+ Add colour</button>
+          </div>
+          <div class="colour-row-headers">
+            <span></span>
+            <span class="colour-col-label">Name</span>
+            <span class="colour-col-label">HEX</span>
+            <span class="colour-col-label">RGB</span>
+            <span class="colour-col-label">CMYK</span>
+            <span class="colour-col-label">Pantone</span>
+            <span></span>
+          </div>
+          <div class="colour-list" id="primary-colours"></div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span class="sub-label sub-gray">Secondary Colours</span>
+            <button class="add-row-btn" onclick="addColourRow('secondary-colours')">+ Add colour</button>
+          </div>
+          <div class="colour-list" id="secondary-colours"></div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span class="sub-label sub-rose">Accent Colours</span>
+            <button class="add-row-btn" onclick="addColourRow('accent-colours')">+ Add colour</button>
+          </div>
+          <div class="colour-list" id="accent-colours"></div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span class="sub-label sub-gray">Neutral / Background Colours</span>
+            <button class="add-row-btn" onclick="addColourRow('neutral-colours')">+ Add colour</button>
+          </div>
+          <div class="colour-list" id="neutral-colours"></div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 24px;">
+          <div style="grid-column: 1/-1; margin-bottom: 12px;"><span class="sub-label sub-green">Semantic / UI Colours</span></div>
+          <div class="form-group">
+            <label>Success</label>
+            <div class="color-row">
+              <div class="color-swatch" id="sem-success-swatch" style="background:#22c55e;" onclick="document.getElementById('sem_success_picker').click()"></div>
+              <input type="color" id="sem_success_picker" value="#22c55e" oninput="updateSemColor('success',this.value)">
+              <input type="text" id="sem_success" value="#22c55e" oninput="updateSemColorText('success',this.value)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Error</label>
+            <div class="color-row">
+              <div class="color-swatch" id="sem-error-swatch" style="background:#ef4444;" onclick="document.getElementById('sem_error_picker').click()"></div>
+              <input type="color" id="sem_error_picker" value="#ef4444" oninput="updateSemColor('error',this.value)">
+              <input type="text" id="sem_error" value="#ef4444" oninput="updateSemColorText('error',this.value)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Warning</label>
+            <div class="color-row">
+              <div class="color-swatch" id="sem-warning-swatch" style="background:#f59e0b;" onclick="document.getElementById('sem_warning_picker').click()"></div>
+              <input type="color" id="sem_warning_picker" value="#f59e0b" oninput="updateSemColor('warning',this.value)">
+              <input type="text" id="sem_warning" value="#f59e0b" oninput="updateSemColorText('warning',this.value)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Info</label>
+            <div class="color-row">
+              <div class="color-swatch" id="sem-info-swatch" style="background:#3b82f6;" onclick="document.getElementById('sem_info_picker').click()"></div>
+              <input type="color" id="sem_info_picker" value="#3b82f6" oninput="updateSemColor('info',this.value)">
+              <input type="text" id="sem_info" value="#3b82f6" oninput="updateSemColorText('info',this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Colour Usage Rules <span class="label-hint">— proportion guidelines</span></label>
+            <textarea id="colour_usage_rules" rows="2" placeholder="60% primary, 30% secondary, 10% accent. Neutral colours for backgrounds and body text only."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Colour Combinations to Avoid</label>
+            <textarea id="colour_forbidden_combos" rows="2" placeholder="Never red text on green background. Never use accent colour as a background for large areas."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Accessible Colour Pairs <span class="label-hint">— WCAG-compliant combinations</span></label>
+            <textarea id="colour_accessible_pairs" rows="2" placeholder="#0066FF on white — WCAG AA ✓&#10;White text on #0a0a0a — WCAG AAA ✓&#10;#0a0a0a on #f5f5f5 — WCAG AAA ✓"></textarea>
+          </div>
+          <div class="form-group full-width"><span class="sub-label sub-blue">Quick Picks &amp; Rules</span></div>
+          <div class="form-group">
+            <label>Primary Brand Color <span class="label-hint">— quick pick (syncs above)</span></label>
+            <div class="color-row">
+              <div class="color-swatch" id="primary-swatch" style="background:#0066FF;" onclick="document.getElementById('primary_color_picker').click()"></div>
+              <input type="color" id="primary_color_picker" value="#0066FF" oninput="updateColor('primary',this.value)">
+              <input type="text" id="primary_color" value="#0066FF" oninput="updateColorFromText('primary',this.value)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Secondary Brand Color</label>
+            <div class="color-row">
+              <div class="color-swatch" id="secondary-swatch" style="background:#cccccc;" onclick="document.getElementById('secondary_color_picker').click()"></div>
+              <input type="color" id="secondary_color_picker" value="#cccccc" oninput="updateColor('secondary',this.value)">
+              <input type="text" id="secondary_color" value="#cccccc" oninput="updateColorFromText('secondary',this.value)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Accent Color</label>
+            <div class="color-row">
+              <div class="color-swatch" id="accent-swatch" style="background:#FF6600;" onclick="document.getElementById('accent_color_picker').click()"></div>
+              <input type="color" id="accent_color_picker" value="#FF6600" oninput="updateColor('accent',this.value)">
+              <input type="text" id="accent_color" value="#FF6600" oninput="updateColorFromText('accent',this.value)">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Chart Color Palette <span class="label-hint">— hex values, comma separated</span></label>
+            <input type="text" id="chart_colors" placeholder="#0066FF, #FF6600, #00AA44, #CC0000">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 5. TYPOGRAPHY ─────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="typography">
+      <div class="form-section-header"><h2>Typography</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Primary Typeface <span class="label-hint">— headings and display</span></label>
+            <input type="text" id="type_primary" placeholder="Inter, Graphik, GT Walsheim…">
+          </div>
+          <div class="form-group">
+            <label>Secondary Typeface <span class="label-hint">— body copy</span></label>
+            <input type="text" id="type_secondary" placeholder="Georgia, Tiempos, Source Serif…">
+          </div>
+          <div class="form-group">
+            <label>Monospace Typeface <span class="label-hint">— code and data</span></label>
+            <input type="text" id="type_mono" placeholder="JetBrains Mono, Fira Code, DM Mono…">
+          </div>
+          <div class="form-group">
+            <label>Fallback Fonts <span class="label-hint">— web-safe alternatives</span></label>
+            <input type="text" id="type_fallbacks" placeholder="system-ui, -apple-system, Helvetica Neue, sans-serif">
+          </div>
+          <div class="form-group">
+            <label>Heading Capitalisation</label>
+            <select id="type_heading_case">
+              <option value="sentence">Sentence case</option>
+              <option value="title">Title Case</option>
+              <option value="allcaps">ALL CAPS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Max Line Length <span class="label-hint">— characters per line</span></label>
+            <input type="number" id="type_max_line" value="75" min="40" max="120" placeholder="75">
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Fonts <span class="label-hint">— press Enter to add</span></label>
+            <div class="tag-input-container" id="approved-fonts-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Licensing Notes</label>
+            <input type="text" id="type_licensing" placeholder="Inter — SIL Open Font License (free). DM Sans — Google Fonts (free). Graphik — Licensed via ABC Type (paid, design team only).">
+          </div>
+        </div>
+
+        <div style="margin-top: 24px;" data-adv-container="typography">
+          <span class="sub-label sub-amber">Type Scale</span>
+          <table class="type-scale-table">
+            <thead>
+              <tr>
+                <th style="width:80px;">Level</th>
+                <th>Size</th>
+                <th>Weight</th>
+                <th>Line Height</th>
+                <th>Letter Spacing</th>
+              </tr>
+            </thead>
+            <tbody id="type-scale-body">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 6. IMAGERY & PHOTOGRAPHY ──────────────────────────── -->
+    <div class="form-section section-anchor" id="imagery">
+      <div class="form-section-header"><h2>Imagery &amp; Photography</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Photography Style</label>
+            <textarea id="imagery_style" rows="2" placeholder="Candid, natural light, authentic people in real work contexts. Avoid overly staged or studio shots."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Subject Matter &amp; Mood</label>
+            <textarea id="imagery_subjects" rows="2" placeholder="Real teams at work. Diverse, inclusive representation. Warm, optimistic mood. Natural environments preferred over offices."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Colour Treatment</label>
+            <textarea id="imagery_colour" rows="2" placeholder="Natural, true-to-life colours. Slight warm grade. Never heavy filters, duotone, or desaturation."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>What to Avoid</label>
+            <textarea id="imagery_avoid" rows="3" placeholder="No stock photo clichés: handshakes, lightbulbs, 'diverse team smiling at laptop'. No heavily filtered images. No stock watermarks. Avoid overly corporate boardroom scenes."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Image Sources</label>
+            <textarea id="imagery_sources" rows="2" placeholder="Getty Images (paid license). Unsplash (free, credit required). Proprietary photography from brand shoots. Shutterstock not approved."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Aspect Ratios <span class="label-hint">— one per line with context</span></label>
+            <textarea id="imagery_ratios" rows="3" placeholder="16:9 — hero sections and videos&#10;1:1 — social media and thumbnails&#10;4:3 — blog post headers&#10;3:2 — editorial feature images"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Image Composition Rules</label>
+            <textarea id="imagery_composition" rows="2" placeholder="Text overlay safe zone: bottom 30% with gradient. Leave 20% breathing room at edges. Subject should fill at least 60% of frame."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 7. ILLUSTRATION & ICONOGRAPHY ─────────────────────── -->
+    <div class="form-section section-anchor" id="illustration">
+      <div class="form-section-header"><h2>Illustration &amp; Iconography</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Illustration Style</label>
+            <select id="illus_style">
+              <option value="">— Select —</option>
+              <option value="flat">Flat / geometric</option>
+              <option value="isometric">Isometric</option>
+              <option value="3d">3D rendered</option>
+              <option value="hand_drawn">Hand drawn / sketchy</option>
+              <option value="abstract">Abstract / conceptual</option>
+              <option value="line">Line art</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stroke Weight</label>
+            <select id="illus_stroke">
+              <option value="">— Select —</option>
+              <option value="thin">Thin (1-1.5px)</option>
+              <option value="regular">Regular (2px)</option>
+              <option value="thick">Thick (2.5-3px)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Corner Style</label>
+            <select id="illus_corners">
+              <option value="">— Select —</option>
+              <option value="sharp">Sharp / geometric</option>
+              <option value="slightly_rounded">Slightly rounded</option>
+              <option value="fully_rounded">Fully rounded</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Icon Style</label>
+            <select id="illus_icon_style">
+              <option value="">— Select —</option>
+              <option value="outline">Outline only</option>
+              <option value="filled">Filled</option>
+              <option value="duotone">Duotone</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Icon Libraries <span class="label-hint">— press Enter to add</span></label>
+            <div class="tag-input-container" id="illus-libs-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Colour Rules for Illustrations</label>
+            <textarea id="illus_colour_rules" rows="2" placeholder="Must use brand palette only. No gradients unless part of the approved style. Max 3 colours per illustration."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>When to Use Illustrations vs Photography</label>
+            <textarea id="illus_usage" rows="2" placeholder="Use illustrations for: concepts, flows, how-it-works diagrams, empty states. Use photography for: homepage hero, team pages, social posts featuring people."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 7b. GRAPHIC ELEMENTS ──────────────────────────────── -->
+    <div class="form-section section-anchor" id="graphic-elements">
+      <div class="form-section-header"><h2>Graphic Elements</h2></div>
+      <div class="form-section-body">
+        <p class="form-section-desc">Brand shapes, patterns, textures, and decorative devices that create visual consistency beyond the logo.</p>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <span class="sub-label sub-green">Brand Shape &amp; Device</span>
+            <label>Primary Graphic Device <span class="label-hint">— the recurring visual element or shape unique to your brand</span></label>
+            <textarea id="graphic_device" rows="2" placeholder="e.g. A rotated 45° square used to frame photos, highlight text, or add colour — outlined in white for visual rhythm. Multiple squares create layering effects."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>How &amp; Where to Use It <span class="label-hint">— specific contexts where this element appears</span></label>
+            <textarea id="graphic_device_usage" rows="3" placeholder="Use on: slide covers, social post frames, section dividers, pull quotes&#10;Do not use on: body text areas, product UI, email body&#10;Always keep at least one edge cropped off-canvas for dynamism"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <span class="sub-label sub-green">Pattern &amp; Texture</span>
+            <label>Brand Pattern Description <span class="label-hint">— describe your approved background pattern or texture</span></label>
+            <textarea id="graphic_pattern" rows="2" placeholder="e.g. Isometric dot grid at 8px spacing, 4% opacity on white. Never use on dark backgrounds. Available as SVG from brand drive."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Pattern Approved Colours</label>
+            <input type="text" id="graphic_pattern_colors" placeholder="Primary brand colour at 5–8% opacity on white only">
+          </div>
+          <div class="form-group">
+            <label>Maximum Pattern Coverage</label>
+            <input type="text" id="graphic_pattern_coverage" placeholder="e.g. Never more than 40% of any layout surface">
+          </div>
+
+          <div class="form-group full-width">
+            <span class="sub-label sub-green">Dividers &amp; Rules</span>
+            <label>Line &amp; Divider Style <span class="label-hint">— how section breaks and dividers look</span></label>
+            <input type="text" id="graphic_dividers" placeholder="e.g. 1px solid brand grey (#e5e5e5) for content dividers. 4px brand colour bar for major section breaks. No decorative flourishes.">
+          </div>
+          <div class="form-group full-width">
+            <label>What Graphic Elements Must Never Be Used</label>
+            <textarea id="graphic_forbidden" rows="3" placeholder="No clip art or stock decorative elements&#10;No gradients unless explicitly defined in this guide&#10;No drop shadows on brand shapes&#10;No rotating the brand shape beyond 45°&#10;No mixing multiple graphic devices in the same layout"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <span class="sub-label sub-green">Graphic Element Files</span>
+            <label>Where to Find Official Assets <span class="label-hint">— link to brand drive, Figma file, or SharePoint</span></label>
+            <input type="text" id="graphic_asset_location" placeholder="e.g. Figma: Brand Assets 2025 (link in Notion). SharePoint: Marketing > Brand > Graphic Elements folder">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 8. LAYOUT & SPACING ────────────────────────────────── -->
+    <div class="form-section section-anchor" id="layout">
+      <div class="form-section-header"><h2>Layout &amp; Spacing</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Grid System</label>
+            <select id="layout_grid">
+              <option value="12">12-column grid</option>
+              <option value="8">8-column grid</option>
+              <option value="16">16-column grid</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Gutter Width</label>
+            <input type="text" id="layout_gutter" placeholder="24px">
+          </div>
+          <div class="form-group">
+            <label>Page Margin</label>
+            <input type="text" id="layout_margin" placeholder="56px desktop, 24px mobile">
+          </div>
+          <div class="form-group">
+            <label>Max Content Width</label>
+            <input type="text" id="layout_max_width" placeholder="1280px">
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;" data-adv-container="layout">
+          <span class="sub-label">Spacing Scale</span>
+          <span style="font-size:11px; color:var(--gray-400);">— click to toggle approved values</span>
+          <div class="spacing-scale" id="spacing-scale">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 20px;">
+          <div class="form-group">
+            <label>Border Radius</label>
+            <input type="text" id="layout_radius" placeholder="6px (small), 10px (medium), 16px (large), 9999px (pill)">
+          </div>
+          <div class="form-group">
+            <label>Shadow / Elevation System</label>
+            <input type="text" id="layout_shadows" placeholder="None, Subtle (0 1px 4px rgba(0,0,0,0.08)), Medium, Strong">
+          </div>
+          <div class="form-group full-width">
+            <label>Divider &amp; Border Style</label>
+            <input type="text" id="layout_borders" placeholder="1px solid #ebebeb — use for cards, tables, and section separators">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 9. UI COMPONENTS ────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="ui-components">
+      <div class="form-section-header"><h2>UI Components</h2></div>
+      <div class="form-section-body">
+        <p class="form-section-desc">Reference specs for teams building digital products.</p>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Button Styles</label>
+            <textarea id="ui_buttons" rows="3" placeholder="Primary: filled, brand colour, white text, 8px 20px padding, radius 6px&#10;Secondary: outlined, 1px border, brand colour text&#10;Ghost: no border, brand colour text&#10;Danger: red (#ef4444) filled, for destructive actions&#10;Sizes: sm (32px h), md (40px h), lg (48px h)"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Form Input Styles</label>
+            <textarea id="ui_forms" rows="2" placeholder="Height: 40px. Border: 1px solid #d4d4d4. Focus: 1px solid #0a0a0a, no box-shadow. Border radius: 6px. Font size: 14px."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Card Styles</label>
+            <textarea id="ui_cards" rows="2" placeholder="White background. Border: 1px solid #ebebeb. Border radius: 10px. Shadow: subtle only. Padding: 24px."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Badge &amp; Tag Styles</label>
+            <textarea id="ui_badges" rows="2" placeholder="Small pill shape. Font: monospace, 10px, uppercase. Severity colours: low (yellow), medium (orange), high (red)."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Chart &amp; Graph Standards</label>
+            <textarea id="ui_charts" rows="2" placeholder="Bar charts for comparisons. Line charts for trends. No 3D charts. Use brand chart palette. Always include accessible labels (not just colour)."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Loading, Empty &amp; Error States</label>
+            <textarea id="ui_states" rows="3" placeholder="Loading: spinner animation (120ms), neutral grey.&#10;Empty state: icon + heading + description + optional CTA.&#10;Error: red border on affected element + inline error message below."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 10. MOTION & ANIMATION ─────────────────────────────── -->
+    <div class="form-section section-anchor" id="motion">
+      <div class="form-section-header"><h2>Motion &amp; Animation</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Animation Personality</label>
+            <select id="motion_personality">
+              <option value="">— Select —</option>
+              <option value="snappy">Snappy and responsive</option>
+              <option value="smooth">Smooth and fluid</option>
+              <option value="slow">Slow and cinematic</option>
+              <option value="minimal">Minimal — almost no animation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Default Duration</label>
+            <input type="text" id="motion_duration" placeholder="150ms micro-interactions, 300ms page transitions">
+          </div>
+          <div class="form-group">
+            <label>Easing Curve</label>
+            <input type="text" id="motion_easing" placeholder="ease-out for entrances, ease-in for exits, ease-in-out for repositions">
+          </div>
+          <div class="form-group">
+            <label>Reduced Motion Policy</label>
+            <select id="motion_reduced">
+              <option value="respect">Respect prefers-reduced-motion</option>
+              <option value="always_animate">Always animate</option>
+              <option value="no_animation">No animation ever</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>What Should Animate vs Be Instant</label>
+            <textarea id="motion_rules" rows="3" placeholder="Animate: modal open/close, dropdown, page transitions, skeleton loading, hover states.&#10;Instant: toggle switches, form validation, error messages (must be immediate for accessibility)."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 10b. VIDEO & MOVING IMAGE ────────────────────────────── -->
+    <div class="form-section section-anchor" id="video">
+      <div class="form-section-header"><h2>Video &amp; Moving Image</h2></div>
+      <div class="form-section-body">
+        <p class="form-section-desc">Guidelines for video production, social clips, presentations, and any moving-image content published under your brand.</p>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <span class="sub-label sub-indigo">Style &amp; Tone</span>
+            <label>Video Style <span class="label-hint">— the visual and editorial feel of brand videos</span></label>
+            <textarea id="video_style" rows="2" placeholder="e.g. Clean, minimal cuts. Real people over animation. Interview-led with B-roll. Warm but professional colour grade. Never VHS or retro filters."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Pacing</label>
+            <select id="video_pacing">
+              <option value="">— Select —</option>
+              <option value="slow">Slow &amp; considered (documentary)</option>
+              <option value="moderate">Moderate (professional explainer)</option>
+              <option value="fast">Fast-cut (social / punchy)</option>
+              <option value="mixed">Mixed — adapts to format</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Music Policy</label>
+            <select id="video_music">
+              <option value="">— Select —</option>
+              <option value="none">No music — silence or ambient only</option>
+              <option value="licensed_library">Licensed library only (Artlist, Epidemic Sound)</option>
+              <option value="commissioned">Commissioned / original only</option>
+              <option value="any_licensed">Any properly licensed music</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <span class="sub-label sub-indigo">Thumbnails</span>
+            <label>Thumbnail Style <span class="label-hint">— how video thumbnails look across platforms</span></label>
+            <textarea id="video_thumbnails" rows="3" placeholder="YouTube: 1280×720px. Logo in top-left corner at 25% width. Title text max 5 words in brand font, bottom-left, white with dark backing. Human face preferred.&#10;LinkedIn: Same template, no face required. Use abstract brand visual instead."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <span class="sub-label sub-indigo">Captions &amp; Subtitles</span>
+            <label>Caption Policy</label>
+            <select id="video_captions">
+              <option value="always">Always — all published videos must have captions</option>
+              <option value="external_only">External videos only — internal/Slack OK without</option>
+              <option value="when_audio">When audio is required to understand the video</option>
+              <option value="never">Never required</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Caption Style <span class="label-hint">— font, position, and look of subtitles</span></label>
+            <input type="text" id="video_caption_style" placeholder="e.g. Open captions: brand sans-serif, white text, dark background pill, centred bottom, 16sp">
+          </div>
+
+          <div class="form-group">
+            <span class="sub-label sub-indigo">Intro &amp; Outro</span>
+            <label>Intro Duration &amp; Style</label>
+            <input type="text" id="video_intro" placeholder="e.g. 3-second animated logo sting. No verbal intro ('Hey guys'). Jump straight to value.">
+          </div>
+          <div class="form-group">
+            <label>Outro / End Card</label>
+            <input type="text" id="video_outro" placeholder="e.g. 5-second end card: logo centre, subscribe button, 2 suggested videos. No music outro.">
+          </div>
+
+          <div class="form-group full-width">
+            <span class="sub-label sub-indigo">Distribution</span>
+            <label>Approved Platforms <span class="label-hint">— press Enter to add</span></label>
+            <div class="tag-input-container" id="video-platforms-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Video File &amp; Export Specs <span class="label-hint">— for editors and agencies</span></label>
+            <textarea id="video_specs" rows="2" placeholder="Master: MP4, H.264, 4K/1080p, AAC audio 48kHz. Web: 1080p, max 50MB. Social: 1080×1080 for feed, 1080×1920 for stories/reels."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 11. PRINT & STATIONERY ─────────────────────────────── -->
+    <div class="form-section section-anchor" id="print">
+      <div class="form-section-header"><h2>Print &amp; Stationery</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Business Card Specs</label>
+            <textarea id="print_biz_card" rows="2" placeholder="85mm × 55mm. Front: logo top-left, name and title bottom-left. Back: primary colour background, white logo centred. Font: DM Sans, 8pt for details."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Letterhead Template</label>
+            <textarea id="print_letterhead" rows="2" placeholder="A4. Logo top-left. Company address bottom-left, 8pt, grey. Blue accent bar along the top (4mm). Body text area: 20mm margins."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Email Signature Format <span class="label-hint">— describe the layout and fields</span></label>
+            <textarea id="print_email_sig" rows="4" placeholder="First Last | Job Title&#10;Company Name&#10;+44 7XXX XXXXXX | hello@company.com&#10;company.com&#10;&#10;Rules: No quotes, no images, no social icons in external signatures. Plain text fallback must exist."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Presentation Template Notes</label>
+            <textarea id="print_presentation" rows="2" placeholder="Slide master: black title slide, white content slides. Heading: DM Sans 40pt bold. Body: DM Sans 18pt regular. Never use WordArt or built-in animations."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Brand Patterns or Textures</label>
+            <textarea id="print_patterns" rows="2" placeholder="Dot grid pattern available for slide backgrounds. Use sparingly at 5% opacity. No other textures approved."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 12. SOCIAL MEDIA ───────────────────────────────────── -->
+    <div class="form-section section-anchor" id="social">
+      <div class="form-section-header"><h2>Social Media</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Profile Picture Specs</label>
+            <textarea id="social_profile_specs" rows="2" placeholder="LinkedIn, Twitter/X: 400×400px PNG, icon-only logo on white background.&#10;Instagram: same. Facebook: 170×170px."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Cover Image Specs</label>
+            <textarea id="social_cover_specs" rows="2" placeholder="LinkedIn: 1584×396px. Twitter/X: 1500×500px. Facebook: 851×315px. Use approved hero imagery with logo watermark bottom-right."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Hashtags <span class="label-hint">— press Enter to add</span></label>
+            <div class="tag-input-container" id="social-hashtags-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Post Template Guidelines</label>
+            <textarea id="social_post_templates" rows="3" placeholder="Always lead with the key point — don't bury the lede.&#10;Hook in first line, no more than 2 emojis per post.&#10;End with a question or CTA. Hashtags go at the end."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>How to Handle Mentions &amp; Replies</label>
+            <textarea id="social_replies" rows="2" placeholder="Respond to all mentions within 24h. Match the tone of the platform (warmer on Instagram, more professional on LinkedIn). Never engage with trolls publicly."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Watermark Style for Owned Content</label>
+            <input type="text" id="social_watermark" placeholder="Logo at 60% opacity, bottom-right, 24px from edges. White version only.">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 13. CO-BRANDING ────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="cobranding">
+      <div class="form-section-header"><h2>Co-branding Rules</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Logo Placement When Co-branded</label>
+            <textarea id="cobrand_placement" rows="2" placeholder="Our logo always on the left. Partner logo on the right. Separator: thin vertical line (1px, grey) or 'x' in neutral grey, 16px."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Size Ratio Rules</label>
+            <textarea id="cobrand_ratio" rows="2" placeholder="Logos should appear at similar visual weight. Our logo must not be smaller than 80% of the partner logo's visual size."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Approved Lockup Arrangements</label>
+            <textarea id="cobrand_lockups" rows="2" placeholder="Horizontal only (side by side). Never stacked vertically. Clear space of 2× logo height between logos."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>What Partners Must Never Do</label>
+            <textarea id="cobrand_forbidden" rows="3" placeholder="Never alter our logo colours, proportions, or spacing.&#10;Never use our logo as a background element.&#10;Never combine our logo with theirs in a single merged mark.&#10;Never use outdated logo versions.&#10;Any co-branded material must be approved by our brand team before publishing."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 14. LEGAL & COMPLIANCE ─────────────────────────────── -->
+    <div class="form-section section-anchor" id="legal">
+      <div class="form-section-header"><h2>Legal &amp; Compliance</h2></div>
+      <div class="form-section-body">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Banned Legal Phrases <span class="label-hint">— phrases that could create legal liability, press Enter to add</span></label>
+            <div class="tag-input-container" id="legal-phrases-input"></div>
+          </div>
+          <div class="form-group full-width">
+            <label>Custom Rules <span class="label-hint">— freeform brand rules that don't fit above</span></label>
+            <textarea id="custom_rules" rows="5" placeholder="Examples:&#10;- Always capitalise 'Platform' when referring to our product&#10;- Never mention competitors by name&#10;- Product names are always in Title Case&#10;- Never make ROI or performance guarantees&#10;- Beta features must be labelled as 'Early Access'"></textarea>
+          </div>
+          <div class="form-group full-width" id="learned-rules-section" style="display:none;">
+            <label>AI-Learned Rules <span class="label-hint">— extracted from your uploaded brand documents</span></label>
+            <div class="learned-rules-list" id="learned-rules-list"></div>
+            <a href="learn-from-samples.html" style="display:inline-block; margin-top:10px; font-size:11px; font-family:var(--font-mono); color:var(--gray-400); text-decoration:none;" onmouseover="this.style.color='var(--black)'" onmouseout="this.style.color='var(--gray-400)'">+ Upload more documents →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CUSTOM SECTIONS ────────────────────────────────────── -->
+    <div class="form-section section-anchor" id="custom-sections">
+      <div class="form-section-header">
+        <h2>Custom Sections</h2>
+      </div>
+      <div class="form-section-body">
+        <p class="form-section-desc">Add any brand guidelines that don't fit the categories above — event guidelines, merchandise specs, partner onboarding notes, tone by department, or anything your team needs.</p>
+        <div id="custom-sections-list"></div>
+        <button class="add-custom-section-btn" onclick="addCustomSection()">
+          <span style="font-size:16px;">+</span> Add custom section
+        </button>
+      </div>
+    </div>
+
+    </div><!-- /.kit-section-content -->
+    </div><!-- /.kit-layout -->
+
+    <!-- ── API KEY — admin-only, revealed by JS ────────────────── -->
+    <div class="form-section" id="api-key-section" style="margin-top: 24px; display:none;">
+      <div class="form-section-header"><h2>API Key</h2></div>
+      <div class="form-section-body">
+        <p class="form-section-desc">Use this key to authenticate the Chrome extension and direct API calls. Only admins can view and copy the key.</p>
+        <div class="api-key-panel">
+          <span class="api-key-value" id="api-key-display">••••••••••••••••</span>
+          <button class="btn btn-secondary btn-sm" onclick="toggleApiKeyReveal()">Reveal</button>
+          <button class="btn btn-secondary btn-sm" onclick="copyApiKey()">Copy</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Sandbox Modal -->
+<div id="sandbox-modal" class="modal-backdrop" style="display:none;">
+  <div class="modal" style="max-width: 900px;">
+    <div class="modal-header">
+      <h2>Test Your Rules</h2>
+      <button class="btn btn-secondary btn-sm" onclick="closeSandbox()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="sandbox-layout">
+        <div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label>Context</label>
+            <select id="sandbox-context">
+              <option value="email_external">External Email</option>
+              <option value="email_internal">Internal Email</option>
+              <option value="slack">Slack Message</option>
+              <option value="document">Document</option>
+              <option value="social">Social Media Post</option>
+              <option value="support">Customer Support Reply</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Text to Check</label>
+            <textarea id="sandbox-text" rows="10" placeholder="Hey! Just wanted to circle back and leverage our synergy on this. Excited to touch base next week!!" style="width:100%; margin-top:6px;"></textarea>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px; width:100%;" onclick="runSandbox()">Check Text</button>
+        </div>
+        <div id="sandbox-results" style="display:none;">
+          <div class="brand-score">
+            <div class="brand-score-value" id="score-value">—</div>
+            <div class="brand-score-bar"><div class="brand-score-fill" id="score-bar" style="width:0%"></div></div>
+          </div>
+          <p style="font-size:12px; color:var(--gray-400); margin-bottom:12px;" id="score-summary"></p>
+          <div class="violation-list" id="violation-list"></div>
+          <div style="margin-top:20px;" id="rewrite-section">
+            <label>Suggested Rewrite</label>
+            <div style="margin-top:8px; padding:14px; background:var(--gray-50); border:var(--border); border-radius:var(--radius); font-size:13px; line-height:1.6;" id="rewrite-text"></div>
+            <button class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="copyRewrite()">Copy rewrite</button>
+          </div>
+        </div>
+        <div id="sandbox-loading" style="display:none; text-align:center; padding:40px; color:var(--gray-400);">
+          <span class="spinner"></span>
+          <p style="margin-top:12px; font-size:13px;">Analyzing against your brand guidelines...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Extension Instructions Modal -->
+<div id="extension-modal" class="modal-backdrop" style="display:none;">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-header">
+      <h2>Install the Extension</h2>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('extension-modal').style.display='none'">Close</button>
+    </div>
+    <div class="modal-body">
+      <ol style="font-size:13px; color:var(--gray-600); line-height:2; padding-left:20px; margin-bottom:24px;">
+        <li>Download the <strong>extension</strong> folder from your installation</li>
+        <li>Open Chrome → <code style="background:var(--gray-100); padding:1px 6px; border-radius:2px; font-family:var(--font-mono);">chrome://extensions/</code></li>
+        <li>Enable <strong>Developer Mode</strong> (top right)</li>
+        <li>Click <strong>Load unpacked</strong> → select the <code style="background:var(--gray-100); padding:1px 6px; border-radius:2px; font-family:var(--font-mono);">extension</code> folder</li>
+        <li>Click the Formili icon → paste your API key</li>
+      </ol>
+      <div style="padding:16px; background:var(--gray-50); border:var(--border); border-radius:var(--radius); margin-bottom:16px;">
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--gray-400); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Your API Key</div>
+        <div style="font-family:var(--font-mono); font-size:13px; color:var(--gray-800);" id="ext-api-key-display">—</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="copyExtApiKey()">Copy API Key</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  requireAuth();
+
+  let currentKit = null;
+  let bannedWordsInput, approvedFontsInput, legalPhrasesInput, logoVariantsInput, logoBgInput, illusLibsInput, socialHashtagsInput, videoPlatformsInput;
+  let logoImages = {};  // in-memory store: { primary, secondary, icon, wordmark } as base64 data URLs
+  let brandValues = [];
+  let customSections = [];
+
+  // ── Section switching (one section at a time) ──
+  function showSection(id) {
+    document.querySelectorAll('.form-section.section-anchor').forEach(s =>
+      s.classList.remove('section-active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('section-active');
+    document.querySelectorAll('.kit-nav-item').forEach(item =>
+      item.classList.toggle('active', item.dataset.section === id));
+    // Scroll content to top
+    const content = document.querySelector('.kit-section-content');
+    if (content) content.scrollTop = 0;
+  }
+
+  // ── Advanced (optional) fields collapse ──
+  const ADVANCED_FIELD_IDS = {
+    'brand-foundation': ['brand_vision', 'brand_positioning', 'brand_differentiators', 'brand_audience_secondary', 'brand_is_not', 'brand_archetype'],
+    'voice-tone':       ['tone_concise', 'reading_level', 'emoji_policy', 'exclamation_policy', 'active_voice', 'oxford_comma', 'british_english', 'tone_context_rules'],
+    'terminology':      ['preferred_alternatives', 'customer_term', 'number_rules'],
+    'logo':             ['logo-secondary-area', 'logo-icon-area', 'logo-wordmark-area', 'logo_min_size', 'logo-variants-input', 'logo-bg-input', 'logo_file_formats', 'logo_rules'],
+    'colours':          ['secondary-colours', 'accent-colours', 'neutral-colours', 'sem_success', 'colour_usage_rules', 'colour_forbidden_combos', 'colour_accessible_pairs', 'chart_colors'],
+    'typography':       ['type_secondary', 'type_mono', 'type_fallbacks', 'type_max_line', 'type_licensing', 'type-scale-body', 'approved-fonts-input'],
+    'imagery':          ['imagery_subjects', 'imagery_colour', 'imagery_sources', 'imagery_ratios', 'imagery_composition'],
+    'illustration':     ['illus_stroke', 'illus_corners', 'illus_icon_style', 'illus_colour_rules', 'illus_usage', 'illus-libs-input'],
+    'graphic-elements': ['graphic_device_usage', 'graphic_pattern', 'graphic_pattern_colors', 'graphic_pattern_coverage', 'graphic_dividers', 'graphic_forbidden', 'graphic_asset_location'],
+    'layout':           ['layout_gutter', 'layout_margin', 'layout_max_width', 'spacing-scale', 'layout_radius', 'layout_shadows', 'layout_borders'],
+    'ui-components':    ['ui_forms', 'ui_cards', 'ui_badges', 'ui_charts', 'ui_states'],
+    'motion':           ['motion_duration', 'motion_easing', 'motion_reduced', 'motion_rules'],
+    'video':            ['video_pacing', 'video_thumbnails', 'video_caption_style', 'video_intro', 'video_outro', 'video-platforms-input', 'video_specs'],
+    'print':            ['print_biz_card', 'print_letterhead', 'print_presentation', 'print_patterns'],
+    'social':           ['social_profile_specs', 'social_cover_specs', 'social_replies', 'social_watermark'],
+    'cobranding':       ['cobrand_ratio', 'cobrand_lockups'],
+    'legal':            ['legal-phrases-input'],
+  };
+
+  function initAdvancedFields() {
+    Object.entries(ADVANCED_FIELD_IDS).forEach(([sectionId, fieldIds]) => {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      const body = section.querySelector('.form-section-body');
+      if (!body) return;
+
+      // Collect advanced groups
+      const groups = [];
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const grp = el.closest('.form-group') || el.closest('[data-adv-container]');
+        if (grp && !groups.includes(grp)) groups.push(grp);
+      });
+      if (!groups.length) return;
+
+      // Mark required fields with a subtle left accent
+      body.querySelectorAll('.form-group').forEach(g => {
+        if (!groups.includes(g)) g.classList.add('field-required');
+      });
+
+      // Build a separate container at the bottom for optional fields
+      const container = document.createElement('div');
+      container.className = 'advanced-fields-container';
+
+      const containerLabel = document.createElement('span');
+      containerLabel.className = 'advanced-fields-label';
+      containerLabel.textContent = 'Optional fields';
+      container.appendChild(containerLabel);
+
+      // Move advanced groups into container (preserves DOM order but placed at bottom)
+      groups.forEach(g => {
+        g.dataset.advanced = '1';
+        container.appendChild(g);  // moves the element; no cloning needed
+      });
+
+      // Toggle button inserted at end of original body content
+      const btn = document.createElement('button');
+      btn.className = 'advanced-toggle-btn';
+      btn.innerHTML = `&#9662; Show ${groups.length} optional fields`;
+      btn.dataset.open = 'false';
+      btn.onclick = () => {
+        const open = btn.dataset.open === 'true';
+        container.classList.toggle('open', !open);
+        btn.dataset.open = open ? 'false' : 'true';
+        btn.innerHTML = open
+          ? `&#9662; Show ${groups.length} optional fields`
+          : `&#9652; Hide optional fields`;
+      };
+
+      body.appendChild(btn);
+      body.appendChild(container);
+    });
+  }
+
+  // ── Premium section locking ──
+  const PREMIUM_SECTIONS = ['video', 'cobranding', 'custom-sections', 'ui-components', 'motion'];
+
+  function lockSection(id) {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const body = section.querySelector('.form-section-body');
+    if (!body) return;
+
+    // Teaser: clip body + fade, then show upgrade bar below (no full block)
+    body.classList.add('section-premium-body');
+    const fade = document.createElement('div');
+    fade.className = 'section-premium-fade';
+    body.appendChild(fade);
+
+    // Disable all inputs in the section so user can see but not edit
+    body.querySelectorAll('input,textarea,select,button:not(.advanced-toggle-btn)').forEach(el => {
+      el.disabled = true;
+      el.style.pointerEvents = 'none';
+      el.style.opacity = '0.5';
+    });
+
+    // Upgrade bar inserted after body (outside clip zone)
+    const bar = document.createElement('div');
+    bar.className = 'premium-upgrade-bar';
+    bar.innerHTML = `
+      <span class="prem-star">★</span>
+      <span class="prem-label"><strong>Growth Plan</strong> — You're seeing a preview. Upgrade to configure this section for your team.</span>
+      <button class="btn btn-accent" style="flex-shrink:0;font-size:12px;padding:6px 16px;" onclick="upgradePlan('growth')">Upgrade →</button>
+    `;
+    body.after(bar);
+
+    // Mark nav item
+    const navBtn = document.querySelector(`.kit-nav-item[data-section="${id}"]`);
+    if (navBtn) navBtn.classList.add('premium-locked');
+  }
+
+  // ── Brand archetype selector ──
+  function selectArchetype(arch) {
+    document.querySelectorAll('.archetype-chip').forEach(c => c.classList.remove('selected'));
+    const chip = document.querySelector(`.archetype-chip[data-arch="${arch}"]`);
+    if (chip) chip.classList.add('selected');
+    document.getElementById('brand_archetype').value = arch;
+  }
+
+  // ── Brand values chips ──
+  function renderBrandValues() {
+    const container = document.getElementById('brand-values-chips');
+    container.innerHTML = brandValues.map((v, i) => `
+      <div class="value-chip">
+        <span>${escapeHtml(v)}</span>
+        <button onclick="removeBrandValue(${i})" title="Remove">×</button>
+      </div>
+    `).join('');
+  }
+
+  function addBrandValue() {
+    const input = document.getElementById('brand-value-new-input');
+    const val = (input.value || '').trim();
+    if (!val) return;
+    if (!brandValues.includes(val)) brandValues.push(val);
+    input.value = '';
+    renderBrandValues();
+    document.getElementById('brand-values-add-row').style.display = 'none';
+  }
+
+  function removeBrandValue(i) {
+    brandValues.splice(i, 1);
+    renderBrandValues();
+  }
+
+  // ── Custom sections ──
+  let _customSectionCounter = 0;
+
+  function renderCustomSections() {
+    const list = document.getElementById('custom-sections-list');
+    list.innerHTML = customSections.map((sec, i) => `
+      <div class="form-section" style="margin-bottom:20px; border:1px solid var(--gray-200); border-radius:var(--radius); padding:20px;" data-custom-idx="${i}">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <input class="custom-section-name-input" value="${escapeHtml(sec.name)}" placeholder="Section title (e.g. Event Guidelines)"
+            oninput="customSections[${i}].name = this.value">
+          <span class="section-category-pill pill-custom">Custom</span>
+          <button class="custom-section-remove-btn" onclick="removeCustomSection(${i})">Remove</button>
+        </div>
+        <div class="form-group">
+          <label>Instructions &amp; Rules <span class="label-hint">— freeform, one rule per line or prose</span></label>
+          <textarea rows="6" placeholder="Add any brand guidelines, rules, or notes specific to this category..."
+            oninput="customSections[${i}].content = this.value">${escapeHtml(sec.content)}</textarea>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addCustomSection() {
+    customSections.push({ name: '', content: '' });
+    renderCustomSections();
+    // Focus the new title input
+    const inputs = document.querySelectorAll('.custom-section-name-input');
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  }
+
+  function removeCustomSection(i) {
+    customSections.splice(i, 1);
+    renderCustomSections();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ── Logo upload helpers ──
+  function triggerLogoUpload(key, e) {
+    if (e.target.classList.contains('logo-upload-clear')) return;
+    document.getElementById(`logo-${key}-file`).click();
+  }
+
+  function handleLogoUpload(key, input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { showToast('Logo file too large — max 2 MB', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => setLogoPreview(key, e.target.result);
+    reader.readAsDataURL(file);
+    input.value = '';
+  }
+
+  function setLogoPreview(key, dataUrl) {
+    const area = document.getElementById(`logo-${key}-area`);
+    const img  = document.getElementById(`logo-${key}-img`);
+    const ph   = document.getElementById(`logo-${key}-ph`);
+    if (!area) return;
+    img.src = dataUrl;
+    ph.style.display = 'none';
+    area.classList.add('has-image');
+    logoImages[key] = dataUrl;
+  }
+
+  function clearLogoUpload(key, e) {
+    e.stopPropagation();
+    const area = document.getElementById(`logo-${key}-area`);
+    const img  = document.getElementById(`logo-${key}-img`);
+    const ph   = document.getElementById(`logo-${key}-ph`);
+    img.src = '';
+    ph.style.display = '';
+    area.classList.remove('has-image');
+    logoImages[key] = null;
+  }
+
+  const TYPE_SCALE_LEVELS = ['H1','H2','H3','H4','H5','H6','Body','Caption','Label','Small'];
+  const SPACING_VALUES = ['2','4','6','8','12','16','20','24','32','40','48','64','80','96','128'];
+
+  async function init() {
+    initSidebar();
+    buildTypeScaleTable();
+    buildSpacingScale();
+    checkSubscriptionSuccess();
+
+    const { company } = getSession();
+    // ext-api-key-display is used inside the extension modal (always shown to the logged-in user)
+    document.getElementById('ext-api-key-display').textContent = company.api_key;
+
+    if (company.plan === 'trial') {
+      document.getElementById('upgrade-banner').style.display = 'flex';
+    }
+
+    try {
+      const kits = await api.get('/brand-kit');
+      if (kits.length > 0) {
+        currentKit = kits[0];
+        populateForm(currentKit);
+      }
+    } catch (e) {
+      showToast('Failed to load brand kit', 'error');
+    }
+
+    // Show first section, then init advanced fields + premium locks
+    showSection('brand-foundation');
+    initAdvancedFields();
+
+    // Inject admin controls + show API key section for admins only
+    const { user } = getSession();
+    if (user && user.role === 'admin') {
+      injectSectionControls();
+      const apiSection = document.getElementById('api-key-section');
+      if (apiSection) apiSection.style.display = '';
+    }
+
+    // Lock premium sections for non-Growth plans
+    const isPremium = ['growth', 'enterprise'].includes(company.plan);
+    if (!isPremium) {
+      PREMIUM_SECTIONS.forEach(id => lockSection(id));
+    }
+
+    // Check for pending field proposals from Learn from Docs
+    loadFieldProposals();
+  }
+
+  // ── Section admin controls ──────────────────────────────────────────────
+  // Stores section settings: { [sectionId]: { required: bool, enforce: bool } }
+  const sectionSettings = {};
+
+  function injectSectionControls() {
+    document.querySelectorAll('.form-section.section-anchor').forEach(section => {
+      const id = section.id;
+      if (!id) return;
+      sectionSettings[id] = { required: false, enforce: true };
+      const header = section.querySelector('.form-section-header');
+      if (!header) return;
+
+      const ctrl = document.createElement('div');
+      ctrl.className = 'section-admin-controls';
+      ctrl.innerHTML = `
+        <button class="section-ctrl-btn" id="ctrl-req-${id}" title="Mark all fields in this section as required"
+          onclick="toggleSectionRequired('${id}')">⚡ Required</button>
+        <button class="section-ctrl-btn ctrl-on" id="ctrl-eye-${id}" title="Toggle enforcement — when off, this section is excluded from API checks"
+          onclick="toggleSectionEnforce('${id}')">👁 Enforce</button>
+        <button class="section-ctrl-btn" id="ctrl-fields-${id}" title="Toggle per-field required markers"
+          onclick="enterFieldMode('${id}')">⊞ Fields</button>
+      `;
+      header.appendChild(ctrl);
+    });
+  }
+
+  function toggleSectionRequired(id) {
+    const s = sectionSettings[id] || (sectionSettings[id] = { required: false, enforce: true });
+    s.required = !s.required;
+    const btn = document.getElementById(`ctrl-req-${id}`);
+    if (btn) btn.classList.toggle('ctrl-on', s.required);
+    // Mark all form-groups in section
+    const section = document.getElementById(id);
+    if (section) {
+      section.querySelectorAll('.form-group').forEach(g => {
+        g.classList.toggle('field-required', s.required);
+      });
+    }
+    showToast(s.required ? 'Section marked as required' : 'Section marked as optional', 'info');
+  }
+
+  function toggleSectionEnforce(id) {
+    const s = sectionSettings[id] || (sectionSettings[id] = { required: false, enforce: true });
+    s.enforce = !s.enforce;
+    const btn = document.getElementById(`ctrl-eye-${id}`);
+    if (btn) {
+      btn.classList.toggle('ctrl-on', s.enforce);
+      btn.classList.toggle('ctrl-muted', !s.enforce);
+      btn.textContent = s.enforce ? '👁 Enforce' : '🚫 Excluded';
+    }
+    // Show/hide "not enforced" banner
+    const section = document.getElementById(id);
+    if (!section) return;
+    let banner = section.querySelector('.section-not-enforced-banner');
+    if (!s.enforce) {
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.className = 'section-not-enforced-banner';
+        banner.innerHTML = `<span>This section is excluded from API enforcement — it won't affect content checks.</span>`;
+        const body = section.querySelector('.form-section-body');
+        if (body) body.before(banner);
+      }
+    } else {
+      if (banner) banner.remove();
+    }
+    showToast(s.enforce ? 'Section will be enforced by API' : 'Section excluded from API checks', 'info');
+  }
+
+  function enterFieldMode(id) {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const btn = document.getElementById(`ctrl-fields-${id}`);
+    const active = btn && btn.classList.toggle('ctrl-on');
+    // Toggle required/optional badges on every form-group label
+    section.querySelectorAll('.form-group').forEach(g => {
+      const lbl = g.querySelector('label');
+      if (!lbl) return;
+      let badge = lbl.querySelector('.field-req-badge');
+      if (active) {
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'field-req-badge ' + (g.classList.contains('field-required') ? '' : 'opt');
+          badge.textContent = g.classList.contains('field-required') ? 'REQ' : 'OPT';
+          badge.title = 'Click to toggle required/optional';
+          badge.onclick = (e) => {
+            e.stopPropagation();
+            const isReq = !g.classList.contains('field-required');
+            g.classList.toggle('field-required', isReq);
+            badge.textContent = isReq ? 'REQ' : 'OPT';
+            badge.classList.toggle('opt', !isReq);
+          };
+          lbl.appendChild(badge);
+        }
+        badge.style.display = '';
+      } else {
+        if (badge) badge.style.display = 'none';
+      }
+    });
+  }
+
+  // ── AI Field Proposals (from Learn from Docs) ───────────────────────────
+  let _proposals = [];
+  let _proposalStates = {}; // { index: 'accepted' | 'rejected' | null }
+
+  function loadFieldProposals() {
+    try {
+      const raw = localStorage.getItem('pending_field_proposals');
+      if (!raw) return;
+      _proposals = JSON.parse(raw);
+      if (!_proposals || !_proposals.length) return;
+      _proposalStates = {};
+      renderProposalsBanner();
+    } catch (e) {
+      // silently ignore malformed data
+    }
+  }
+
+  function renderProposalsBanner() {
+    const banner = document.getElementById('proposals-banner');
+    const list = document.getElementById('proposals-list');
+    const countLabel = document.getElementById('proposals-count-label');
+    if (!banner || !list) return;
+
+    const pending = _proposals.filter((_, i) => !_proposalStates[i]);
+    countLabel.textContent = `${pending.length} of ${_proposals.length} pending`;
+
+    list.innerHTML = _proposals.map((p, i) => {
+      const state = _proposalStates[i];
+      const conf = Math.round((p.confidence || 0.8) * 3); // 0-3 dots
+      const dots = [0,1,2].map(d =>
+        `<span class="conf-dot${d < conf ? ' filled' : ''}"></span>`).join('');
+      return `
+        <div class="proposal-row${state === 'accepted' ? ' prop-accepted' : state === 'rejected' ? ' prop-rejected' : ''}" id="prop-row-${i}">
+          <span class="proposal-section-tag">${escapeHtml(p.section || '')}</span>
+          <span class="proposal-field-label">${escapeHtml(p.field_label || p.field_id || '')}</span>
+          <span class="proposal-value">${escapeHtml(String(p.proposed_value || '').slice(0, 140))}${String(p.proposed_value || '').length > 140 ? '…' : ''}</span>
+          <span class="proposal-conf">${dots} ${Math.round((p.confidence || 0.8) * 100)}%</span>
+          <span class="proposal-actions">
+            ${state === 'accepted'
+              ? `<span style="font-family:var(--font-mono);font-size:10px;color:#16a34a;">✓ Applied</span>`
+              : state === 'rejected'
+              ? `<span style="font-family:var(--font-mono);font-size:10px;color:var(--gray-400);">Skipped</span>`
+              : `<button class="prop-accept-btn" onclick="acceptProposal(${i})">Accept</button>
+                 <button class="prop-reject-btn" onclick="rejectProposal(${i})">Reject</button>`}
+          </span>
+        </div>`;
+    }).join('');
+
+    banner.style.display = '';
+    _updateProposalsFooter();
+  }
+
+  function _updateProposalsFooter() {
+    const pending = _proposals.filter((_, i) => !_proposalStates[i]);
+    const footerMsg = document.getElementById('proposals-footer-msg');
+    const countLabel = document.getElementById('proposals-count-label');
+    if (countLabel) countLabel.textContent = `${pending.length} of ${_proposals.length} pending`;
+    if (footerMsg) {
+      if (pending.length === 0) {
+        footerMsg.textContent = 'All proposals reviewed. Save your Brand Kit to persist changes.';
+      } else {
+        footerMsg.textContent = `${pending.length} fields still need review.`;
+      }
+    }
+  }
+
+  function acceptProposal(i) {
+    const p = _proposals[i];
+    if (!p) return;
+    _proposalStates[i] = 'accepted';
+    // Apply value to the form field if it exists
+    const el = document.getElementById(p.field_id);
+    if (el) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+        el.value = p.proposed_value || '';
+      }
+    }
+    renderProposalsBanner();
+  }
+
+  function rejectProposal(i) {
+    _proposalStates[i] = 'rejected';
+    renderProposalsBanner();
+  }
+
+  function acceptAllProposals() {
+    _proposals.forEach((p, i) => {
+      if (!_proposalStates[i]) {
+        _proposalStates[i] = 'accepted';
+        const el = document.getElementById(p.field_id);
+        if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) {
+          el.value = p.proposed_value || '';
+        }
+      }
+    });
+    renderProposalsBanner();
+    showToast('All proposals accepted — save your Brand Kit to persist', 'success');
+  }
+
+  function rejectAllProposals() {
+    _proposals.forEach((_, i) => { _proposalStates[i] = 'rejected'; });
+    renderProposalsBanner();
+    showToast('All proposals rejected', 'info');
+  }
+
+  function dismissProposals() {
+    localStorage.removeItem('pending_field_proposals');
+    document.getElementById('proposals-banner').style.display = 'none';
+  }
+
+  // ── Type scale table ──
+  function buildTypeScaleTable() {
+    const tbody = document.getElementById('type-scale-body');
+    tbody.innerHTML = TYPE_SCALE_LEVELS.map(level => `
+      <tr>
+        <td>${level}</td>
+        <td><input type="text" id="ts_size_${level.toLowerCase()}" placeholder="${defaultTypeSize(level)}"></td>
+        <td><input type="text" id="ts_weight_${level.toLowerCase()}" placeholder="${level.startsWith('H') ? '600' : '400'}"></td>
+        <td><input type="text" id="ts_lh_${level.toLowerCase()}" placeholder="${level.startsWith('H') ? '1.1' : '1.6'}"></td>
+        <td><input type="text" id="ts_ls_${level.toLowerCase()}" placeholder="${level.startsWith('H') ? '-0.03em' : '0'}"></td>
+      </tr>
+    `).join('');
+  }
+
+  function defaultTypeSize(level) {
+    const sizes = {H1:'48px',H2:'36px',H3:'28px',H4:'22px',H5:'18px',H6:'16px',Body:'15px',Caption:'13px',Label:'12px',Small:'11px'};
+    return sizes[level] || '14px';
+  }
+
+  // ── Spacing scale chips ──
+  function buildSpacingScale() {
+    const container = document.getElementById('spacing-scale');
+    container.innerHTML = SPACING_VALUES.map(v => `
+      <div class="spacing-chip selected" data-val="${v}" onclick="toggleSpacing(this)">${v}px</div>
+    `).join('');
+  }
+
+  function toggleSpacing(el) { el.classList.toggle('selected'); }
+
+  function getSelectedSpacing() {
+    return Array.from(document.querySelectorAll('.spacing-chip.selected')).map(el => el.dataset.val + 'px');
+  }
+
+  function setSelectedSpacing(vals) {
+    document.querySelectorAll('.spacing-chip').forEach(el => {
+      el.classList.toggle('selected', vals.includes(el.dataset.val + 'px'));
+    });
+  }
+
+  // ── Colour rows ──
+  function addColourRow(containerId, data = {}) {
+    const container = document.getElementById(containerId);
+    const row = document.createElement('div');
+    row.className = 'colour-row';
+    const hex = data.hex || '#000000';
+    row.innerHTML = `
+      <input type="color" value="${hex}" oninput="this.nextElementSibling.style.background=this.value" style="width:36px; height:36px; border:var(--border); border-radius:var(--radius); padding:2px; cursor:pointer;">
+      <input type="text" data-field="name" value="${data.name||''}" placeholder="Brand Blue">
+      <input type="text" data-field="hex" value="${hex}" placeholder="#0066FF" oninput="syncColourPicker(this)">
+      <input type="text" data-field="rgb" value="${data.rgb||''}" placeholder="0, 102, 255">
+      <input type="text" data-field="cmyk" value="${data.cmyk||''}" placeholder="100, 60, 0, 0">
+      <input type="text" data-field="pantone" value="${data.pantone||''}" placeholder="Pantone 2728 C">
+      <span class="colour-row-remove" onclick="this.closest('.colour-row').remove()">×</span>
+    `;
+    container.appendChild(row);
+  }
+
+  function syncColourPicker(hexInput) {
+    const picker = hexInput.closest('.colour-row').querySelector('input[type="color"]');
+    if (/^#[0-9A-Fa-f]{6}$/.test(hexInput.value)) picker.value = hexInput.value;
+  }
+
+  function getColourRows(containerId) {
+    return Array.from(document.querySelectorAll(`#${containerId} .colour-row`)).map(row => ({
+      hex: row.querySelector('[data-field="hex"]').value,
+      name: row.querySelector('[data-field="name"]').value,
+      rgb: row.querySelector('[data-field="rgb"]').value,
+      cmyk: row.querySelector('[data-field="cmyk"]').value,
+      pantone: row.querySelector('[data-field="pantone"]').value,
+    }));
+  }
+
+  function populateColourRows(containerId, rows) {
+    document.getElementById(containerId).innerHTML = '';
+    (rows || []).forEach(r => addColourRow(containerId, r));
+  }
+
+  // ── Semantic colour helpers ──
+  function updateSemColor(type, hex) {
+    document.getElementById(`sem_${type}`).value = hex;
+    document.getElementById(`sem-${type}-swatch`).style.background = hex;
+  }
+  function updateSemColorText(type, hex) {
+    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+      document.getElementById(`sem_${type}_picker`).value = hex;
+      document.getElementById(`sem-${type}-swatch`).style.background = hex;
+    }
+  }
+
+  // ── Type scale helpers ──
+  function getTypeScale() {
+    const scale = {};
+    TYPE_SCALE_LEVELS.forEach(level => {
+      const key = level.toLowerCase();
+      scale[key] = {
+        size: document.getElementById(`ts_size_${key}`)?.value || '',
+        weight: document.getElementById(`ts_weight_${key}`)?.value || '',
+        lineHeight: document.getElementById(`ts_lh_${key}`)?.value || '',
+        letterSpacing: document.getElementById(`ts_ls_${key}`)?.value || '',
+      };
+    });
+    return scale;
+  }
+
+  function setTypeScale(scale) {
+    if (!scale) return;
+    TYPE_SCALE_LEVELS.forEach(level => {
+      const key = level.toLowerCase();
+      const data = scale[key] || {};
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+      set(`ts_size_${key}`, data.size);
+      set(`ts_weight_${key}`, data.weight);
+      set(`ts_lh_${key}`, data.lineHeight);
+      set(`ts_ls_${key}`, data.letterSpacing);
+    });
+  }
+
+  // ── Populate form ──
+  function populateForm(kit) {
+    const val = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+
+    // Brand Foundation
+    const bf = kit.brand_foundation || {};
+    val('brand_mission', bf.mission || '');
+    val('brand_vision', bf.vision || '');
+    val('brand_promise', bf.promise || '');
+    val('brand_positioning', bf.positioning || '');
+    val('brand_differentiators', bf.differentiators || '');
+    val('brand_audience_primary', bf.audience_primary || '');
+    val('brand_audience_secondary', bf.audience_secondary || '');
+    val('brand_is_not', bf.is_not || '');
+    brandValues = Array.isArray(bf.values) ? bf.values : [];
+    renderBrandValues();
+    if (bf.archetype) selectArchetype(bf.archetype);
+
+    // Voice & Tone
+    val('tone_formal', kit.tone_formal ?? 50);
+    val('tone_bold', kit.tone_bold ?? 50);
+    val('tone_concise', kit.tone_concise ?? 50);
+    val('reading_level', kit.reading_level || 'professional');
+    val('emoji_policy', kit.emoji_policy || 'internal_only');
+    val('exclamation_policy', kit.exclamation_policy || 'sparingly');
+    chk('active_voice', kit.active_voice ?? true);
+    chk('oxford_comma', kit.oxford_comma ?? true);
+    chk('british_english', kit.british_english ?? false);
+
+    const vt = kit.voice_tone_ext || {};
+    val('brand_personality', vt.personality || '');
+    val('tone_context_rules', vt.context_rules || '');
+
+    // Terminology
+    val('customer_term', kit.customer_term || 'customers');
+    val('company_name_usage', kit.company_name_usage || '');
+    val('custom_rules', kit.custom_rules || '');
+    const alts = kit.preferred_alternatives || {};
+    val('preferred_alternatives', Object.entries(alts).map(([k,v]) => `${k} → ${v}`).join('\n'));
+
+    const term = kit.terminology_ext || {};
+    val('number_rules', term.number_rules || '');
+
+    // Logo
+    const logo = kit.logo_system || {};
+    val('logo_primary_desc', logo.primary_description || '');
+    val('logo_secondary_desc', logo.secondary_description || '');
+    val('logo_icon_desc', logo.icon_only || '');
+    val('logo_wordmark_desc', logo.wordmark || '');
+    val('logo_clear_space', logo.clear_space || '');
+    val('logo_min_size', logo.min_size || '');
+    val('logo_dont_dos', (logo.dont_dos || []).join('\n'));
+    val('logo_file_formats', logo.file_formats || '');
+    val('logo_rules', kit.logo_rules || '');
+
+    logoVariantsInput = initTagInput('logo-variants-input', logo.colour_variants || []);
+    logoBgInput = initTagInput('logo-bg-input', logo.approved_backgrounds || []);
+
+    // Logo images
+    logoImages = {};
+    ['primary', 'secondary', 'icon', 'wordmark'].forEach(key => {
+      const saved = logo[`${key}_image`];
+      if (saved) setLogoPreview(key, saved);
+    });
+
+    // AI-learned rules
+    const learned = kit.learned_custom_rules || [];
+    const learnedSection = document.getElementById('learned-rules-section');
+    if (learned.length > 0) {
+      learnedSection.style.display = '';
+      document.getElementById('learned-rules-list').innerHTML = learned.map(r => `
+        <div class="learned-rule-item">
+          <span class="learned-rule-badge">from docs</span>
+          <span class="learned-rule-text">${escapeHtml(r.rule)}</span>
+          <span class="learned-rule-cat">${escapeHtml(r.category || 'general')}</span>
+        </div>
+      `).join('');
+    } else {
+      learnedSection.style.display = 'none';
+    }
+
+    // Colours
+    const ec = kit.extended_colours || {};
+    populateColourRows('primary-colours', ec.primary);
+    populateColourRows('secondary-colours', ec.secondary);
+    populateColourRows('accent-colours', ec.accent);
+    populateColourRows('neutral-colours', ec.neutral);
+
+    const sem = ec.semantic || {};
+    updateSemColor('success', sem.success || '#22c55e');
+    updateSemColor('error', sem.error || '#ef4444');
+    updateSemColor('warning', sem.warning || '#f59e0b');
+    updateSemColor('info', sem.info || '#3b82f6');
+
+    val('colour_usage_rules', ec.usage_rules || '');
+    val('colour_forbidden_combos', ec.forbidden_combos || '');
+    val('colour_accessible_pairs', ec.accessible_pairs || '');
+
+    updateColor('primary', kit.primary_color || '#0066FF');
+    updateColor('secondary', kit.secondary_color || '#cccccc');
+    updateColor('accent', kit.accent_color || '#FF6600');
+    val('chart_colors', (kit.chart_colors || []).join(', '));
+
+    // Typography
+    const te = kit.typography_extended || {};
+    val('type_primary', te.primary_face || '');
+    val('type_secondary', te.secondary_face || '');
+    val('type_mono', te.monospace_face || '');
+    val('type_fallbacks', te.fallbacks || '');
+    val('type_heading_case', te.heading_case || 'sentence');
+    val('type_max_line', te.max_line_length || 75);
+    val('type_licensing', te.licensing || '');
+    setTypeScale(te.type_scale);
+    approvedFontsInput = initTagInput('approved-fonts-input', kit.approved_fonts || []);
+
+    // Imagery
+    const img = kit.imagery || {};
+    val('imagery_style', img.style || '');
+    val('imagery_subjects', img.subjects || '');
+    val('imagery_colour', img.colour_treatment || '');
+    val('imagery_avoid', img.avoid || '');
+    val('imagery_sources', img.sources || '');
+    val('imagery_ratios', img.aspect_ratios || '');
+    val('imagery_composition', img.composition || '');
+
+    // Illustration
+    const ill = kit.illustration || {};
+    val('illus_style', ill.style || '');
+    val('illus_stroke', ill.stroke_weight || '');
+    val('illus_corners', ill.corners || '');
+    val('illus_icon_style', ill.icon_style || '');
+    val('illus_colour_rules', ill.colour_rules || '');
+    val('illus_usage', ill.usage_rules || '');
+    illusLibsInput = initTagInput('illus-libs-input', ill.approved_libraries || []);
+
+    // Layout
+    const lay = kit.layout_spacing || {};
+    val('layout_grid', lay.grid_columns || '12');
+    val('layout_gutter', lay.gutter || '');
+    val('layout_margin', lay.margin || '');
+    val('layout_max_width', lay.max_width || '');
+    val('layout_radius', lay.border_radius || '');
+    val('layout_shadows', lay.shadows || '');
+    val('layout_borders', lay.borders || '');
+    if (lay.spacing_scale) setSelectedSpacing(lay.spacing_scale);
+
+    // UI Components
+    const ui = kit.ui_components || {};
+    val('ui_buttons', ui.buttons || '');
+    val('ui_forms', ui.forms || '');
+    val('ui_cards', ui.cards || '');
+    val('ui_badges', ui.badges || '');
+    val('ui_charts', ui.charts || '');
+    val('ui_states', ui.states || '');
+
+    // Motion
+    const mot = kit.motion || {};
+    val('motion_personality', mot.personality || '');
+    val('motion_duration', mot.duration || '');
+    val('motion_easing', mot.easing || '');
+    val('motion_reduced', mot.reduced_motion || 'respect');
+    val('motion_rules', mot.rules || '');
+
+    // Print
+    const pr = kit.print_stationery || {};
+    val('print_biz_card', pr.business_card || '');
+    val('print_letterhead', pr.letterhead || '');
+    val('print_email_sig', pr.email_signature || '');
+    val('print_presentation', pr.presentation || '');
+    val('print_patterns', pr.patterns || '');
+
+    // Social
+    const soc = kit.social_media_kit || {};
+    val('social_profile_specs', soc.profile_specs || '');
+    val('social_cover_specs', soc.cover_specs || '');
+    val('social_post_templates', soc.post_templates || '');
+    val('social_replies', soc.replies || '');
+    val('social_watermark', soc.watermark || '');
+    socialHashtagsInput = initTagInput('social-hashtags-input', soc.hashtags || []);
+
+    // Graphic Elements
+    const ge = kit.graphic_elements || {};
+    val('graphic_device', ge.device || '');
+    val('graphic_device_usage', ge.device_usage || '');
+    val('graphic_pattern', ge.pattern || '');
+    val('graphic_pattern_colors', ge.pattern_colors || '');
+    val('graphic_pattern_coverage', ge.pattern_coverage || '');
+    val('graphic_dividers', ge.dividers || '');
+    val('graphic_forbidden', ge.forbidden || '');
+    val('graphic_asset_location', ge.asset_location || '');
+
+    // Video
+    const vid = kit.video || {};
+    val('video_style', vid.style || '');
+    val('video_pacing', vid.pacing || '');
+    val('video_music', vid.music || '');
+    val('video_thumbnails', vid.thumbnails || '');
+    val('video_captions', vid.captions || 'always');
+    val('video_caption_style', vid.caption_style || '');
+    val('video_intro', vid.intro || '');
+    val('video_outro', vid.outro || '');
+    val('video_specs', vid.specs || '');
+    videoPlatformsInput = initTagInput('video-platforms-input', vid.platforms || []);
+
+    // Custom sections
+    customSections = Array.isArray(kit.custom_sections) ? kit.custom_sections.map(s => ({...s})) : [];
+    renderCustomSections();
+
+    // Co-branding
+    const cob = kit.cobranding || {};
+    val('cobrand_placement', cob.placement || '');
+    val('cobrand_ratio', cob.size_ratio || '');
+    val('cobrand_lockups', cob.lockups || '');
+    val('cobrand_forbidden', cob.forbidden || '');
+
+    // Legal
+    bannedWordsInput = initTagInput('banned-words-input', kit.banned_words || []);
+    legalPhrasesInput = initTagInput('legal-phrases-input', kit.banned_legal_phrases || []);
+  }
+
+  // ── Collect form data ──
+  function collectFormData() {
+    const v = id => document.getElementById(id)?.value || '';
+    const chk = id => document.getElementById(id)?.checked || false;
+
+    const altsRaw = v('preferred_alternatives');
+    const preferred_alternatives = {};
+    altsRaw.split('\n').forEach(line => {
+      const parts = line.split('→');
+      if (parts.length === 2) preferred_alternatives[parts[0].trim()] = parts[1].trim();
+    });
+
+    const chart_colors = v('chart_colors').split(',').map(c => c.trim()).filter(Boolean);
+
+    return {
+      // Brand Foundation
+      brand_foundation: {
+        mission: v('brand_mission'),
+        vision: v('brand_vision'),
+        promise: v('brand_promise'),
+        values: [...brandValues],
+        archetype: v('brand_archetype'),
+        positioning: v('brand_positioning'),
+        differentiators: v('brand_differentiators'),
+        audience_primary: v('brand_audience_primary'),
+        audience_secondary: v('brand_audience_secondary'),
+        is_not: v('brand_is_not'),
+      },
+
+      // Voice
+      tone_formal: parseInt(v('tone_formal')),
+      tone_bold: parseInt(v('tone_bold')),
+      tone_concise: parseInt(v('tone_concise')),
+      reading_level: v('reading_level'),
+      emoji_policy: v('emoji_policy'),
+      exclamation_policy: v('exclamation_policy'),
+      active_voice: chk('active_voice'),
+      oxford_comma: chk('oxford_comma'),
+      british_english: chk('british_english'),
+
+      // Voice & Tone extensions
+      voice_tone_ext: {
+        personality: v('brand_personality'),
+        context_rules: v('tone_context_rules'),
+      },
+
+      // Terminology
+      customer_term: v('customer_term'),
+      company_name_usage: v('company_name_usage'),
+      custom_rules: v('custom_rules'),
+      preferred_alternatives,
+      banned_words: bannedWordsInput ? bannedWordsInput.getTags() : [],
+      banned_legal_phrases: legalPhrasesInput ? legalPhrasesInput.getTags() : [],
+
+      // Terminology extensions
+      terminology_ext: {
+        number_rules: v('number_rules'),
+      },
+
+      // Legacy visual
+      logo_rules: v('logo_rules'),
+      primary_color: v('primary_color'),
+      secondary_color: v('secondary_color'),
+      accent_color: v('accent_color'),
+      chart_colors,
+      approved_fonts: approvedFontsInput ? approvedFontsInput.getTags() : [],
+
+      // Logo system
+      logo_system: {
+        primary_description: v('logo_primary_desc'),
+        secondary_description: v('logo_secondary_desc'),
+        icon_only: v('logo_icon_desc'),
+        wordmark: v('logo_wordmark_desc'),
+        clear_space: v('logo_clear_space'),
+        min_size: v('logo_min_size'),
+        colour_variants: logoVariantsInput ? logoVariantsInput.getTags() : [],
+        approved_backgrounds: logoBgInput ? logoBgInput.getTags() : [],
+        dont_dos: v('logo_dont_dos').split('\n').filter(Boolean),
+        file_formats: v('logo_file_formats'),
+        primary_image: logoImages.primary || null,
+        secondary_image: logoImages.secondary || null,
+        icon_image: logoImages.icon || null,
+        wordmark_image: logoImages.wordmark || null,
+      },
+
+      // Extended colours
+      extended_colours: {
+        primary: getColourRows('primary-colours'),
+        secondary: getColourRows('secondary-colours'),
+        accent: getColourRows('accent-colours'),
+        neutral: getColourRows('neutral-colours'),
+        semantic: {
+          success: v('sem_success'),
+          error: v('sem_error'),
+          warning: v('sem_warning'),
+          info: v('sem_info'),
+        },
+        usage_rules: v('colour_usage_rules'),
+        forbidden_combos: v('colour_forbidden_combos'),
+        accessible_pairs: v('colour_accessible_pairs'),
+      },
+
+      // Typography
+      typography_extended: {
+        primary_face: v('type_primary'),
+        secondary_face: v('type_secondary'),
+        monospace_face: v('type_mono'),
+        fallbacks: v('type_fallbacks'),
+        heading_case: v('type_heading_case'),
+        max_line_length: parseInt(v('type_max_line')) || 75,
+        licensing: v('type_licensing'),
+        type_scale: getTypeScale(),
+      },
+
+      // Imagery
+      imagery: {
+        style: v('imagery_style'),
+        subjects: v('imagery_subjects'),
+        colour_treatment: v('imagery_colour'),
+        avoid: v('imagery_avoid'),
+        sources: v('imagery_sources'),
+        aspect_ratios: v('imagery_ratios'),
+        composition: v('imagery_composition'),
+      },
+
+      // Illustration
+      illustration: {
+        style: v('illus_style'),
+        stroke_weight: v('illus_stroke'),
+        corners: v('illus_corners'),
+        icon_style: v('illus_icon_style'),
+        colour_rules: v('illus_colour_rules'),
+        usage_rules: v('illus_usage'),
+        approved_libraries: illusLibsInput ? illusLibsInput.getTags() : [],
+      },
+
+      // Layout
+      layout_spacing: {
+        grid_columns: v('layout_grid'),
+        gutter: v('layout_gutter'),
+        margin: v('layout_margin'),
+        max_width: v('layout_max_width'),
+        spacing_scale: getSelectedSpacing(),
+        border_radius: v('layout_radius'),
+        shadows: v('layout_shadows'),
+        borders: v('layout_borders'),
+      },
+
+      // UI
+      ui_components: {
+        buttons: v('ui_buttons'),
+        forms: v('ui_forms'),
+        cards: v('ui_cards'),
+        badges: v('ui_badges'),
+        charts: v('ui_charts'),
+        states: v('ui_states'),
+      },
+
+      // Motion
+      motion: {
+        personality: v('motion_personality'),
+        duration: v('motion_duration'),
+        easing: v('motion_easing'),
+        reduced_motion: v('motion_reduced'),
+        rules: v('motion_rules'),
+      },
+
+      // Print
+      print_stationery: {
+        business_card: v('print_biz_card'),
+        letterhead: v('print_letterhead'),
+        email_signature: v('print_email_sig'),
+        presentation: v('print_presentation'),
+        patterns: v('print_patterns'),
+      },
+
+      // Social
+      social_media_kit: {
+        profile_specs: v('social_profile_specs'),
+        cover_specs: v('social_cover_specs'),
+        post_templates: v('social_post_templates'),
+        replies: v('social_replies'),
+        watermark: v('social_watermark'),
+        hashtags: socialHashtagsInput ? socialHashtagsInput.getTags() : [],
+      },
+
+      // Co-branding
+      cobranding: {
+        placement: v('cobrand_placement'),
+        size_ratio: v('cobrand_ratio'),
+        lockups: v('cobrand_lockups'),
+        forbidden: v('cobrand_forbidden'),
+      },
+
+      // Graphic Elements
+      graphic_elements: {
+        device: v('graphic_device'),
+        device_usage: v('graphic_device_usage'),
+        pattern: v('graphic_pattern'),
+        pattern_colors: v('graphic_pattern_colors'),
+        pattern_coverage: v('graphic_pattern_coverage'),
+        dividers: v('graphic_dividers'),
+        forbidden: v('graphic_forbidden'),
+        asset_location: v('graphic_asset_location'),
+      },
+
+      // Video
+      video: {
+        style: v('video_style'),
+        pacing: v('video_pacing'),
+        music: v('video_music'),
+        thumbnails: v('video_thumbnails'),
+        captions: v('video_captions'),
+        caption_style: v('video_caption_style'),
+        intro: v('video_intro'),
+        outro: v('video_outro'),
+        specs: v('video_specs'),
+        platforms: videoPlatformsInput ? videoPlatformsInput.getTags() : [],
+      },
+
+      // Custom sections
+      custom_sections: customSections.filter(s => s.name || s.content),
+    };
+  }
+
+  async function saveKit() {
+    const btn = document.getElementById('save-btn');
+    setLoading(btn, true);
+    try {
+      const data = collectFormData();
+      if (currentKit) {
+        await api.put(`/brand-kit/${currentKit.id}`, data);
+        showToast('Brand kit saved', 'success');
+      }
+    } catch (e) {
+      showToast(e.message, 'error');
+    }
+    setLoading(btn, false);
+  }
+
+  function updateColor(type, hex) {
+    document.getElementById(`${type}_color`).value = hex;
+    document.getElementById(`${type}-swatch`).style.background = hex;
+    document.getElementById(`${type}_color_picker`).value = hex;
+  }
+
+  function updateColorFromText(type, hex) {
+    if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+      document.getElementById(`${type}-swatch`).style.background = hex;
+      document.getElementById(`${type}_color_picker`).value = hex;
+    }
+  }
+
+  // ── API key reveal (admin only) ──
+  let _apiKeyRevealed = false;
+  function toggleApiKeyReveal() {
+    const { company } = getSession();
+    const el = document.getElementById('api-key-display');
+    const btn = el && el.nextElementSibling;
+    _apiKeyRevealed = !_apiKeyRevealed;
+    el.textContent = _apiKeyRevealed ? (company.api_key || '—') : '••••••••••••••••';
+    if (btn) btn.textContent = _apiKeyRevealed ? 'Hide' : 'Reveal';
+  }
+
+  function copyApiKey() {
+    const { company } = getSession();
+    navigator.clipboard.writeText(company.api_key || '');
+    showToast('API key copied', 'success');
+  }
+
+  function copyExtApiKey() {
+    navigator.clipboard.writeText(document.getElementById('ext-api-key-display').textContent);
+    showToast('API key copied', 'success');
+  }
+
+  function showExtensionInstructions() {
+    document.getElementById('extension-modal').style.display = 'flex';
+  }
+
+  function openSandbox() { document.getElementById('sandbox-modal').style.display = 'flex'; }
+  function closeSandbox() { document.getElementById('sandbox-modal').style.display = 'none'; }
+
+  async function runSandbox() {
+    const text = document.getElementById('sandbox-text').value;
+    if (!text.trim()) return showToast('Enter some text to check', 'error');
+
+    document.getElementById('sandbox-results').style.display = 'none';
+    document.getElementById('sandbox-loading').style.display = 'block';
+
+    try {
+      const result = await api.post('/sandbox', {
+        text,
+        context: document.getElementById('sandbox-context').value,
+        mode: 'both'
+      });
+
+      document.getElementById('sandbox-loading').style.display = 'none';
+      document.getElementById('sandbox-results').style.display = 'block';
+      document.getElementById('score-value').textContent = result.brand_score;
+      document.getElementById('score-bar').style.width = `${result.brand_score}%`;
+      document.getElementById('score-summary').textContent = result.summary;
+
+      const vl = document.getElementById('violation-list');
+      vl.innerHTML = '';
+      if (!result.violations.length) {
+        vl.innerHTML = '<p style="font-size:13px; color:var(--success);">No violations found.</p>';
+      } else {
+        result.violations.forEach(v => {
+          const el = document.createElement('div');
+          el.className = 'violation-item';
+          el.innerHTML = `
+            <div class="violation-header">
+              <span class="badge badge-${v.severity}">${v.type}</span>
+              <span class="badge badge-${v.severity}">${v.severity}</span>
+            </div>
+            <div class="violation-text">${escapeHtml(v.original_text)}</div>
+            <div class="violation-message">${v.message}</div>
+            ${v.suggestion ? `<div class="violation-suggestion">→ ${escapeHtml(v.suggestion)}</div>` : ''}
+          `;
+          vl.appendChild(el);
+        });
+      }
+
+      if (result.rewritten && result.rewritten !== text) {
+        document.getElementById('rewrite-section').style.display = 'block';
+        document.getElementById('rewrite-text').textContent = result.rewritten;
+      } else {
+        document.getElementById('rewrite-section').style.display = 'none';
+      }
+    } catch (e) {
+      document.getElementById('sandbox-loading').style.display = 'none';
+      showToast(e.message, 'error');
+    }
+  }
+
+  function copyRewrite() {
+    navigator.clipboard.writeText(document.getElementById('rewrite-text').textContent);
+    showToast('Copied', 'success');
+  }
+
+  async function upgradePlan(plan) {
+    try {
+      const data = await api.post(`/stripe/checkout?plan=${plan}`);
+      window.location.href = data.checkout_url;
+    } catch (e) { showToast(e.message, 'error'); }
+  }
+
+  function logout() {
+    clearSession();
+    window.location.href = 'login.html';
+  }
+
+  function escapeHtml(str) {
+    return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  init();
+</script>
+</body>
+</html>

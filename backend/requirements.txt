@@ -1,0 +1,16 @@
+fastapi==0.99.1
+uvicorn==0.24.0.post1
+sqlalchemy==2.0.23
+pydantic==1.10.21
+email-validator==2.1.0
+stripe==7.12.0
+python-jose==3.3.0
+passlib==1.7.4
+python-multipart==0.0.6
+python-dotenv==1.0.0
+aiofiles==23.2.1
+PyPDF2==3.0.1
+beautifulsoup4==4.12.2
+requests==2.31.0
+python-pptx==0.6.23
+Pillow==10.2.0

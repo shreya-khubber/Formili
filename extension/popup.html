@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Formili</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #fafafa; color: #0a0a0a; width: 300px; min-height: 200px; font-size: 13px; }
+
+    .popup-header { background: #0a0a0a; padding: 14px 16px; display: flex; align-items: center; gap: 8px; }
+    .popup-logo { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: #fafafa; }
+    .dot { width: 7px; height: 7px; background: #0066FF; border-radius: 50%; flex-shrink: 0; }
+
+    .popup-body { padding: 16px; }
+
+    .status-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #ebebeb; }
+    .status-label { font-size: 12px; color: #5a5a5a; }
+    .status-value { font-family: 'DM Mono', monospace; font-size: 11px; }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: #9a9a9a; margin-bottom: 5px; }
+    input { width: 100%; border: 1px solid #d4d4d4; border-radius: 4px; padding: 7px 10px; font-size: 12px; outline: none; font-family: 'DM Mono', monospace; color: #0a0a0a; }
+    input:focus { border-color: #0a0a0a; }
+
+    .btn { display: block; width: 100%; padding: 8px; border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; cursor: pointer; border: none; text-align: center; margin-top: 12px; background: #0a0a0a; color: #fafafa; }
+    .btn:hover { background: #2a2a2a; }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+    .toggle { position: relative; width: 32px; height: 18px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .ts { position: absolute; inset: 0; background: #d4d4d4; border-radius: 9px; cursor: pointer; transition: background 0.15s; }
+    .ts::before { content: ''; position: absolute; width: 12px; height: 12px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: transform 0.15s; }
+    input:checked + .ts { background: #0a0a0a; }
+    input:checked + .ts::before { transform: translateX(14px); }
+
+    .saved-note { font-size: 11px; color: #006600; text-align: center; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="popup-header">
+    <div class="dot"></div>
+    <span class="popup-logo">Formili</span>
+  </div>
+
+  <div class="popup-body">
+    <div class="status-row">
+      <span class="status-label">Status</span>
+      <span class="status-value" id="status-val">—</span>
+    </div>
+
+    <div style="margin-top: 14px;">
+      <div class="form-group">
+        <label>API Key</label>
+        <input type="text" id="api-key" placeholder="bve_xxxxxxxxxxxxxxxx">
+      </div>
+      <div class="form-group">
+        <label>API Base URL</label>
+        <input type="text" id="api-base" placeholder="https://your-api.railway.app">
+      </div>
+
+      <div class="toggle-row">
+        <span style="font-size:12px; color: #2a2a2a;">Enabled on this site</span>
+        <label class="toggle">
+          <input type="checkbox" id="enabled-toggle" checked>
+          <span class="ts"></span>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn" onclick="saveSettings()">Save Settings</button>
+    <div class="saved-note" id="saved-note">Settings saved</div>
+
+    <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #ebebeb; text-align: center;">
+      <a href="http://localhost:3000/dashboard.html" target="_blank" style="font-size: 11px; color: #9a9a9a; text-decoration: none; font-family: 'DM Mono', monospace;">Open Dashboard</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

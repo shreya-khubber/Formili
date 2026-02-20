@@ -1,0 +1,194 @@
+/* Brand Voice Enforcer Extension Styles */
+
+/* Floating Sidebar */
+.bve-sidebar {
+  position: fixed !important;
+  top: 80px !important;
+  right: 16px !important;
+  width: 260px !important;
+  background: #fafafa !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 4px !important;
+  z-index: 2147483647 !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12) !important;
+  font-family: 'DM Sans', -apple-system, sans-serif !important;
+  font-size: 12px !important;
+  overflow: hidden !important;
+}
+
+.bve-sidebar-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 12px !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  background: #0a0a0a !important;
+}
+
+.bve-sidebar-logo {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #fafafa !important;
+  letter-spacing: 0.04em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.bve-dot {
+  width: 6px !important;
+  height: 6px !important;
+  background: #0066FF !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+}
+
+.bve-toggle {
+  background: none !important;
+  border: none !important;
+  color: #fafafa !important;
+  cursor: pointer !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+}
+
+.bve-sidebar-body {
+  padding: 12px !important;
+  max-height: 400px !important;
+  overflow-y: auto !important;
+}
+
+/* Highlights */
+.bve-highlight { cursor: pointer !important; }
+
+/* Popover */
+.bve-popover {
+  position: absolute !important;
+  background: #fafafa !important;
+  border: 1px solid #0a0a0a !important;
+  border-radius: 4px !important;
+  padding: 12px 14px !important;
+  z-index: 2147483647 !important;
+  max-width: 300px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15) !important;
+  font-family: 'DM Sans', -apple-system, sans-serif !important;
+  font-size: 12px !important;
+}
+
+.bve-popover-type {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+  padding: 2px 6px !important;
+  border-radius: 2px !important;
+  display: inline-block !important;
+}
+
+.bve-popover-message {
+  color: #2a2a2a !important;
+  line-height: 1.5 !important;
+  margin-bottom: 8px !important;
+}
+
+.bve-popover-suggestion {
+  color: #006600 !important;
+  font-size: 12px !important;
+  margin-bottom: 10px !important;
+  padding: 6px 8px !important;
+  background: #f0fff0 !important;
+  border-radius: 2px !important;
+}
+
+.bve-popover-actions {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+/* Violation rows in sidebar */
+.bve-violation-row {
+  padding: 8px !important;
+  border: 1px solid #ebebeb !important;
+  border-radius: 4px !important;
+  margin-bottom: 6px !important;
+  cursor: pointer !important;
+  transition: background 0.1s !important;
+}
+
+.bve-violation-row:hover { background: #f5f5f5 !important; }
+
+.bve-v-type {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 4px !important;
+  display: inline-block !important;
+  padding: 1px 5px !important;
+  border-radius: 2px !important;
+}
+
+.bve-v-text {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+  color: #2a2a2a !important;
+  margin-bottom: 2px !important;
+}
+
+.bve-v-suggestion {
+  font-size: 11px !important;
+  color: #006600 !important;
+}
+
+/* Severity badges */
+.bve-badge-low { background: #f0f0f0 !important; color: #5a5a5a !important; }
+.bve-badge-medium { background: #fff3cd !important; color: #856404 !important; }
+.bve-badge-high { background: #f8d7da !important; color: #842029 !important; }
+
+/* Buttons */
+.bve-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 5px 10px !important;
+  border-radius: 4px !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  border: none !important;
+  transition: all 0.1s !important;
+}
+
+.bve-btn-primary { background: #0a0a0a !important; color: #fafafa !important; }
+.bve-btn-primary:hover { background: #2a2a2a !important; }
+.bve-btn-secondary { background: #fafafa !important; color: #0a0a0a !important; border: 1px solid #d4d4d4 !important; }
+.bve-btn-secondary:hover { background: #f5f5f5 !important; }
+
+/* Score */
+.bve-score-row { display: flex !important; align-items: baseline !important; gap: 6px !important; margin-bottom: 6px !important; }
+.bve-score { font-family: 'DM Mono', monospace !important; font-size: 28px !important; font-weight: 500 !important; letter-spacing: -0.04em !important; line-height: 1 !important; }
+.bve-score-label { font-size: 11px !important; color: #9a9a9a !important; }
+.bve-score-bar-outer { height: 3px !important; background: #ebebeb !important; border-radius: 2px !important; margin-bottom: 8px !important; overflow: hidden !important; }
+.bve-score-bar-inner { height: 100% !important; border-radius: 2px !important; transition: width 0.4s ease !important; }
+.bve-summary { font-size: 11px !important; color: #5a5a5a !important; margin-bottom: 12px !important; line-height: 1.4 !important; }
+.bve-violations-header { display: flex !important; align-items: center !important; justify-content: space-between !important; margin-bottom: 8px !important; font-size: 11px !important; color: #5a5a5a !important; }
+.bve-fix-all { margin-left: 8px !important; }
+.bve-clean { font-size: 12px !important; color: #006600 !important; padding: 8px 0 !important; }
+.bve-sidebar-idle { text-align: center !important; padding: 20px 8px !important; }
+.bve-idle-text { font-size: 11px !important; color: #9a9a9a !important; line-height: 1.5 !important; }
+
+/* Spinner */
+.bve-spinner {
+  width: 14px !important; height: 14px !important;
+  border: 2px solid #ebebeb !important;
+  border-top-color: #0a0a0a !important;
+  border-radius: 50% !important;
+  animation: bve-spin 0.6s linear infinite !important;
+  display: inline-block !important;
+}
+@keyframes bve-spin { to { transform: rotate(360deg); } }

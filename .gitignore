@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database (never commit local dev data)
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables (contains API keys — never commit)
+.env
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp

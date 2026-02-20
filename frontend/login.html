@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Sign In</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- Left: Brand Panel -->
+  <div class="auth-brand-panel">
+    <div class="auth-brand-logo">Formili</div>
+
+    <div class="auth-brand-content">
+      <h1 class="auth-brand-headline">Your brand voice.<br>Enforced everywhere.</h1>
+      <p class="auth-brand-sub">Set your guidelines once. Formili automatically flags and rewrites off-brand language across every tool your team uses.</p>
+      <ul class="auth-brand-features">
+        <li>Real-time violation highlighting in Gmail, Docs &amp; Notion</li>
+        <li>One-click AI rewrites powered by Claude</li>
+        <li>Brand compliance analytics across your team</li>
+        <li>Banned words, tone rules, legal phrases — all enforced</li>
+      </ul>
+    </div>
+
+    <div class="auth-brand-footer">Powered by Claude AI</div>
+  </div>
+
+  <!-- Right: Form Panel -->
+  <div class="auth-form-panel">
+    <div class="auth-box">
+
+      <div id="login-view">
+        <div class="auth-logo">Formili</div>
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-subtitle">Sign in to your dashboard to manage your brand guidelines.</p>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="you@company.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary btn-lg" id="login-btn" onclick="handleLogin()" style="width:100%; margin-top:4px;">Sign in</button>
+        </div>
+
+        <div class="auth-footer">
+          No account? <a href="#" onclick="toggleView('signup')">Start free trial — 14 days</a>
+        </div>
+      </div>
+
+      <div id="signup-view" style="display:none;">
+        <div class="auth-logo">Formili</div>
+        <h2 class="auth-title">Start free trial</h2>
+        <p class="auth-subtitle">14 days free. No credit card required. Cancel any time.</p>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" id="signup-company" placeholder="Acme Corp">
+          </div>
+          <div class="form-group">
+            <label>Work Email</label>
+            <input type="email" id="signup-email" placeholder="you@company.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label>Password <span class="label-hint">— min 8 characters</span></label>
+            <input type="password" id="signup-password" placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <button class="btn btn-primary btn-lg" id="signup-btn" onclick="handleSignup()" style="width:100%; margin-top:4px;">Create account</button>
+        </div>
+
+        <div class="auth-footer">
+          Already have an account? <a href="#" onclick="toggleView('login')">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  redirectIfAuthed();
+
+  // Show signup if arriving from a signup link
+  if (sessionStorage.getItem('showSignup') === '1') {
+    sessionStorage.removeItem('showSignup');
+    toggleView('signup');
+  }
+
+  function toggleView(view) {
+    document.getElementById('login-view').style.display = view === 'login' ? 'block' : 'none';
+    document.getElementById('signup-view').style.display = view === 'signup' ? 'block' : 'none';
+  }
+
+  async function handleLogin() {
+    const btn = document.getElementById('login-btn');
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    if (!email || !password) return showToast('Fill in all fields', 'error');
+    setLoading(btn, true);
+    try {
+      const data = await api.post('/auth/login', { email, password });
+      saveSession(data);
+      window.location.href = 'dashboard.html';
+    } catch (e) {
+      showToast(e.message, 'error');
+      setLoading(btn, false);
+    }
+  }
+
+  async function handleSignup() {
+    const btn = document.getElementById('signup-btn');
+    const company_name = document.getElementById('signup-company').value;
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+    if (!company_name || !email || !password) return showToast('Fill in all fields', 'error');
+    if (password.length < 8) return showToast('Password must be at least 8 characters', 'error');
+    setLoading(btn, true);
+    try {
+      const data = await api.post('/auth/signup', { company_name, email, password });
+      saveSession(data);
+      window.location.href = 'dashboard.html';
+    } catch (e) {
+      showToast(e.message, 'error');
+      setLoading(btn, false);
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      if (document.getElementById('signup-view').style.display !== 'none') {
+        handleSignup();
+      } else {
+        handleLogin();
+      }
+    }
+  });
+</script>
+</body>
+</html>

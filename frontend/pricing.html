@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Pricing</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .pricing-hero { padding: 80px 56px 64px; max-width: 640px; }
+    .pricing-hero h1 { font-size: 44px; letter-spacing: -0.05em; margin-bottom: 16px; line-height: 1.0; }
+    .pricing-hero p { font-size: 15px; color: var(--gray-600); line-height: 1.7; }
+
+    .plans-section { padding: 0 56px 80px; }
+
+    .plan-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--gray-100);
+      margin-bottom: 64px;
+    }
+
+    .plan-card {
+      background: var(--white);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.plan-featured { background: var(--black); }
+
+    .plan-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+
+    .plan-card.plan-featured .plan-name { color: rgba(255,255,255,0.4); }
+
+    .plan-price-row { margin-bottom: 4px; display: flex; align-items: baseline; gap: 2px; }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .plan-card.plan-featured .plan-price { color: var(--white); }
+
+    .plan-price-period {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-bottom: 24px;
+    }
+
+    .plan-card.plan-featured .plan-price-period { color: rgba(255,255,255,0.4); }
+
+    .plan-tagline {
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.5;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .plan-card.plan-featured .plan-tagline { color: rgba(255,255,255,0.55); }
+
+    .plan-cta { margin-bottom: 28px; }
+
+    .plan-divider {
+      border: none;
+      border-top: 1px solid var(--gray-100);
+      margin-bottom: 20px;
+    }
+
+    .plan-card.plan-featured .plan-divider { border-color: rgba(255,255,255,0.1); }
+
+    .plan-features-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-400);
+      margin-bottom: 14px;
+    }
+
+    .plan-card.plan-featured .plan-features-label { color: rgba(255,255,255,0.3); }
+
+    .plan-features-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .plan-features-list li {
+      font-size: 12px;
+      color: var(--gray-600);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .plan-card.plan-featured .plan-features-list li { color: rgba(255,255,255,0.6); }
+
+    .plan-features-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 0px;
+    }
+
+    .plan-card.plan-featured .plan-features-list li::before { color: #4d9fff; }
+
+    /* Comparison table */
+    .compare-table { width: 100%; border-collapse: collapse; }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 20px;
+      text-align: left;
+      border-bottom: var(--border);
+      font-size: 13px;
+    }
+
+    .compare-table thead tr { background: var(--gray-25); }
+
+    .compare-table thead th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+
+    .compare-table thead th:first-child { width: 32%; }
+
+    .compare-table tbody td:first-child {
+      color: var(--gray-800);
+      font-weight: 400;
+    }
+
+    .compare-table tbody td:not(:first-child) {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-600);
+      text-align: center;
+    }
+
+    .compare-table .section-row td {
+      background: var(--gray-25);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      padding: 10px 20px;
+      border-top: var(--border);
+    }
+
+    .check { color: var(--accent); font-size: 14px; }
+    .dash { color: var(--gray-200); }
+
+    /* FAQ */
+    .faq-section { padding: 0 56px 80px; max-width: 640px; }
+
+    .faq-item { border-bottom: var(--border); padding: 20px 0; }
+
+    .faq-q {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--black);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-q::after { content: '+'; font-size: 18px; color: var(--gray-400); flex-shrink: 0; }
+    .faq-item.open .faq-q::after { content: '−'; }
+
+    .faq-a {
+      display: none;
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .faq-item.open .faq-a { display: block; }
+
+    /* CTA strip */
+    .cta-strip {
+      margin: 0 56px 80px;
+      background: var(--black);
+      border-radius: var(--radius-lg);
+      padding: 52px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .cta-strip h2 {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .cta-strip p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+    .btn-white { background: var(--white); color: var(--black); font-family: var(--font-mono); }
+    .btn-white:hover { background: var(--gray-50); }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="landing-nav">
+  <a href="index.html" style="font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--black); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+    <span style="width:7px; height:7px; background: var(--accent); border-radius: 50%; display:inline-block; flex-shrink:0;"></span>
+    Formili
+  </a>
+  <div style="display: flex; align-items: center; gap: 28px;">
+    <a href="pricing.html" style="font-size: 13px; color: var(--black); text-decoration: none; font-family: var(--font-mono); font-weight: 500;">Pricing</a>
+    <div class="btn-group">
+      <a href="login.html" class="btn btn-secondary">Sign in</a>
+      <a href="login.html" class="btn btn-primary" onclick="sessionStorage.setItem('showSignup','1')">Start free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="pricing-hero">
+  <h1>Plans for every team.</h1>
+  <p>14-day free trial on all plans. No credit card required. Cancel any time. All prices exclude VAT.</p>
+</div>
+
+<!-- Plan Cards -->
+<div class="plans-section">
+  <div class="plan-cards">
+
+    <!-- Solo -->
+    <div class="plan-card">
+      <div class="plan-name">Solo</div>
+      <div class="plan-price-row">
+        <div class="plan-price">£19</div>
+      </div>
+      <div class="plan-price-period">per month</div>
+      <p class="plan-tagline">For freelancers and solo brand practitioners managing one brand.</p>
+      <div class="plan-cta">
+        <a href="login.html" class="btn btn-secondary" style="width:100%; justify-content:center;" onclick="sessionStorage.setItem('showSignup','1')">Start free trial</a>
+      </div>
+      <hr class="plan-divider">
+      <div class="plan-features-label">What's included</div>
+      <ul class="plan-features-list">
+        <li>1 user seat</li>
+        <li>1 brand kit</li>
+        <li>Unlimited enforcement checks</li>
+        <li>Chrome extension</li>
+        <li>Email signature generator</li>
+        <li>Letterhead template</li>
+        <li>Sandbox testing</li>
+      </ul>
+    </div>
+
+    <!-- Starter (featured) -->
+    <div class="plan-card plan-featured">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price-row">
+        <div class="plan-price">£99</div>
+      </div>
+      <div class="plan-price-period">per month</div>
+      <p class="plan-tagline">For small teams that need to keep everyone on-brand.</p>
+      <div class="plan-cta">
+        <a href="login.html" class="btn btn-white" style="width:100%; justify-content:center;" onclick="sessionStorage.setItem('showSignup','1')">Start free trial</a>
+      </div>
+      <hr class="plan-divider">
+      <div class="plan-features-label">Everything in Solo, plus</div>
+      <ul class="plan-features-list">
+        <li>Up to 10 user seats</li>
+        <li>Violation analytics dashboard</li>
+        <li>All document templates</li>
+        <li>Social media templates</li>
+        <li>Business card generator</li>
+        <li>API access</li>
+        <li>Email support</li>
+      </ul>
+    </div>
+
+    <!-- Growth -->
+    <div class="plan-card">
+      <div class="plan-name">Growth</div>
+      <div class="plan-price-row">
+        <div class="plan-price">£299</div>
+      </div>
+      <div class="plan-price-period">per month</div>
+      <p class="plan-tagline">For mid-size companies with multiple brands or departments.</p>
+      <div class="plan-cta">
+        <a href="login.html" class="btn btn-secondary" style="width:100%; justify-content:center;" onclick="sessionStorage.setItem('showSignup','1')">Start free trial</a>
+      </div>
+      <hr class="plan-divider">
+      <div class="plan-features-label">Everything in Starter, plus</div>
+      <ul class="plan-features-list">
+        <li>Up to 50 user seats</li>
+        <li>Multiple brand kits</li>
+        <li>PDF brand book ingestion</li>
+        <li>Analytics exports (CSV)</li>
+        <li>API access + webhooks</li>
+        <li>Priority support</li>
+        <li>Team roles &amp; permissions</li>
+      </ul>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="plan-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price-row">
+        <div class="plan-price">£999<span style="font-size:20px; letter-spacing:0; color: var(--gray-400);">+</span></div>
+      </div>
+      <div class="plan-price-period">per month, billed annually</div>
+      <p class="plan-tagline">For large organisations with security, compliance, and scale requirements.</p>
+      <div class="plan-cta">
+        <a href="mailto:hello@formili.com" class="btn btn-secondary" style="width:100%; justify-content:center;">Talk to us</a>
+      </div>
+      <hr class="plan-divider">
+      <div class="plan-features-label">Everything in Growth, plus</div>
+      <ul class="plan-features-list">
+        <li>Unlimited user seats</li>
+        <li>Unlimited brand kits</li>
+        <li>SSO / SAML</li>
+        <li>Custom integrations</li>
+        <li>Dedicated account manager</li>
+        <li>SLA guarantee (99.9%)</li>
+        <li>Custom contract &amp; invoicing</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Comparison table -->
+  <div style="margin-bottom: 16px;">
+    <div style="font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-400); margin-bottom: 20px;">Full comparison</div>
+    <div style="border: var(--border); border-radius: var(--radius-lg); overflow: hidden;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Solo</th>
+            <th>Starter</th>
+            <th>Growth</th>
+            <th>Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-row"><td colspan="5">Users &amp; Brand Kits</td></tr>
+          <tr><td>User seats</td><td>1</td><td>Up to 10</td><td>Up to 50</td><td>Unlimited</td></tr>
+          <tr><td>Brand kits</td><td>1</td><td>1</td><td>Multiple</td><td>Unlimited</td></tr>
+          <tr><td>Enforcement checks</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+
+          <tr class="section-row"><td colspan="5">Brand Enforcement</td></tr>
+          <tr><td>Chrome extension</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Sandbox testing</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>AI rewrites</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Violation analytics</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Analytics exports (CSV)</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="5">Brand Kit Setup</td></tr>
+          <tr><td>Manual brand kit builder</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>PDF brand book ingestion</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Multiple brand kits</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="5">Templates &amp; Assets</td></tr>
+          <tr><td>Email signature</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Letterhead</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Social media templates</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Business card generator</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="5">Developer &amp; Integration</td></tr>
+          <tr><td>REST API access</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Webhooks</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Custom integrations</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>SSO / SAML</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+
+          <tr class="section-row"><td colspan="5">Support</td></tr>
+          <tr><td>Email support</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Priority support</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>Dedicated account manager</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+          <tr><td>SLA guarantee</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div style="font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-400); margin-bottom: 24px;">FAQ</div>
+
+  <div class="faq-item open">
+    <div class="faq-q" onclick="toggleFaq(this)">How does the 14-day free trial work?</div>
+    <div class="faq-a">You get full access to your chosen plan for 14 days with no credit card required. At the end of the trial, you can subscribe or your account pauses — no charges, ever, without your consent.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Can I change plans later?</div>
+    <div class="faq-a">Yes. You can upgrade or downgrade at any time. Upgrades take effect immediately and are prorated. Downgrades take effect at the next billing cycle.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What counts as a "check"?</div>
+    <div class="faq-a">One check = one call to the /v1/enforce endpoint, whether from the Chrome extension or direct API. All plans include unlimited checks — there is no per-check pricing.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">What is PDF brand book ingestion?</div>
+    <div class="faq-a">On the Growth plan, you can upload your existing brand guidelines PDF and Formili will automatically extract your tone, colours, fonts, banned words, and terminology — populating your brand kit in seconds instead of manually filling in every field.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Do you offer annual billing?</div>
+    <div class="faq-a">Yes. Annual billing is available on all plans and gives you two months free (equivalent to ~17% off). Contact us to set up annual billing.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is there a setup fee?</div>
+    <div class="faq-a">No. There are no setup fees, onboarding fees, or hidden charges. The price you see is what you pay.</div>
+  </div>
+</div>
+
+<!-- CTA strip -->
+<div class="cta-strip">
+  <div>
+    <h2>Start enforcing your brand today.</h2>
+    <p>14 days free. No credit card. Works in Gmail, Google Docs, Notion, Slack, and more.</p>
+  </div>
+  <a href="login.html" class="btn btn-white btn-lg" style="flex-shrink:0;" onclick="sessionStorage.setItem('showSignup','1')">Start free trial</a>
+</div>
+
+<!-- Footer -->
+<footer style="padding: 28px 56px; border-top: var(--border); display: flex; align-items: center; justify-content: space-between;">
+  <span style="font-family: var(--font-mono); font-size: 11px; color: var(--gray-400);">© 2025 Formili</span>
+  <div style="display: flex; gap: 24px; align-items: center;">
+    <a href="index.html" style="font-size: 11px; color: var(--gray-400); text-decoration: none; font-family: var(--font-mono);">Home</a>
+    <span style="font-size: 11px; color: var(--gray-400);">Powered by Claude AI</span>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

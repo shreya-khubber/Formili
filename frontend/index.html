@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Brand voice enforcement for every tool your team uses</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Layout ── */
+    .lp-wrap { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+    .landing-nav { padding: 18px 60px; }
+    .lp-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 12px; }
+    .lp-label-blue { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .lp-title { font-family: var(--font-mono); font-size: 28px; font-weight: 500; letter-spacing: -0.04em; color: var(--black); line-height: 1.15; margin-bottom: 0; }
+
+    /* ── Hero ── */
+    .hero-section { border-bottom: var(--border); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 80px 0 0; }
+    .hero-text { padding-bottom: 80px; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+    .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+    .hero-h1 { font-family: var(--font-mono); font-size: 52px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.0; color: var(--black); margin-bottom: 22px; }
+    .hero-p { font-size: 16px; color: var(--gray-600); line-height: 1.7; max-width: 420px; margin-bottom: 32px; }
+    .hero-cta { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .hero-note { font-size: 12px; color: var(--gray-400); font-family: var(--font-mono); line-height: 1.5; }
+    .hero-product { align-self: flex-end; }
+    .hero-browser { border: var(--border); border-bottom: none; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06); }
+    .hero-browser-bar { background: var(--gray-50); border-bottom: var(--border); padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+    .hero-browser-dots { display: flex; gap: 5px; }
+    .hero-browser-dots span { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .hero-browser-url { background: var(--white); border: var(--border); border-radius: 4px; padding: 3px 10px; font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); max-width: 200px; }
+    .hero-browser-body { display: grid; grid-template-columns: 1fr 170px; }
+    .hero-email { padding: 18px; border-right: var(--border); background: var(--white); }
+    .hero-email-row { font-size: 10px; color: var(--gray-400); font-family: var(--font-mono); padding: 6px 0; border-bottom: var(--border); }
+    .hero-email-body { padding-top: 14px; font-size: 12px; line-height: 1.7; color: var(--gray-800); }
+    .hero-email-body p + p { margin-top: 8px; }
+    .vio-h { background: #FFCDD2; border-radius: 2px; padding: 1px 3px; }
+    .vio-m { background: #FFE0B2; border-radius: 2px; padding: 1px 3px; }
+    .hero-ext { background: #0a0a0a; padding: 14px 10px; display: flex; flex-direction: column; gap: 8px; }
+    .hero-ext-logo { display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+    .hero-ext-logo::before { content: ''; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+    .hero-ext-score-wrap { text-align: center; }
+    .hero-ext-score-num { font-family: var(--font-mono); font-size: 30px; font-weight: 500; color: #cc6600; line-height: 1; }
+    .hero-ext-score-lbl { font-size: 9px; color: rgba(255,255,255,0.3); font-family: var(--font-mono); }
+    .hero-ext-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+    .hero-ext-bar-fill { height: 100%; background: #cc6600; border-radius: 2px; transition: width 1.5s ease-out; }
+    .hero-ext-issue { padding: 7px 8px; background: rgba(255,255,255,0.05); border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+    .hero-ext-issue-badge { font-family: var(--font-mono); font-size: 8px; color: #ff8a80; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .hero-ext-issue-text { font-size: 9px; color: rgba(255,255,255,0.55); line-height: 1.4; }
+    .hero-ext-btn { background: var(--accent); color: white; border: none; border-radius: 4px; padding: 8px; font-family: var(--font-mono); font-size: 9px; cursor: pointer; width: 100%; text-align: center; }
+    .hero-tools-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--gray-25); border: var(--border); border-top: none; border-radius: 0 0 12px 12px; flex-wrap: wrap; }
+    .hero-tools-label { font-family: var(--font-mono); font-size: 9px; color: var(--gray-400); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .hero-tool-chip { font-family: var(--font-mono); font-size: 9px; color: var(--gray-600); background: var(--white); border: var(--border); border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
+
+    /* ── Waitlist ── */
+    .waitlist-section { background: var(--black); padding: 80px 0; }
+    .wl-inner { display: grid; grid-template-columns: 55fr 45fr; gap: 64px; align-items: start; }
+    .wl-overline { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
+    .wl-headline { font-family: var(--font-mono); font-size: 38px; font-weight: 500; letter-spacing: -0.04em; color: var(--white); line-height: 1.0; margin-bottom: 20px; }
+    .wl-body { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 32px; max-width: 400px; }
+    .wl-checks { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+    .wl-check { display: flex; align-items: flex-start; gap: 12px; }
+    .wl-check-icon { color: var(--accent); font-size: 14px; flex-shrink: 0; margin-top: 1px; font-weight: 700; }
+    .wl-check-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+    .wl-fine-print { font-size: 11px; color: rgba(255,255,255,0.25); font-family: var(--font-mono); }
+    .wl-form-box { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 32px; }
+    .wl-form-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+    .wl-form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .wl-form-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .wl-input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 10px 14px; font-family: var(--font-sans); font-size: 13px; color: var(--white); outline: none; width: 100%; transition: border-color 0.15s; }
+    .wl-input:focus { border-color: var(--accent); }
+    .wl-input::placeholder { color: rgba(255,255,255,0.2); }
+    .wl-select { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 10px 32px 10px 14px; font-family: var(--font-sans); font-size: 13px; color: var(--white); outline: none; width: 100%; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; transition: border-color 0.15s; }
+    .wl-select:focus { border-color: var(--accent); }
+    .wl-select option { background: #1a1a1a; color: var(--white); }
+    .wl-submit { width: 100%; background: var(--white); color: var(--black); border: 1px solid transparent; border-radius: 6px; padding: 13px; font-family: var(--font-mono); font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 8px; transition: all 0.15s; letter-spacing: 0.01em; }
+    .wl-submit:hover { background: #0a0a0a; color: var(--white); border-color: rgba(255,255,255,0.25); }
+    .wl-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .wl-counter { text-align: center; font-size: 11px; color: rgba(255,255,255,0.25); font-family: var(--font-mono); margin-top: 12px; }
+    .wl-success { text-align: center; padding: 24px 0; }
+    .wl-success-check { font-size: 36px; margin-bottom: 16px; display: block; color: var(--accent); }
+    .wl-success-title { font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--white); margin-bottom: 10px; }
+    .wl-success-sub { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.65; }
+
+    /* ── Demo ── */
+    .demo-section { padding: 80px 0; border-top: var(--border); }
+    .demo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+    .demo-panel { border: var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--white); }
+    .demo-panel-header { padding: 10px 16px; border-bottom: var(--border); background: var(--gray-25); display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400); }
+    .demo-panel-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .demo-panel-body { padding: 20px; font-size: 13px; line-height: 1.75; color: var(--gray-800); }
+    .demo-highlight-high { background: #FFCDD2; border-radius: 2px; padding: 1px 2px; }
+    .demo-highlight-med  { background: #FFE0B2; border-radius: 2px; padding: 1px 2px; }
+    .demo-highlight-low  { background: #FFF9C4; border-radius: 2px; padding: 1px 2px; }
+    .demo-violations { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .demo-violation-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 5px; font-family: var(--font-mono); font-size: 10px; font-weight: 500; }
+    .demo-v-high { background: #FFCDD2; color: #b71c1c; }
+    .demo-v-med  { background: #FFE0B2; color: #e65100; }
+    .demo-v-low  { background: #FFF9C4; color: #795548; }
+    .demo-score { display: flex; align-items: baseline; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: var(--border); }
+    .demo-score-num   { font-family: var(--font-mono); font-size: 28px; font-weight: 500; color: #cc6600; }
+    .demo-score-after { font-family: var(--font-mono); font-size: 28px; font-weight: 500; color: #006600; }
+    .demo-score-label { font-size: 12px; color: var(--gray-400); }
+
+    /* ── How It Works — 2×2 ── */
+    .how-section { padding: 80px 0; border-top: var(--border); }
+    .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 52px; border: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .step-card { padding: 36px 32px; background: var(--white); border-right: var(--border); border-bottom: var(--border); }
+    .step-card:nth-child(2n) { border-right: none; }
+    .step-card:nth-child(3), .step-card:nth-child(4) { border-bottom: none; }
+    .step-num { font-family: var(--font-mono); font-size: 11px; color: var(--gray-300); margin-bottom: 20px; letter-spacing: 0.06em; }
+    .step-card h3 { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--black); margin-bottom: 10px; letter-spacing: -0.01em; }
+    .step-card p { font-size: 13px; color: var(--gray-600); line-height: 1.7; }
+
+    /* ── Integrations ── */
+    .integrations-section { padding: 80px 0; border-top: var(--border); background: var(--gray-25); }
+    .integrations-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px; margin-top: 40px; }
+    .integration-card { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 14px 6px; background: var(--white); border: var(--border); border-radius: var(--radius-lg); }
+    .integration-icon { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+    .integration-name { font-family: var(--font-mono); font-size: 8px; font-weight: 500; color: var(--gray-600); text-align: center; }
+
+    /* ── Features 9-card ── */
+    .features9-section { padding: 80px 0; border-top: var(--border); }
+    .feat9-subhead { font-size: 15px; color: var(--gray-600); line-height: 1.65; margin-top: 14px; max-width: 600px; margin-bottom: 52px; }
+    .feat9-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .feat9-card { padding: 32px 28px; background: var(--white); border-right: var(--border); border-bottom: var(--border); }
+    .feat9-card:nth-child(3n) { border-right: none; }
+    .feat9-card:nth-child(7), .feat9-card:nth-child(8), .feat9-card:nth-child(9) { border-bottom: none; }
+    .feat9-icon { width: 26px; height: 26px; margin-bottom: 14px; color: var(--black); opacity: 0.55; }
+    .feat9-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .feat9-title { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--black); }
+    .feat9-badge { font-family: var(--font-mono); font-size: 8px; padding: 2px 7px; border-radius: 3px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .feat9-badge-blue { background: var(--accent-light); color: var(--accent); }
+    .feat9-badge-new  { background: #dcfce7; color: #15803d; }
+    .feat9-desc { font-size: 13px; color: var(--gray-600); line-height: 1.65; }
+
+    /* ── Use Cases Tabs ── */
+    .usecases-section { padding: 80px 0; border-top: var(--border); background: var(--gray-25); }
+    .tab-bar { display: flex; border-bottom: var(--border); margin-top: 40px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tab-btn { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-400); background: none; border: none; border-bottom: 2px solid transparent; padding: 12px 20px; cursor: pointer; white-space: nowrap; transition: all 0.15s; margin-bottom: -1px; }
+    .tab-btn:hover { color: var(--black); }
+    .tab-btn.active { color: var(--black); border-bottom-color: var(--black); }
+    .tab-panels { margin-top: 40px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .uc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .uc-headline { font-family: var(--font-mono); font-size: 22px; font-weight: 500; letter-spacing: -0.03em; color: var(--black); margin-bottom: 14px; line-height: 1.2; }
+    .uc-body { font-size: 14px; color: var(--gray-600); line-height: 1.75; margin-bottom: 24px; }
+    .uc-pills { display: flex; flex-direction: column; gap: 8px; }
+    .uc-pill { font-family: var(--font-mono); font-size: 11px; color: var(--gray-600); background: var(--white); border: var(--border); border-radius: 5px; padding: 8px 12px; }
+    .uc-mockup { background: var(--white); border: var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .uc-mock-bar { background: var(--gray-25); border-bottom: var(--border); padding: 8px 14px; display: flex; align-items: center; gap: 7px; }
+    .uc-mock-bar-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .uc-mock-bar-title { font-family: var(--font-mono); font-size: 9px; color: var(--gray-400); }
+    .uc-mock-body { display: grid; grid-template-columns: 1fr 110px; min-height: 180px; }
+    .uc-mock-doc { padding: 14px; border-right: var(--border); }
+    .uc-mock-doc-title { font-family: var(--font-mono); font-size: 11px; font-weight: 500; margin-bottom: 8px; color: var(--black); }
+    .uc-mock-doc-text { font-size: 11px; line-height: 1.7; color: var(--gray-800); }
+    .uc-mock-sidebar { background: #0a0a0a; padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; }
+    .uc-mock-score { font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: #cc6600; text-align: center; }
+    .uc-mock-score-lbl { font-size: 7px; color: rgba(255,255,255,0.3); font-family: var(--font-mono); text-align: center; }
+    .uc-mock-vio { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 3px; padding: 5px 6px; }
+    .uc-mock-vio-lbl { font-size: 7px; color: #ff8a80; font-family: var(--font-mono); }
+    .uc-mock-vio-text { font-size: 8px; color: rgba(255,255,255,0.5); }
+    .uc-callout { background: var(--white); border: var(--border); border-radius: var(--radius-lg); padding: 20px 24px; margin-top: 20px; }
+    .uc-callout h4 { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 6px; }
+    .uc-callout p { font-size: 13px; color: var(--gray-600); line-height: 1.6; margin-bottom: 12px; }
+    .uc-feature-list { display: flex; flex-direction: column; gap: 8px; }
+    .uc-feature { font-size: 13px; color: var(--gray-600); padding-left: 16px; position: relative; line-height: 1.5; }
+    .uc-feature::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── Video Section ── */
+    .video-section { background: #0d0d0d; padding: 80px 0; }
+    .video-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .video-overline { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: block; }
+    .video-headline { font-family: var(--font-mono); font-size: 32px; font-weight: 500; letter-spacing: -0.04em; color: var(--white); line-height: 1.1; margin-bottom: 18px; }
+    .video-body { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 28px; }
+    .video-use-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .video-use-item { font-size: 13px; color: rgba(255,255,255,0.5); padding-left: 16px; position: relative; line-height: 1.5; }
+    .video-use-item::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+    .video-caption-block { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.7; border-left: 2px solid rgba(255,255,255,0.08); padding-left: 14px; font-style: italic; }
+    .video-editor { background: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 8px; overflow: hidden; }
+    .video-editor-bar { background: #111; border-bottom: 1px solid #2a2a2a; padding: 8px 14px; display: flex; align-items: center; gap: 8px; }
+    .video-editor-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .video-editor-label { font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.25); margin-left: 4px; }
+    .video-editor-body { display: grid; grid-template-columns: 1fr 150px; }
+    .video-preview-area { padding: 14px; border-right: 1px solid #2a2a2a; }
+    .video-frame { background: #000; border-radius: 4px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 10px; }
+    .video-frame-titlecard { font-family: var(--font-mono); font-size: 12px; color: white; background: #FF4400; padding: 8px 18px; outline: 2px solid rgba(255,50,50,0.9); outline-offset: 2px; }
+    .video-frame-badge { position: absolute; top: 6px; right: 6px; background: rgba(220,30,30,0.9); font-family: var(--font-mono); font-size: 8px; color: white; padding: 2px 7px; border-radius: 3px; }
+    .video-timeline { background: #111; border-top: 1px solid #2a2a2a; padding: 8px 12px; }
+    .video-timeline-label { font-family: var(--font-mono); font-size: 8px; color: rgba(255,255,255,0.2); margin-bottom: 5px; letter-spacing: 0.06em; }
+    .video-tl-row { height: 10px; background: rgba(255,255,255,0.05); border-radius: 2px; display: flex; gap: 2px; margin-bottom: 3px; overflow: hidden; }
+    .video-tl-clip { height: 100%; border-radius: 2px; }
+    .video-panel { background: #111; padding: 12px; }
+    .video-panel-title { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.06em; color: rgba(255,255,255,0.3); text-transform: uppercase; margin-bottom: 10px; }
+    .video-panel-issue { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 8px; margin-bottom: 7px; }
+    .video-panel-issue-lbl { font-family: var(--font-mono); font-size: 8px; color: #ff8a80; margin-bottom: 3px; }
+    .video-panel-issue-text { font-size: 9px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    /* ── Figma Section ── */
+    .figma-section { padding: 80px 0; border-top: var(--border); }
+    .figma-subhead { font-size: 15px; color: var(--gray-600); line-height: 1.65; margin-top: 12px; max-width: 540px; margin-bottom: 48px; }
+    .figma-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-bottom: 52px; }
+    .figma-col-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 12px; }
+    .figma-col-text { font-size: 14px; color: var(--gray-600); line-height: 1.8; }
+    .figma-flow { display: flex; align-items: stretch; gap: 0; }
+    .figma-flow-step { flex: 1; background: var(--gray-25); border: var(--border); padding: 16px 14px; text-align: center; }
+    .figma-flow-step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .figma-flow-step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+    .figma-flow-arrow { display: flex; align-items: center; padding: 0 4px; color: var(--gray-300); font-size: 16px; background: var(--gray-25); border-top: var(--border); border-bottom: var(--border); }
+    .figma-flow-step-num { font-family: var(--font-mono); font-size: 9px; color: var(--accent); margin-bottom: 6px; }
+    .figma-flow-step-text { font-size: 12px; color: var(--black); font-family: var(--font-mono); font-weight: 500; line-height: 1.4; }
+
+    /* ── Brand Kit Generator ── */
+    .bk-section { background: #f7f7f7; padding: 80px 0; border-top: var(--border); }
+    .bk-overline { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: block; }
+    .bk-headline { font-family: var(--font-mono); font-size: 32px; font-weight: 500; letter-spacing: -0.04em; color: var(--black); margin-bottom: 16px; line-height: 1.1; }
+    .bk-body { font-size: 14px; color: var(--gray-600); line-height: 1.8; max-width: 620px; margin-bottom: 44px; }
+    .bk-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+    .bk-step { background: var(--white); border: var(--border); border-radius: var(--radius-lg); padding: 20px 16px; }
+    .bk-step-num { font-family: var(--font-mono); font-size: 10px; color: var(--accent); margin-bottom: 10px; }
+    .bk-step-title { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--black); margin-bottom: 8px; line-height: 1.3; }
+    .bk-step-detail { font-size: 11px; color: var(--gray-400); line-height: 1.5; }
+    .bk-result { font-size: 13px; color: var(--gray-500); margin-bottom: 36px; line-height: 1.6; font-style: italic; }
+    .bk-audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+    .bk-audience { background: var(--white); border: var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .bk-audience h4 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--black); margin-bottom: 8px; }
+    .bk-audience p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+    /* ── Spotlight (keep) ── */
+    .spotlight-section { padding: 80px 0; border-top: var(--border); background: var(--black); }
+    .spotlight-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .spotlight-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .spotlight-title { font-family: var(--font-mono); font-size: 32px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; color: var(--white); margin-bottom: 16px; }
+    .spotlight-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 28px; }
+    .spotlight-steps { display: flex; flex-direction: column; gap: 14px; }
+    .spotlight-step { display: flex; gap: 12px; align-items: flex-start; }
+    .spotlight-step-num { font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--accent); padding-top: 2px; flex-shrink: 0; width: 18px; }
+    .spotlight-step-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+    .spotlight-panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 28px; }
+    .spotlight-panel-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+    .extracted-rule { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .extracted-rule:last-child { border-bottom: none; }
+    .extracted-rule-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+    .extracted-rule-text { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.5; flex: 1; }
+    .extracted-rule-badge { font-family: var(--font-mono); font-size: 9px; padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); flex-shrink: 0; margin-top: 2px; }
+
+    /* ── Features (what you get — keep) ── */
+    .features-section { padding: 80px 0; border-top: var(--border); }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-top: 52px; }
+    .feature-card { padding: 36px 32px; background: var(--white); border-bottom: var(--border); border-right: var(--border); }
+    .feature-card:nth-child(2n) { border-right: none; }
+    .feature-card:nth-child(3), .feature-card:nth-child(4) { border-bottom: none; }
+    .feature-card h3 { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 10px; }
+    .feature-card p { font-size: 13px; color: var(--gray-600); line-height: 1.65; }
+
+    /* ── Pricing ── */
+    .pricing-section { padding: 80px 0; border-top: var(--border); }
+    .pricing-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+
+    /* ── Bottom CTA — black ── */
+    .bottom-cta { padding: 96px 0; border-top: var(--border); text-align: center; background: var(--black); }
+    .bottom-cta h2 { font-family: var(--font-mono); font-size: 48px; font-weight: 500; letter-spacing: -0.05em; line-height: 1.0; margin-bottom: 16px; color: var(--white); }
+    .bottom-cta p { font-size: 15px; color: rgba(255,255,255,0.45); margin-bottom: 36px; line-height: 1.6; }
+    .bottom-cta-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    .bottom-cta-note { font-size: 11px; color: rgba(255,255,255,0.2); font-family: var(--font-mono); }
+    .btn-white { background: var(--white); color: var(--black); border: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 28px; border-radius: var(--radius); font-family: var(--font-mono); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.12s; min-height: 44px; white-space: nowrap; }
+    .btn-white:hover { background: var(--gray-100); }
+    .btn-outline-white { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 28px; border-radius: var(--radius); font-family: var(--font-mono); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.12s; min-height: 44px; white-space: nowrap; }
+    .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+
+    /* ── Footer ── */
+    .lp-footer { padding: 28px 0; border-top: 1px solid #1f1f1f; background: var(--black); }
+    .lp-footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .integrations-grid { grid-template-columns: repeat(6, 1fr); }
+      .bk-flow { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .lp-wrap { padding: 0 32px; }
+      .landing-nav { padding: 18px 32px; }
+      .hero-grid { gap: 40px; }
+      .pricing-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .feat9-grid { grid-template-columns: repeat(2, 1fr); }
+      .feat9-card:nth-child(2n) { border-right: none; }
+      .feat9-card:nth-child(3n) { border-right: var(--border); }
+      .feat9-card:nth-child(7), .feat9-card:nth-child(8), .feat9-card:nth-child(9) { border-bottom: var(--border); }
+      .feat9-card:nth-child(9) { border-right: none; border-bottom: none; }
+      .feat9-card:nth-child(8) { border-bottom: none; }
+      .wl-inner { grid-template-columns: 1fr; gap: 44px; }
+    }
+    @media (max-width: 768px) {
+      .lp-wrap { padding: 0 20px; }
+      .landing-nav { padding: 16px 20px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 0; }
+      .hero-product { display: none; }
+      .hero-text { padding-bottom: 60px; }
+      .hero-h1 { font-size: 36px; }
+      .hero-p { font-size: 15px; }
+      .wl-headline { font-size: 28px; }
+      .demo-cols { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { border-right: none; }
+      .step-card:nth-child(3), .step-card:nth-child(4) { border-bottom: var(--border); }
+      .step-card:last-child { border-bottom: none; }
+      .integrations-grid { grid-template-columns: repeat(4, 1fr); }
+      .feat9-grid { grid-template-columns: 1fr; }
+      .feat9-card { border-right: none !important; border-bottom: var(--border) !important; }
+      .feat9-card:last-child { border-bottom: none !important; }
+      .uc-grid { grid-template-columns: 1fr; }
+      .video-inner { grid-template-columns: 1fr; }
+      .figma-cols { grid-template-columns: 1fr; }
+      .figma-flow { flex-direction: column; }
+      .figma-flow-step:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+      .figma-flow-step:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+      .figma-flow-arrow { border: none; border-left: var(--border); border-right: var(--border); padding: 4px 14px; }
+      .bk-flow { grid-template-columns: 1fr; }
+      .bk-audiences { grid-template-columns: 1fr; }
+      .spotlight-inner { grid-template-columns: 1fr; gap: 40px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-card { border-right: none; }
+      .pricing-grid-4 { grid-template-columns: 1fr; }
+      .bottom-cta h2 { font-size: 32px; }
+      .bottom-cta-actions { flex-direction: column; align-items: stretch; }
+      .btn-white, .btn-outline-white { justify-content: center; }
+      .lp-footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="landing-nav">
+  <a href="index.html" style="font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--black);text-decoration:none;display:flex;align-items:center;gap:8px;">
+    <span style="width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;flex-shrink:0;"></span>
+    Formili
+  </a>
+  <div style="display:flex;align-items:center;gap:28px;">
+    <a href="#how" style="font-size:13px;color:var(--gray-600);text-decoration:none;">How it works</a>
+    <a href="#features" style="font-size:13px;color:var(--gray-600);text-decoration:none;">Features</a>
+    <a href="pricing.html" style="font-size:13px;color:var(--gray-600);text-decoration:none;">Pricing</a>
+    <a href="#waitlist" class="btn btn-primary">Join waitlist</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero-section">
+  <div class="lp-wrap">
+    <div class="hero-grid">
+
+      <!-- Left: text -->
+      <div class="hero-text">
+        <div class="hero-eyebrow">Brand voice enforcement</div>
+        <h1 class="hero-h1">Your brand voice.<br>Enforced everywhere.</h1>
+        <p class="hero-p">Set your brand guidelines once. Formili enforces them in real time — inside Gmail, Google Docs, Notion, Figma, video editors, and every tool your team uses. No designer needed.</p>
+        <div class="hero-cta">
+          <a href="#waitlist" class="btn btn-primary btn-lg">Join the waitlist</a>
+        </div>
+        <p class="hero-note">Currently in private beta — join 400+ people waiting for access.</p>
+      </div>
+
+      <!-- Right: product mockup -->
+      <div class="hero-product">
+        <div class="hero-browser">
+          <div class="hero-browser-bar">
+            <div class="hero-browser-dots">
+              <span style="background:#ff5f57;"></span>
+              <span style="background:#febc2e;"></span>
+              <span style="background:#28c840;"></span>
+            </div>
+            <div class="hero-browser-url">mail.google.com</div>
+          </div>
+          <div class="hero-browser-body">
+            <div class="hero-email">
+              <div class="hero-email-row">To: james@client.com</div>
+              <div class="hero-email-row">Subject: Q3 Proposal Follow-up</div>
+              <div class="hero-email-body">
+                <p>Hey James!</p>
+                <p>Just wanted to <mark class="vio-h">circle back</mark> on the proposal. We think there's a real opportunity to <mark class="vio-h">leverage</mark> the new <mark class="vio-m">users</mark> segment.</p>
+                <p>Let's <mark class="vio-m">synergise</mark> on this soon 😊</p>
+              </div>
+            </div>
+            <div class="hero-ext">
+              <div class="hero-ext-logo">Formili</div>
+              <div class="hero-ext-score-wrap">
+                <div class="hero-ext-score-num" id="hero-score">0</div>
+                <div class="hero-ext-score-lbl">brand score</div>
+              </div>
+              <div class="hero-ext-bar">
+                <div class="hero-ext-bar-fill" id="hero-score-bar" style="width:0%;"></div>
+              </div>
+              <div class="hero-ext-issue">
+                <div class="hero-ext-issue-badge">● banned phrase</div>
+                <div class="hero-ext-issue-text">"circle back" → follow up</div>
+              </div>
+              <div class="hero-ext-issue">
+                <div class="hero-ext-issue-badge">● buzzword</div>
+                <div class="hero-ext-issue-text">"leverage" → use</div>
+              </div>
+              <div class="hero-ext-issue">
+                <div class="hero-ext-issue-badge">● terminology</div>
+                <div class="hero-ext-issue-text">"users" → clients</div>
+              </div>
+              <button class="hero-ext-btn">Fix all issues</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-tools-row">
+          <span class="hero-tools-label">Works inside:</span>
+          <span class="hero-tool-chip">Gmail</span>
+          <span class="hero-tool-chip">Google Docs</span>
+          <span class="hero-tool-chip">Notion</span>
+          <span class="hero-tool-chip">Figma</span>
+          <span class="hero-tool-chip">Slack</span>
+          <span class="hero-tool-chip">HubSpot</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Waitlist ── -->
+<section class="waitlist-section" id="waitlist">
+  <div class="lp-wrap">
+    <div class="wl-inner">
+
+      <!-- Left: copy -->
+      <div>
+        <span class="wl-overline">Private Beta</span>
+        <div class="wl-headline">Be among<br>the first.</div>
+        <p class="wl-body">Formili is in private beta. We are onboarding companies one by one to make sure the setup experience is perfect. Join the waitlist and we will reach out personally when your spot is ready.</p>
+        <div class="wl-checks">
+          <div class="wl-check">
+            <span class="wl-check-icon">✓</span>
+            <span class="wl-check-text">Early access before public launch</span>
+          </div>
+          <div class="wl-check">
+            <span class="wl-check-icon">✓</span>
+            <span class="wl-check-text">Founding member pricing locked in forever</span>
+          </div>
+          <div class="wl-check">
+            <span class="wl-check-icon">✓</span>
+            <span class="wl-check-text">Free brand kit setup call for the first 100 members</span>
+          </div>
+        </div>
+        <p class="wl-fine-print">We will never spam you. One email when your spot opens.</p>
+      </div>
+
+      <!-- Right: form -->
+      <div class="wl-form-box">
+        <div id="wl-form-inner">
+          <div class="wl-form-title">Request Early Access</div>
+          <form onsubmit="submitWaitlist(event)">
+            <div class="wl-form-group">
+              <label class="wl-form-label">Work Email</label>
+              <input id="wl-email" type="email" class="wl-input" placeholder="you@company.com" required>
+            </div>
+            <div class="wl-form-group">
+              <label class="wl-form-label">Company Name</label>
+              <input id="wl-company" type="text" class="wl-input" placeholder="Acme Ltd">
+            </div>
+            <div class="wl-form-group">
+              <label class="wl-form-label">I Am A...</label>
+              <select id="wl-role" class="wl-select">
+                <option value="">Select...</option>
+                <option>Solo freelancer or consultant</option>
+                <option>Small business owner</option>
+                <option>Marketing or brand manager</option>
+                <option>Designer or creative director</option>
+                <option>Agency or studio</option>
+                <option>Enterprise team</option>
+                <option>Content creator or influencer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="wl-form-group">
+              <label class="wl-form-label">Biggest Brand Challenge</label>
+              <select id="wl-challenge" class="wl-select">
+                <option value="">Select...</option>
+                <option>Team writing inconsistently</option>
+                <option>No brand guidelines yet</option>
+                <option>Brand guidelines nobody follows</option>
+                <option>Moving assets between design tools</option>
+                <option>Off-brand content in videos and media</option>
+                <option>Scaling brand across a large team</option>
+                <option>Just exploring</option>
+              </select>
+            </div>
+            <button type="submit" class="wl-submit" id="wl-submit-btn">Request early access →</button>
+          </form>
+          <p class="wl-counter">Joining <strong style="color:rgba(255,255,255,0.5);">412</strong> others on the waitlist</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Before / After Demo (keep) ── -->
+<section class="demo-section">
+  <div class="lp-wrap">
+    <div class="lp-label">See it in action</div>
+    <div class="lp-title">Violations caught in real time,<br>fixes applied in one click.</div>
+    <div class="demo-cols">
+
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px;">Before</div>
+        <div class="demo-panel">
+          <div class="demo-panel-header">
+            <span class="demo-panel-dot" style="background:#ea4335;"></span>
+            Gmail — Draft
+          </div>
+          <div class="demo-panel-body">
+            <p>Hey James!</p>
+            <p style="margin-top:10px;">Just wanted to <span class="demo-highlight-high">circle back</span> on the proposal. We think there's a real opportunity to <span class="demo-highlight-high">leverage</span> the new <span class="demo-highlight-med">users</span> segment and drive <span class="demo-highlight-med">synergy</span> across both teams!!!</p>
+            <p style="margin-top:10px;">Let's <span class="demo-highlight-low">chat soon</span> 😊😊</p>
+          </div>
+        </div>
+        <div class="demo-violations">
+          <span class="demo-violation-pill demo-v-high">● "circle back" — banned phrase</span>
+          <span class="demo-violation-pill demo-v-high">● "leverage" — banned buzzword</span>
+          <span class="demo-violation-pill demo-v-med">● "users" → "clients"</span>
+          <span class="demo-violation-pill demo-v-med">● "synergy" — banned buzzword</span>
+          <span class="demo-violation-pill demo-v-low">● Emoji in external email</span>
+        </div>
+        <div class="demo-score">
+          <span class="demo-score-num">38</span>
+          <span class="demo-score-label">brand score</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px;">After — one click</div>
+        <div class="demo-panel">
+          <div class="demo-panel-header">
+            <span class="demo-panel-dot" style="background:#34a853;"></span>
+            Gmail — Draft (rewritten)
+          </div>
+          <div class="demo-panel-body">
+            <p>Hi James,</p>
+            <p style="margin-top:10px;">I wanted to <span style="background:#dcfce7;border-radius:2px;padding:1px 2px;">follow up</span> on the proposal. We see a strong opportunity to <span style="background:#dcfce7;border-radius:2px;padding:1px 2px;">build on</span> the new <span style="background:#dcfce7;border-radius:2px;padding:1px 2px;">clients</span> segment and create value across both teams.</p>
+            <p style="margin-top:10px;">Looking forward to connecting soon.</p>
+          </div>
+        </div>
+        <div class="demo-violations">
+          <span class="demo-violation-pill" style="background:#dcfce7;color:#15803d;">✓ "circle back" → "follow up"</span>
+          <span class="demo-violation-pill" style="background:#dcfce7;color:#15803d;">✓ "leverage" → "build on"</span>
+          <span class="demo-violation-pill" style="background:#dcfce7;color:#15803d;">✓ "users" → "clients"</span>
+          <span class="demo-violation-pill" style="background:#dcfce7;color:#15803d;">✓ "synergy" removed</span>
+          <span class="demo-violation-pill" style="background:#dcfce7;color:#15803d;">✓ Emojis removed</span>
+        </div>
+        <div class="demo-score">
+          <span class="demo-score-after">100</span>
+          <span class="demo-score-label">brand score</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works — 4 steps, 2×2 ── -->
+<section class="how-section" id="how">
+  <div class="lp-wrap">
+    <div class="lp-label">How it works</div>
+    <div class="lp-title">Four steps to consistent brand voice</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Build or import your brand kit</h3>
+        <p>Upload your brand book PDF, connect Figma, scan your website, or answer 5 questions and let Formili generate your complete brand identity from scratch. Ready in under 10 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Install the browser extension</h3>
+        <p>Your team installs the extension in seconds. It activates on Gmail, Google Docs, Notion, HubSpot, Slack, and more.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Write anywhere, get flagged instantly</h3>
+        <p>Violations are highlighted inline as employees type. One click applies the suggested fix. Brand score shown in real time.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h3>Track your brand score over time</h3>
+        <p>Every fix improves your brand score. See which tools generate the most violations, which team members need help, and how consistency improves week over week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Integrations ── -->
+<section class="integrations-section">
+  <div class="lp-wrap">
+    <div class="lp-label">Integrations</div>
+    <div class="lp-title" style="margin-bottom:4px;">Works everywhere your team already writes.</div>
+    <p style="font-size:13px;color:var(--gray-400);margin-top:12px;font-family:var(--font-mono);">+ any tool via the REST API</p>
+    <div class="integrations-grid">
+      <div class="integration-card"><div class="integration-icon" style="background:#fef2f2;">📧</div><span class="integration-name">Gmail</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#eff6ff;">📄</div><span class="integration-name">Google Docs</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#fafafa;">⬜</div><span class="integration-name">Notion</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#fdf4ff;">💬</div><span class="integration-name">Slack</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#fff7ed;">🟠</div><span class="integration-name">HubSpot</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#eff6ff;">💙</div><span class="integration-name">Intercom</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#f0fdf4;">🟢</div><span class="integration-name">Zendesk</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#eff6ff;">🔗</div><span class="integration-name">LinkedIn</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#fff0f6;">🎨</div><span class="integration-name">Figma</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#f0fdf4;">🖼</div><span class="integration-name">Canva</span></div>
+      <div class="integration-card"><div class="integration-icon" style="background:#f5f0ff;">🎬</div><span class="integration-name">Premiere</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features 9-card ── -->
+<section class="features9-section" id="features">
+  <div class="lp-wrap">
+    <div class="lp-label">What Formili does</div>
+    <div class="lp-title">Everywhere a brand decision gets made.</div>
+    <p class="feat9-subhead">Formili is not just a spell checker. It is a brand enforcement layer that sits across every tool, every team, and every format where your identity is expressed.</p>
+    <div class="feat9-grid">
+
+      <!-- 1 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="2" rx="1" fill="currentColor"/><rect x="3" y="9" width="13" height="2" rx="1" fill="currentColor"/><rect x="3" y="14" width="15" height="2" rx="1" fill="currentColor"/><rect x="3" y="19" width="10" height="2" rx="1" fill="currentColor"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">Language Enforcement</span></div>
+        <p class="feat9-desc">Flags banned words, wrong terminology, off-brand tone and emoji violations as your team types. One click applies the fix — or rewrites the entire message in your brand voice.</p>
+      </div>
+
+      <!-- 2 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3V6M12 18V21M3 12H6M18 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">Brand Score</span></div>
+        <p class="feat9-desc">Every piece of writing gets a score from 0 to 100. Watch it climb as fixes are applied. Track scores across your whole team to see who needs coaching and who is nailing it.</p>
+      </div>
+
+      <!-- 3 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">Visual Identity Checks</span></div>
+        <p class="feat9-desc">Wrong logo version in a document? Off-brand colour in a slide? Formili flags visual identity violations in Google Docs, Slides, and Canva — not just text errors.</p>
+      </div>
+
+      <!-- 4 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,12 12,22 2,12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">Figma Sync</span></div>
+        <p class="feat9-desc">Connect your Figma Brand Library. Every colour style, text style and component syncs to Formili automatically. When your designer updates the brand in Figma, enforcement rules update everywhere instantly.</p>
+      </div>
+
+      <!-- 5 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><polygon points="9,7 9,13 16,10" fill="currentColor"/><rect x="7" y="19" width="10" height="2" rx="1" fill="currentColor"/></svg>
+        <div class="feat9-title-row">
+          <span class="feat9-title">AI Video &amp; Media</span>
+          <span class="feat9-badge feat9-badge-blue">Coming Soon</span>
+        </div>
+        <p class="feat9-desc">Formili analyses scripts, captions, lower thirds and on-screen text in video editing tools — flagging brand violations before the video is exported. Works with Premiere, DaVinci Resolve, and CapCut via our API.</p>
+      </div>
+
+      <!-- 6 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.2 8.8H21.2L15.5 13L17.7 19.8L12 15.6L6.3 19.8L8.5 13L2.8 8.8H9.8L12 2Z" fill="currentColor"/></svg>
+        <div class="feat9-title-row">
+          <span class="feat9-title">Brand Kit Generator</span>
+          <span class="feat9-badge feat9-badge-new">New</span>
+        </div>
+        <p class="feat9-desc">No brand yet? Answer 5 questions, pick a colour, describe how you want clients to feel. Formili generates your complete brand identity — colours, fonts, voice guidelines and templates — in under 10 minutes. No designer required.</p>
+      </div>
+
+      <!-- 7 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="19" width="18" height="2" rx="1" fill="currentColor"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">Import from Anywhere</span></div>
+        <p class="feat9-desc">Already have a brand somewhere? Import from Figma, Canva Brand Kit, PowerPoint, PDF brand book, email signature, or your website URL. Formili extracts everything automatically.</p>
+      </div>
+
+      <!-- 8 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" fill="currentColor" rx="1"/><rect x="10" y="7" width="4" height="14" fill="currentColor" rx="1"/><rect x="17" y="10" width="4" height="11" fill="currentColor" rx="1"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">Team Analytics</span></div>
+        <p class="feat9-desc">See which violations happen most. Which tools cause the most issues. Which team members are consistently off-brand. Export reports for brand reviews and agency briefings.</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="feat9-card">
+        <svg class="feat9-icon" viewBox="0 0 24 24" fill="none"><path d="M8 6L3 12L8 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6L21 12L16 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="feat9-title-row"><span class="feat9-title">REST API</span></div>
+        <p class="feat9-desc">Integrate brand enforcement into your CMS, publishing workflow, or internal tools with a single API call. One endpoint. Structured violation data back in milliseconds.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Use Cases Tabs ── -->
+<section class="usecases-section">
+  <div class="lp-wrap">
+    <div class="lp-label">Who uses Formili</div>
+    <div class="lp-title">Built for every team that communicates.</div>
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="marketing" onclick="switchTab('marketing')">Marketing</button>
+      <button class="tab-btn" data-tab="sales" onclick="switchTab('sales')">Sales</button>
+      <button class="tab-btn" data-tab="solo" onclick="switchTab('solo')">Solo &amp; Small Business</button>
+      <button class="tab-btn" data-tab="creators" onclick="switchTab('creators')">Creators</button>
+      <button class="tab-btn" data-tab="enterprise" onclick="switchTab('enterprise')">Enterprises</button>
+    </div>
+    <div class="tab-panels">
+
+      <!-- Marketing -->
+      <div class="tab-panel active" id="tab-marketing">
+        <div class="uc-grid">
+          <div>
+            <div class="uc-headline">Campaign copy that actually sounds like one brand.</div>
+            <p class="uc-body">When three copywriters write three versions of the same campaign, Formili ensures they all sound like one voice. Banned buzzwords caught, tone calibrated, emoji policy enforced — before anything goes to a client or gets published.</p>
+            <div class="uc-pills">
+              <div class="uc-pill">Campaign emails · Social posts · Press releases</div>
+              <div class="uc-pill">Notion briefs · Google Docs copy · HubSpot sequences</div>
+              <div class="uc-pill">Brand score tracked per campaign</div>
+            </div>
+          </div>
+          <div class="uc-mockup">
+            <div class="uc-mock-bar">
+              <span class="uc-mock-bar-dot" style="background:#4285f4;"></span>
+              <span class="uc-mock-bar-title">Google Docs — Campaign Brief Q3</span>
+            </div>
+            <div class="uc-mock-body">
+              <div class="uc-mock-doc">
+                <div class="uc-mock-doc-title">Q3 Campaign — Email Copy</div>
+                <div class="uc-mock-doc-text">We want to <span style="background:#FFCDD2;border-radius:2px;padding:1px 2px;">leverage</span> this opportunity to <span style="background:#FFCDD2;border-radius:2px;padding:1px 2px;">synergise</span> with our <span style="background:#FFE0B2;border-radius:2px;padding:1px 2px;">users</span> and drive engagement 😊</div>
+                <div style="font-size:9px;color:var(--gray-400);margin-top:10px;font-family:var(--font-mono);">3 violations found</div>
+              </div>
+              <div class="uc-mock-sidebar">
+                <div class="uc-mock-score">67</div>
+                <div class="uc-mock-score-lbl">brand score</div>
+                <div class="uc-mock-vio"><div class="uc-mock-vio-lbl">● banned</div><div class="uc-mock-vio-text">"leverage" → use</div></div>
+                <div class="uc-mock-vio"><div class="uc-mock-vio-lbl">● buzzword</div><div class="uc-mock-vio-text">"synergy" → remove</div></div>
+                <div class="uc-mock-vio"><div class="uc-mock-vio-lbl">● term</div><div class="uc-mock-vio-text">"users" → clients</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales -->
+      <div class="tab-panel" id="tab-sales">
+        <div class="uc-grid">
+          <div>
+            <div class="uc-headline">Every cold email sounds like your brand, not a template.</div>
+            <p class="uc-body">Your SDRs send 50 emails a day. Formili checks every one — wrong tone, banned phrases, off-brand sign-offs, emoji in formal outreach. The extension works directly inside HubSpot, Salesforce, Gmail, and Outlook.</p>
+            <div class="uc-pills">
+              <div class="uc-pill">Cold outreach · Follow-up sequences</div>
+              <div class="uc-pill">HubSpot · Salesforce · Gmail · Outlook</div>
+              <div class="uc-pill">Violation count tracked per rep</div>
+            </div>
+          </div>
+          <div class="uc-mockup">
+            <div class="uc-mock-bar">
+              <span class="uc-mock-bar-dot" style="background:#ff7a59;"></span>
+              <span class="uc-mock-bar-title">HubSpot — Email Composer</span>
+            </div>
+            <div class="uc-mock-body">
+              <div class="uc-mock-doc">
+                <div class="uc-mock-doc-title">Outreach to Q3 Prospect List</div>
+                <div class="uc-mock-doc-text">Hey! Just <span style="background:#FFCDD2;border-radius:2px;padding:1px 2px;">circling back</span> — would love to <span style="background:#FFCDD2;border-radius:2px;padding:1px 2px;">hop on a quick call</span> to touch base 😊</div>
+                <div style="font-size:9px;color:var(--gray-400);margin-top:10px;font-family:var(--font-mono);">Tone: too casual for external</div>
+              </div>
+              <div class="uc-mock-sidebar">
+                <div class="uc-mock-score">54</div>
+                <div class="uc-mock-score-lbl">brand score</div>
+                <div class="uc-mock-vio"><div class="uc-mock-vio-lbl">● banned</div><div class="uc-mock-vio-text">"circle back"</div></div>
+                <div class="uc-mock-vio"><div class="uc-mock-vio-lbl">● tone</div><div class="uc-mock-vio-text">too casual</div></div>
+                <div class="uc-mock-vio"><div class="uc-mock-vio-lbl">● emoji</div><div class="uc-mock-vio-text">not in policy</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solo -->
+      <div class="tab-panel" id="tab-solo">
+        <div class="uc-grid">
+          <div>
+            <div class="uc-headline">Look like a proper business, not a one-person band.</div>
+            <p class="uc-body">Solicitors, accountants, consultants, coaches — Formili learns your professional voice from your existing letters and emails. Every client communication sounds consistent, credible, and like you actually meant it.</p>
+            <div class="uc-callout">
+              <h4>No brand yet? Build one in 10 minutes.</h4>
+              <p>Answer 5 questions. Formili generates your colours, fonts, voice guidelines, letterhead and email signature. Looks like a designer did it.</p>
+              <a href="#waitlist" class="btn btn-primary btn-sm">Join waitlist to be first to try it →</a>
+            </div>
+          </div>
+          <div>
+            <div class="uc-pills">
+              <div class="uc-pill">Client proposals · Engagement letters</div>
+              <div class="uc-pill">Email follow-ups · Support responses</div>
+              <div class="uc-pill">Consistent sign-off and tone across all comms</div>
+              <div class="uc-pill">Brand kit generated in 10 minutes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creators -->
+      <div class="tab-panel" id="tab-creators">
+        <div class="uc-grid">
+          <div>
+            <div class="uc-headline">Your caption voice. Every single post.</div>
+            <p class="uc-body">Formili learns your voice from your last 30 posts and checks every new caption before you publish. Sponsored content? Paste the brief — Formili rewrites the talking points in your exact voice so it sounds authentic, not sponsored.</p>
+            <div class="uc-feature-list">
+              <div class="uc-feature">Instagram captions and Stories copy</div>
+              <div class="uc-feature">YouTube descriptions and titles</div>
+              <div class="uc-feature">Sponsored content tone matching</div>
+              <div class="uc-feature">Creator media kit generator</div>
+            </div>
+          </div>
+          <div class="uc-pills">
+            <div class="uc-pill">Voice learned from your existing content</div>
+            <div class="uc-pill">Sponsored copy rewritten in your voice</div>
+            <div class="uc-pill">Consistent across all platforms</div>
+            <div class="uc-pill">Works in browser, no extra app needed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="tab-panel" id="tab-enterprise">
+        <div class="uc-grid">
+          <div>
+            <div class="uc-headline">Brand governance at scale. Without the governance headache.</div>
+            <p class="uc-body">Connect your existing Figma Brand Library. Deploy the extension to your whole team with one admin link. Enforcement starts immediately — no training sessions, no rollout project, no change management. The brand just works.</p>
+            <div class="uc-feature-list">
+              <div class="uc-feature">Figma two-way sync — designer updates Figma, rules update everywhere</div>
+              <div class="uc-feature">SSO and team management</div>
+              <div class="uc-feature">Violation analytics by department, tool, and individual</div>
+              <div class="uc-feature">API for CMS and publishing workflow integration</div>
+              <div class="uc-feature">Multi-brand kit support for agencies and holding companies</div>
+            </div>
+          </div>
+          <div class="uc-pills">
+            <div class="uc-pill">Unlimited users and brand kits</div>
+            <div class="uc-pill">Dedicated onboarding and support</div>
+            <div class="uc-pill">Audit logs and compliance reporting</div>
+            <div class="uc-pill">Custom API integrations and webhooks</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Video & Media Editor Section ── -->
+<section class="video-section">
+  <div class="lp-wrap">
+    <div class="video-inner">
+
+      <!-- Left: copy -->
+      <div>
+        <span class="video-overline">Coming Soon — Join Waitlist for Early Access</span>
+        <div class="video-headline">Your brand.<br>Inside the edit.</div>
+        <p class="video-body">Every brand violation we catch in emails and documents also lives in your videos. Wrong logo version on a lower third. Off-brand colour on a title card. A script that says "synergy" four times. Formili becomes a watchdog inside your video and media editing workflow — checking brand compliance before export, not after.</p>
+        <div class="video-use-list">
+          <div class="video-use-item">Premiere Pro &amp; DaVinci Resolve: script and caption analysis via our plugin</div>
+          <div class="video-use-item">CapCut &amp; mobile editors: on-screen text checked via API before export</div>
+          <div class="video-use-item">Canva video: brand colour and font checking on every frame</div>
+          <div class="video-use-item">AI video tools (Runway, Sora): text overlay compliance checking</div>
+        </div>
+        <p class="video-caption-block">Think of it as a brand compliance layer for the entire content production pipeline — not just the words, but every pixel that carries your identity.</p>
+      </div>
+
+      <!-- Right: video editor mockup -->
+      <div class="video-editor">
+        <div class="video-editor-bar">
+          <span class="video-editor-dot" style="background:#ff5f57;"></span>
+          <span class="video-editor-dot" style="background:#febc2e;"></span>
+          <span class="video-editor-dot" style="background:#28c840;"></span>
+          <span class="video-editor-label">Formili — Premiere Pro Plugin</span>
+        </div>
+        <div class="video-editor-body">
+          <div class="video-preview-area">
+            <div class="video-frame">
+              <div class="video-frame-titlecard">Q3 Product Launch</div>
+              <div class="video-frame-badge">⚠ colour violation</div>
+            </div>
+            <div class="video-timeline">
+              <div class="video-timeline-label">TIMELINE</div>
+              <div class="video-tl-row">
+                <div class="video-tl-clip" style="width:28%;background:#0066ff44;"></div>
+                <div class="video-tl-clip" style="width:22%;background:#2a2a2a;"></div>
+                <div class="video-tl-clip" style="width:20%;background:#ff440044;border:1px solid #ff4400;"></div>
+                <div class="video-tl-clip" style="width:30%;background:#2a2a2a;"></div>
+              </div>
+              <div class="video-tl-row">
+                <div class="video-tl-clip" style="width:100%;background:#1a3a1a;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="video-panel">
+            <div class="video-panel-title">Formili Violations</div>
+            <div class="video-panel-issue">
+              <div class="video-panel-issue-lbl">● COLOUR VIOLATION</div>
+              <div class="video-panel-issue-text">Title card #FF4400 — not in brand palette. Nearest approved: #FF6600</div>
+            </div>
+            <div class="video-panel-issue">
+              <div class="video-panel-issue-lbl">● BANNED PHRASES ×2</div>
+              <div class="video-panel-issue-text">"game-changing", "synergy" in script</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Figma Integration Spotlight ── -->
+<section class="figma-section">
+  <div class="lp-wrap">
+    <div class="lp-label">Design teams</div>
+    <div class="lp-title">Your Figma brand library,<br>enforced everywhere.</div>
+    <p class="figma-subhead">Your designer built the perfect brand system. Until now it only helped other designers.</p>
+    <div class="figma-cols">
+      <div>
+        <div class="figma-col-label">The problem</div>
+        <p class="figma-col-text">A design team spends weeks building a perfect Figma brand library. Colours named. Text styles defined. Components built. And then a salesperson writes a proposal in Google Docs using completely different colours. A support agent replies to a customer with the wrong tone. The designer has no idea it happened.</p>
+      </div>
+      <div>
+        <div class="figma-col-label">The solution</div>
+        <p class="figma-col-text">Connect Formili to your Figma Brand Library. Import takes 60 seconds. Instantly, every colour style, text style, and voice rule from Figma becomes an enforcement rule in Formili — checked across Gmail, Docs, Notion, Slack, HubSpot, and every tool your non-design team uses. When the designer updates Figma and publishes, Formili syncs automatically. Brand change propagation goes from weeks to hours.</p>
+      </div>
+    </div>
+    <div class="figma-flow">
+      <div class="figma-flow-step">
+        <div class="figma-flow-step-num">01</div>
+        <div class="figma-flow-step-text">Designer updates Figma</div>
+      </div>
+      <div class="figma-flow-arrow">→</div>
+      <div class="figma-flow-step">
+        <div class="figma-flow-step-num">02</div>
+        <div class="figma-flow-step-text">Formili detects change</div>
+      </div>
+      <div class="figma-flow-arrow">→</div>
+      <div class="figma-flow-step">
+        <div class="figma-flow-step-num">03</div>
+        <div class="figma-flow-step-text">Rules update everywhere</div>
+      </div>
+      <div class="figma-flow-arrow">→</div>
+      <div class="figma-flow-step">
+        <div class="figma-flow-step-num">04</div>
+        <div class="figma-flow-step-text">All 50 team members enforced instantly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Brand Kit Generator Spotlight ── -->
+<section class="bk-section">
+  <div class="lp-wrap">
+    <span class="bk-overline">No designer needed</span>
+    <div class="bk-headline">Build a brand<br>from a feeling.</div>
+    <p class="bk-body">Most brand tools assume you already have a brand. Formili is different. Answer five questions about how you want to feel, pick one colour that resonates, describe your ideal client in a sentence. Formili generates your complete brand identity in under 10 minutes — colours, fonts, voice guidelines, templates, and a shareable brand kit URL you can send to anyone.</p>
+    <div class="bk-flow">
+      <div class="bk-step">
+        <div class="bk-step-num">Step 1</div>
+        <div class="bk-step-title">What do you do?</div>
+        <div class="bk-step-detail">8 industry buttons — pick yours</div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-step-num">Step 2</div>
+        <div class="bk-step-title">How do you want to feel?</div>
+        <div class="bk-step-detail">6 personality sliders</div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-step-num">Step 3</div>
+        <div class="bk-step-title">Pick a colour</div>
+        <div class="bk-step-detail">One colour that resonates</div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-step-num">Step 4</div>
+        <div class="bk-step-title">Choose a feeling</div>
+        <div class="bk-step-detail">Trusted · Energetic · Calm · Sharp · Warm · Premium</div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-step-num">Step 5</div>
+        <div class="bk-step-title">Your details</div>
+        <div class="bk-step-detail">Company name + how you refer to clients</div>
+      </div>
+    </div>
+    <p class="bk-result">The result: a complete brand kit PDF, a shareable brand URL, a Chrome extension enforcing your new guidelines — all from 10 minutes of answering questions.</p>
+    <div class="bk-audiences">
+      <div class="bk-audience">
+        <h4>For solo practitioners</h4>
+        <p>Solicitors, consultants, coaches, therapists. Finally a brand that looks like you hired a designer.</p>
+      </div>
+      <div class="bk-audience">
+        <h4>For startups</h4>
+        <p>Move fast without looking inconsistent. Get a brand that scales from day one.</p>
+      </div>
+    </div>
+    <a href="#waitlist" class="btn btn-primary">Join waitlist to access the brand builder →</a>
+  </div>
+</section>
+
+<!-- ── Learn from docs spotlight (keep) ── -->
+<section class="spotlight-section">
+  <div class="lp-wrap">
+    <div class="spotlight-inner">
+      <div>
+        <div class="spotlight-label">New feature</div>
+        <div class="spotlight-title">Learn from your brand documents.</div>
+        <div class="spotlight-desc">Upload your existing style guides, tone documents, or brand PDFs. Formili reads them and extracts enforceable rules automatically — no manual setup needed.</div>
+        <div class="spotlight-steps">
+          <div class="spotlight-step">
+            <span class="spotlight-step-num">01</span>
+            <span class="spotlight-step-text">Drop in your brand book, style guide PDF, or paste a URL</span>
+          </div>
+          <div class="spotlight-step">
+            <span class="spotlight-step-num">02</span>
+            <span class="spotlight-step-text">Claude extracts rules with confidence scores — you review and accept</span>
+          </div>
+          <div class="spotlight-step">
+            <span class="spotlight-step-num">03</span>
+            <span class="spotlight-step-text">Rules are instantly enforced across every tool your team uses</span>
+          </div>
+        </div>
+      </div>
+      <div class="spotlight-panel">
+        <div class="spotlight-panel-title">Extracted from brand_guidelines.pdf</div>
+        <div class="extracted-rule">
+          <span class="extracted-rule-dot" style="background:#22c55e;"></span>
+          <span class="extracted-rule-text">Always write "Formili" — never "formili" or "FORMILI"</span>
+          <span class="extracted-rule-badge">terminology</span>
+        </div>
+        <div class="extracted-rule">
+          <span class="extracted-rule-dot" style="background:#22c55e;"></span>
+          <span class="extracted-rule-text">Use "clients" — never "users" or "customers"</span>
+          <span class="extracted-rule-badge">terminology</span>
+        </div>
+        <div class="extracted-rule">
+          <span class="extracted-rule-dot" style="background:#22c55e;"></span>
+          <span class="extracted-rule-text">Avoid passive voice in all external communications</span>
+          <span class="extracted-rule-badge">tone</span>
+        </div>
+        <div class="extracted-rule">
+          <span class="extracted-rule-dot" style="background:#f59e0b;"></span>
+          <span class="extracted-rule-text">Headlines should be sentence case, not title case</span>
+          <span class="extracted-rule-badge">formatting</span>
+        </div>
+        <div class="extracted-rule">
+          <span class="extracted-rule-dot" style="background:#22c55e;"></span>
+          <span class="extracted-rule-text">End support emails with the approved sign-off phrase</span>
+          <span class="extracted-rule-badge">legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── What You Get (keep) ── -->
+<section class="features-section">
+  <div class="lp-wrap">
+    <div class="lp-label">What you get</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Real-time violation highlighting</h3>
+        <p>Banned words, wrong tone, misused terminology, emoji violations — all highlighted inline, colour-coded by severity as employees type.</p>
+      </div>
+      <div class="feature-card">
+        <h3>One-click AI rewrites</h3>
+        <p>Claude rewrites the entire message to comply with your guidelines. Apply the full rewrite or individual fixes with one click.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Brand compliance analytics</h3>
+        <p>See which violations happen most, which tools generate the most issues, and track improvement across your team over time.</p>
+      </div>
+      <div class="feature-card">
+        <h3>REST API for developers</h3>
+        <p>Integrate brand enforcement into your CMS, email platform, or internal tools with a single POST /v1/enforce call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing (keep, update buttons) ── -->
+<section class="pricing-section">
+  <div class="lp-wrap">
+    <div class="lp-label">Pricing</div>
+    <div class="lp-title">Simple, flat pricing.</div>
+    <p style="font-size:13px;color:var(--gray-400);margin-top:10px;line-height:1.6;">From solo freelancers to enterprise teams. No hidden fees.</p>
+    <div class="pricing-grid-4">
+
+      <div class="pricing-card">
+        <div class="pricing-plan">Solo</div>
+        <div class="pricing-price">£19</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>1 user</li>
+          <li>1 brand kit</li>
+          <li>Chrome extension</li>
+          <li>Email signature template</li>
+          <li>Letterhead generator</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-secondary" style="width:100%;justify-content:center;">Join waitlist</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">£99</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Up to 10 users</li>
+          <li>1 brand kit</li>
+          <li>Chrome extension</li>
+          <li>Analytics dashboard</li>
+          <li>All templates</li>
+          <li>API access</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-primary" style="width:100%;justify-content:center;">Join waitlist</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-plan">Growth</div>
+        <div class="pricing-price">£299</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Up to 50 users</li>
+          <li>Multiple brand kits</li>
+          <li>PDF brand book ingestion</li>
+          <li>Analytics + exports</li>
+          <li>API access + webhooks</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="#waitlist" class="btn btn-secondary" style="width:100%;justify-content:center;">Join waitlist</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price">£999<span style="font-size:20px;letter-spacing:0;">+</span></div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Unlimited users</li>
+          <li>Unlimited brand kits</li>
+          <li>SSO / SAML</li>
+          <li>Custom integrations</li>
+          <li>Dedicated support</li>
+          <li>SLA guarantee</li>
+        </ul>
+        <a href="mailto:hello@formili.com" class="btn btn-secondary" style="width:100%;justify-content:center;">Contact us</a>
+      </div>
+
+    </div>
+    <div style="margin-top:28px;text-align:center;">
+      <a href="pricing.html" style="font-family:var(--font-mono);font-size:12px;color:var(--gray-400);text-decoration:none;border-bottom:1px solid var(--gray-200);padding-bottom:1px;">Compare all plans in detail →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Bottom CTA (new — black) ── -->
+<section class="bottom-cta">
+  <div class="lp-wrap">
+    <h2>Your brand<br>deserves better.</h2>
+    <p>Join the waitlist. Be first. Get founding member pricing.</p>
+    <div class="bottom-cta-actions">
+      <a href="#waitlist" class="btn-white">Join the waitlist →</a>
+      <a href="mailto:hello@formili.com" class="btn-outline-white">Talk to us</a>
+    </div>
+    <p class="bottom-cta-note">Private beta. Onboarding personally, one company at a time.</p>
+  </div>
+</section>
+
+<!-- ── Footer (updated) ── -->
+<footer class="lp-footer">
+  <div class="lp-wrap">
+    <div class="lp-footer-inner">
+      <span style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.25);">© 2026 Formili</span>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+        <a href="#waitlist" style="font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;font-family:var(--font-mono);">Waitlist</a>
+        <a href="#features" style="font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;font-family:var(--font-mono);">Features</a>
+        <a href="pricing.html" style="font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;font-family:var(--font-mono);">Pricing</a>
+        <a href="mailto:hello@formili.com" style="font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;font-family:var(--font-mono);">Contact</a>
+        <a href="mailto:hello@formili.com" style="font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;font-family:var(--font-mono);">hello@formili.com</a>
+        <span style="font-size:11px;color:rgba(255,255,255,0.2);">Powered by Claude AI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  // ── Score counter animation (0 → 38 over 1.5s) ──
+  (function() {
+    const el = document.getElementById('hero-score');
+    const bar = document.getElementById('hero-score-bar');
+    if (!el) return;
+    const target = 38;
+    const duration = 1500;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(eased * target);
+      el.textContent = value;
+      if (bar) bar.style.width = (eased * 38) + '%';
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // ── Tab switching ──
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.tab-panel').forEach(function(panel) {
+      panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+    });
+  }
+
+  // ── Waitlist form ──
+  async function submitWaitlist(e) {
+    e.preventDefault();
+    const btn = document.getElementById('wl-submit-btn');
+    const email = document.getElementById('wl-email').value.trim();
+    const company_name = document.getElementById('wl-company').value.trim();
+    const user_type = document.getElementById('wl-role').value;
+    const brand_challenge = document.getElementById('wl-challenge').value;
+    if (!email) return;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      await fetch('http://localhost:8001/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, company_name, user_type, brand_challenge })
+      });
+      document.getElementById('wl-form-inner').innerHTML = [
+        '<div class="wl-success">',
+        '  <span class="wl-success-check">✓</span>',
+        '  <div class="wl-success-title">You are on the list.</div>',
+        '  <div class="wl-success-sub">We will be in touch personally.<br>Keep an eye on your inbox.</div>',
+        '</div>'
+      ].join('');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Request early access →';
+    }
+  }
+</script>
+</body>
+</html>

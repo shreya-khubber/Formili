@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Analytics</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">Formili</a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Configure</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Brand Kit</a>
+        <a href="analytics.html" class="active">Analytics</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Integrate</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Extension Setup</a>
+        <a href="learn-from-samples.html">Learn from Docs</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="pricing.html">Pricing &amp; Plans</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;" id="admin-sidebar-section" style="display:none;">
+      <div class="sidebar-label">Admin</div>
+      <nav class="sidebar-nav">
+        <a href="admin.html">Admin Panel</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div style="font-size:12px; color: var(--gray-400); margin-bottom: 8px;" id="company-name"></div>
+      <span class="plan-badge trial" id="plan-badge">trial</span>
+      <div style="margin-top: 12px;">
+        <a href="#" onclick="logout()" style="font-size: 11px; color: var(--gray-400); text-decoration: none; font-family: var(--font-mono);">Sign out</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Analytics</h1>
+        <p class="page-subtitle">Brand compliance data across your team. Last 30 days shown by default.</p>
+      </div>
+      <div class="page-header-right">
+        <button class="btn btn-secondary" onclick="loadData()">Refresh</button>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total checks</div>
+        <div class="stat-value" id="stat-total-checks">—</div>
+        <div class="stat-sub">all time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Violations found</div>
+        <div class="stat-value" id="stat-total-violations">—</div>
+        <div class="stat-sub">all time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Checks</div>
+        <div class="stat-value" id="stat-recent-checks">—</div>
+        <div class="stat-sub">last 30 days</div>
+      </div>
+    </div>
+
+    <!-- Daily Activity Chart -->
+    <div class="chart-container">
+      <div class="chart-title">Daily activity — last 30 days</div>
+      <canvas id="daily-chart" height="90"></canvas>
+    </div>
+
+    <!-- Bottom Row: Doughnut + Table -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+
+      <div class="chart-container" style="margin-bottom: 0;">
+        <div class="chart-title">Top violation types</div>
+        <canvas id="violations-chart" height="180"></canvas>
+      </div>
+
+      <div class="chart-container" style="margin-bottom: 0;">
+        <div class="chart-title">Breakdown</div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody id="violation-table-body">
+              <tr><td colspan="2" style="color: var(--gray-400); text-align:center;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <div class="empty-state-icon">—</div>
+      <h3>No data yet</h3>
+      <p>Violations will appear here once your team starts using the extension.</p>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  requireAuth();
+
+  let dailyChartInstance = null;
+  let violationsChartInstance = null;
+
+  async function init() {
+    initSidebar();
+    await loadData();
+  }
+
+  async function loadData() {
+    try {
+      const data = await api.get('/analytics/overview');
+
+      document.getElementById('stat-total-checks').textContent = data.total_checks.toLocaleString();
+      document.getElementById('stat-total-violations').textContent = Number(data.total_violations).toLocaleString();
+      document.getElementById('stat-recent-checks').textContent = data.recent_checks.toLocaleString();
+
+      const hasData = data.total_checks > 0;
+      document.getElementById('empty-state').style.display = hasData ? 'none' : 'block';
+
+      buildDailyChart(data.daily_counts);
+      buildViolationsChart(data.top_violation_types);
+      buildViolationsTable(data.top_violation_types);
+
+    } catch (e) {
+      showToast('Failed to load analytics', 'error');
+    }
+  }
+
+  function buildDailyChart(dailyCounts) {
+    const ctx = document.getElementById('daily-chart').getContext('2d');
+
+    const days = [];
+    const counts = [];
+    const countMap = {};
+    dailyCounts.forEach(d => { countMap[d.date] = d.count; });
+
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const dateStr = d.toISOString().split('T')[0];
+      days.push(dateStr.slice(5));
+      counts.push(countMap[dateStr] || 0);
+    }
+
+    if (dailyChartInstance) dailyChartInstance.destroy();
+
+    dailyChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: days,
+        datasets: [{
+          label: 'Checks',
+          data: counts,
+          backgroundColor: '#0a0a0a',
+          borderRadius: 3,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0a0a0a',
+            titleFont: { family: 'DM Mono', size: 11 },
+            bodyFont: { family: 'DM Sans', size: 12 },
+            padding: 10,
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'DM Mono', size: 10 }, color: '#9a9a9a', maxTicksLimit: 10 }
+          },
+          y: {
+            grid: { color: '#ebebeb' },
+            ticks: { font: { family: 'DM Mono', size: 10 }, color: '#9a9a9a' },
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  }
+
+  function buildViolationsChart(topViolations) {
+    const ctx = document.getElementById('violations-chart').getContext('2d');
+    const labels = topViolations.map(v => v.type);
+    const values = topViolations.map(v => v.count);
+    const colors = ['#0a0a0a', '#0066FF', '#5a5a5a', '#9a9a9a', '#d4d4d4'];
+
+    if (violationsChartInstance) violationsChartInstance.destroy();
+
+    if (!topViolations.length) {
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      return;
+    }
+
+    violationsChartInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: colors.slice(0, values.length),
+          borderWidth: 0,
+          hoverOffset: 4,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              font: { family: 'DM Mono', size: 10 },
+              color: '#5a5a5a',
+              padding: 14,
+              boxWidth: 10,
+            }
+          },
+          tooltip: {
+            backgroundColor: '#0a0a0a',
+            titleFont: { family: 'DM Mono', size: 11 },
+            bodyFont: { family: 'DM Sans', size: 12 },
+            padding: 10,
+          }
+        },
+        cutout: '62%',
+      }
+    });
+  }
+
+  function buildViolationsTable(topViolations) {
+    const tbody = document.getElementById('violation-table-body');
+    if (!topViolations.length) {
+      tbody.innerHTML = '<tr><td colspan="2" style="color: var(--gray-400); text-align:center;">No violations yet</td></tr>';
+      return;
+    }
+    tbody.innerHTML = topViolations.map(v => `
+      <tr>
+        <td><span class="badge badge-medium">${v.type}</span></td>
+        <td style="font-family: var(--font-mono); color: var(--gray-800);">${v.count}</td>
+      </tr>
+    `).join('');
+  }
+
+  function logout() {
+    clearSession();
+    window.location.href = 'login.html';
+  }
+
+  init();
+</script>
+</body>
+</html>

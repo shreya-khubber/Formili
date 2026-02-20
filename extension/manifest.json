@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Formili",
+  "version": "1.0.0",
+  "description": "Real-time brand voice enforcement in Gmail, Google Docs, Notion, HubSpot, and more.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://docs.google.com/*",
+    "https://www.notion.so/*",
+    "https://app.hubspot.com/*",
+    "https://app.intercom.com/*",
+    "https://*.zendesk.com/*",
+    "https://slack.com/*",
+    "https://www.linkedin.com/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://docs.google.com/*",
+        "https://www.notion.so/*",
+        "https://app.hubspot.com/*",
+        "https://app.intercom.com/*",
+        "https://*.zendesk.com/*",
+        "https://slack.com/*",
+        "https://www.linkedin.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Formili"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

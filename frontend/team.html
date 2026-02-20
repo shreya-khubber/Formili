@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Team</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">Formili</a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Configure</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Brand Kit</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="team.html" class="active">Team</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Integrate</div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html">Extension Setup</a>
+        <a href="learn-from-samples.html">Learn from Docs</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Account</div>
+      <nav class="sidebar-nav">
+        <a href="pricing.html">Pricing &amp; Plans</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: 16px;" id="admin-sidebar-section" style="display:none;">
+      <div class="sidebar-label">Admin</div>
+      <nav class="sidebar-nav">
+        <a href="admin.html">Admin Panel</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div style="font-size:12px; color: var(--gray-400); margin-bottom: 8px;" id="company-name"></div>
+      <span class="plan-badge trial" id="plan-badge">trial</span>
+      <div style="margin-top: 12px;">
+        <a href="#" onclick="logout()" style="font-size: 11px; color: var(--gray-400); text-decoration: none; font-family: var(--font-mono);">Sign out</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1>Team</h1>
+        <p class="page-subtitle">Manage who has access to Formili at your company.</p>
+      </div>
+    </div>
+
+    <!-- Founder Profile Card -->
+    <div class="form-section" style="margin-bottom: 24px;">
+      <div class="form-section-header">
+        <h2>Founder</h2>
+      </div>
+      <div class="form-section-body">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--black); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span style="font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--white);">S</span>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 2px;">Shreya Khubber</div>
+            <div style="font-size: 12px; color: var(--gray-400); font-family: var(--font-mono);">Founder &amp; Admin</div>
+          </div>
+          <a href="https://linkedin.com/in/shreya-khubber" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Invite section -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <h2>Invite Team Members</h2>
+      </div>
+      <div class="form-section-body">
+        <p class="form-section-desc">Invited members can install the Chrome extension and check content against your brand guidelines. Admins can also modify the brand kit.</p>
+
+        <div class="invite-form">
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="invite-email" placeholder="colleague@company.com">
+          </div>
+          <div class="form-group" style="flex: 0 0 180px;">
+            <label>Role</label>
+            <select id="invite-role">
+              <option value="member">Member</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div style="padding-top: 22px;">
+            <button class="btn btn-primary" id="invite-btn" onclick="sendInvite()">Send invite</button>
+          </div>
+        </div>
+
+        <!-- Members list -->
+        <div id="members-list">
+          <div style="padding: 40px 0; text-align: center;">
+            <span class="spinner"></span>
+            <p style="margin-top: 12px; font-size: 13px; color: var(--gray-400);">Loading team members...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plan limits note -->
+    <div id="plan-limit-note" style="display:none; margin-top: 16px; padding: 14px 18px; background: var(--gray-25); border: var(--border); border-radius: var(--radius); font-size: 13px; color: var(--gray-600);">
+      Your <strong>Starter</strong> plan includes up to 10 users. <a href="dashboard.html" style="color: var(--accent); text-decoration: none;">Upgrade to Growth</a> for unlimited team members.
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  requireAuth();
+
+  async function init() {
+    initSidebar();
+    await loadMembers();
+  }
+
+  async function loadMembers() {
+    const { company } = getSession();
+    const list = document.getElementById('members-list');
+
+    try {
+      const members = await api.get('/team');
+
+      if (!members || members.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state" style="padding: 40px 0; border: none;">
+            <div class="empty-state-icon" style="font-size: 20px;">—</div>
+            <h3 style="font-size: 13px;">No team members yet</h3>
+            <p>Invite colleagues above to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = `
+        <div style="margin-top: 8px;">
+          <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 8px 0; border-bottom: var(--border); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-400);">
+            <span>Member</span>
+            <span>Role</span>
+            <span></span>
+          </div>
+          ${members.map(m => `
+            <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: var(--border);">
+              <div>
+                <div style="font-size: 13px; font-weight: 500; color: var(--black);">${escapeHtml(m.email)}</div>
+                <div style="font-size: 11px; color: var(--gray-400); font-family: var(--font-mono); margin-top: 1px;">${m.status || 'active'}</div>
+              </div>
+              <span class="badge badge-low" style="text-transform: capitalize;">${m.role || 'member'}</span>
+              <button class="btn btn-secondary btn-sm" onclick="removeMember('${m.id}')">Remove</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      if (company.plan === 'starter' && members.length >= 10) {
+        document.getElementById('plan-limit-note').style.display = 'block';
+      }
+
+    } catch (e) {
+      list.innerHTML = `
+        <div class="empty-state" style="padding: 40px 0; border: none;">
+          <div class="empty-state-icon">—</div>
+          <h3 style="font-size: 13px;">No team members yet</h3>
+          <p>Invite colleagues above to get started.</p>
+        </div>
+      `;
+    }
+  }
+
+  async function sendInvite() {
+    const btn = document.getElementById('invite-btn');
+    const email = document.getElementById('invite-email').value.trim();
+    const role = document.getElementById('invite-role').value;
+
+    if (!email) return showToast('Enter an email address', 'error');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showToast('Enter a valid email address', 'error');
+
+    setLoading(btn, true);
+    try {
+      await api.post('/team/invite', { email, role });
+      showToast(`Invite sent to ${email}`, 'success');
+      document.getElementById('invite-email').value = '';
+      await loadMembers();
+    } catch (e) {
+      showToast(e.message || 'Failed to send invite', 'error');
+    }
+    setLoading(btn, false);
+  }
+
+  async function removeMember(id) {
+    if (!confirm('Remove this team member?')) return;
+    try {
+      await api.delete(`/team/${id}`);
+      showToast('Member removed', 'success');
+      await loadMembers();
+    } catch (e) {
+      showToast(e.message || 'Failed to remove member', 'error');
+    }
+  }
+
+  function logout() {
+    clearSession();
+    window.location.href = 'login.html';
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  init();
+</script>
+</body>
+</html>
