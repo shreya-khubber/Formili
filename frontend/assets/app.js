@@ -16,6 +16,12 @@ const api = {
     const opts = { method, headers: this.headers() };
     if (body) opts.body = JSON.stringify(body);
     const res = await fetch(`${API_BASE}${path}`, opts);
+    if (res.status === 401) {
+      // Token expired or invalid — clear session and redirect to login
+      clearSession();
+      window.location.href = 'login.html';
+      throw new Error('401 Not authenticated');
+    }
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Request failed');
     return data;

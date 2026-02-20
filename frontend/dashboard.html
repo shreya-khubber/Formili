@@ -1830,22 +1830,40 @@
     buildSpacingScale();
     checkSubscriptionSuccess();
 
-    const { company } = getSession();
-    // ext-api-key-display is used inside the extension modal (always shown to the logged-in user)
-    document.getElementById('ext-api-key-display').textContent = company.api_key;
+    const { company, user } = getSession();
+
+    // Guard: if session is missing, redirect to login
+    if (!company || !user) {
+      clearSession();
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const apiKeyEl = document.getElementById('ext-api-key-display');
+    if (apiKeyEl) apiKeyEl.textContent = company.api_key;
 
     if (company.plan === 'trial') {
-      document.getElementById('upgrade-banner').style.display = 'flex';
+      const banner = document.getElementById('upgrade-banner');
+      if (banner) banner.style.display = 'flex';
     }
 
     try {
-      const kits = await api.get('/brand-kit');
-      if (kits.length > 0) {
+      let kits = await api.get('/brand-kit');
+      if (kits.length === 0) {
+        // No kit yet — create a default one so the form is ready to use
+        currentKit = await api.post('/brand-kit', {});
+      } else {
         currentKit = kits[0];
-        populateForm(currentKit);
       }
+      populateForm(currentKit);
     } catch (e) {
-      showToast('Failed to load brand kit', 'error');
+      const msg = e.message || '';
+      if (msg.includes('401') || msg.includes('authenticated') || msg.includes('token')) {
+        clearSession();
+        window.location.href = 'login.html';
+        return;
+      }
+      showToast('Could not reach server — is the backend running?', 'error');
     }
 
     // Show first section, then init advanced fields + premium locks
@@ -1853,7 +1871,6 @@
     initAdvancedFields();
 
     // Inject admin controls + show API key section for admins only
-    const { user } = getSession();
     if (user && user.role === 'admin') {
       injectSectionControls();
       const apiSection = document.getElementById('api-key-section');
