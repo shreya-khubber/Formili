@@ -36,10 +36,16 @@ const api = {
 // ─── Auth Helpers ─────────────────────────────────────────────────
 
 function getSession() {
-  const token = localStorage.getItem('bve_token');
-  const user = JSON.parse(localStorage.getItem('bve_user') || 'null');
-  const company = JSON.parse(localStorage.getItem('bve_company') || 'null');
-  return { token, user, company };
+  try {
+    const token = localStorage.getItem('bve_token');
+    const user = JSON.parse(localStorage.getItem('bve_user') || 'null');
+    const company = JSON.parse(localStorage.getItem('bve_company') || 'null');
+    return { token, user, company };
+  } catch (e) {
+    // Malformed localStorage — clear it so the app can recover
+    clearSession();
+    return { token: null, user: null, company: null };
+  }
 }
 
 function saveSession(data) {
@@ -60,8 +66,11 @@ function requireAuth() {
 }
 
 function redirectIfAuthed() {
-  const { token } = getSession();
-  if (token) window.location.href = 'dashboard.html';
+  const { token, user } = getSession();
+  if (!token) return;
+  // Token exists but no user object = broken session; clear and stay on login
+  if (!user) { clearSession(); return; }
+  window.location.href = user.onboarding_complete ? 'dashboard.html' : 'onboarding.html';
 }
 
 // ─── UI Utilities ─────────────────────────────────────────────────

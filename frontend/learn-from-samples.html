@@ -6,67 +6,84 @@
   <title>Formili — Import Brand</title>
   <link rel="stylesheet" href="assets/style.css">
   <style>
+    /* ── Top info banner ── */
+    .import-banner {
+      background: var(--gray-50); border-bottom: var(--border);
+      padding: 10px 24px; display: flex; align-items: center; gap: 10px;
+      font-size: 12px; color: var(--gray-600);
+    }
+    .import-banner a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .import-banner a:hover { text-decoration: underline; }
+
     /* ── Brand Completeness Bar ── */
-    .completeness-bar-wrap { margin-bottom: 20px; }
-    .completeness-bar-row { display: flex; align-items: center; gap: 12px; }
-    .completeness-segments { display: flex; flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: var(--gray-100); gap: 1px; }
-    .completeness-seg { flex: 1; height: 100%; background: var(--gray-100); position: relative; overflow: hidden; }
-    .completeness-seg-fill { height: 100%; background: var(--black); transition: width 0.4s ease; width: 0%; }
-    .completeness-pct { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gray-600); white-space: nowrap; }
+    .completeness-wrap { padding: 12px 24px; border-bottom: var(--border); background: var(--white); }
+    .completeness-row { display: flex; align-items: center; gap: 12px; }
+    .completeness-segs { display: flex; flex: 1; height: 5px; border-radius: 3px; overflow: hidden; background: var(--gray-100); gap: 1px; }
+    .completeness-seg { flex: 1; height: 100%; background: var(--gray-100); position: relative; }
+    .completeness-seg-fill { height: 100%; background: var(--black); transition: width 0.4s ease; width: 0%; border-radius: 2px; }
+    .completeness-pct { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gray-600); white-space: nowrap; min-width: 70px; text-align: right; }
     .completeness-labels { display: flex; margin-top: 4px; gap: 1px; }
-    .completeness-label { flex: 1; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-300); text-align: center; }
+    .completeness-label { flex: 1; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-300); text-align: center; transition: color 0.2s; }
     .completeness-label.has-data { color: var(--black); font-weight: 700; }
 
-    /* ── 12-source card grid ── */
-    .import-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    /* ── Page header ── */
+    .import-page-header { padding: 28px 24px 0; }
+    .import-page-header h1 { font-family: var(--font-mono); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; }
+    .import-page-header p { font-size: 13px; color: var(--gray-500); margin: 0 0 20px; max-width: 560px; line-height: 1.5; }
+
+    /* ── Card grid ── */
+    .import-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 24px; }
     .import-card {
-      border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--white);
-      padding: 14px 16px; display: flex; flex-direction: column; gap: 0; position: relative;
-      transition: border-color 0.15s;
+      border: 1px solid var(--gray-200); border-radius: var(--radius);
+      background: var(--white); padding: 14px 16px 14px;
+      display: flex; flex-direction: column; gap: 0; position: relative;
+      transition: border-color 0.15s; min-height: 160px;
     }
     .import-card:hover { border-color: var(--gray-400); }
     .import-card.card-active { border-color: var(--accent); }
     .import-card.card-done { border-color: #22c55e; }
-    .import-card.card-coming-soon { opacity: 0.65; }
+    .import-card.card-coming-soon { opacity: 0.6; }
     .card-top-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
-    .card-icon { font-size: 17px; line-height: 1; }
-    .card-badge { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 20px; }
-    .card-badge.badge-soon { background: var(--gray-100); color: var(--gray-400); }
-    .card-badge.badge-quick { background: var(--accent-light); color: var(--accent); }
-    .card-badge.badge-done { background: #f0fdf4; color: #16a34a; }
+    .card-icon { font-size: 16px; line-height: 1; color: var(--gray-500); }
+    .card-badge { font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 20px; }
+    .badge-soon { background: var(--gray-100); color: var(--gray-400); }
+    .badge-quick { background: var(--accent-light); color: var(--accent); }
+    .badge-done { background: #f0fdf4; color: #16a34a; }
     .card-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--black); margin-bottom: 4px; }
-    .card-desc { font-size: 11px; color: var(--gray-500); line-height: 1.5; flex: 1; margin-bottom: 12px; }
-    .card-action-row { display: flex; gap: 6px; align-items: center; }
-    .card-preview-summary { font-family: var(--font-mono); font-size: 10px; color: var(--gray-500); margin-top: 6px; }
+    .card-desc { font-size: 11px; color: var(--gray-500); line-height: 1.5; flex: 1; margin-bottom: 10px; }
+    .card-preview { font-family: var(--font-mono); font-size: 10px; color: var(--gray-500); margin-bottom: 6px; }
+    .card-swatch-row { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+    .card-swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid var(--gray-200); }
+    .card-action-row { display: flex; gap: 6px; align-items: center; margin-top: auto; }
 
-    /* Inline expansion area inside card */
-    .card-inline { border-top: var(--border); margin: 10px -16px -14px; padding: 12px 16px 14px; background: var(--gray-25); display: none; }
+    /* Inline expansion */
+    .card-inline { border-top: var(--border); margin: 8px -16px -14px; padding: 10px 16px 12px; background: var(--gray-25); display: none; }
     .card-inline.open { display: block; }
-    .card-inline label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-400); display: block; margin-bottom: 6px; }
-    .card-inline input, .card-inline textarea { width: 100%; margin-bottom: 8px; font-size: 12px; }
-    .card-inline textarea { resize: vertical; min-height: 80px; }
-    .card-inline .notify-row { display: flex; gap: 6px; margin-top: 6px; }
+    .card-inline label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-400); display: block; margin-bottom: 5px; }
+    .card-inline input[type=text], .card-inline textarea { width: 100%; margin-bottom: 8px; font-size: 12px; box-sizing: border-box; }
+    .card-inline textarea { resize: vertical; min-height: 70px; }
+    .card-inline .notify-row { display: flex; gap: 6px; margin-top: 4px; }
     .card-inline .notify-row input { flex: 1; margin-bottom: 0; }
-    .card-progress { height: 3px; background: var(--gray-100); border-radius: 2px; margin-top: 8px; overflow: hidden; display: none; }
+
+    /* Progress bar inside card */
+    .card-progress { height: 2px; background: var(--gray-100); border-radius: 2px; margin-top: 8px; overflow: hidden; display: none; }
     .card-progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
     .card-progress.visible { display: block; }
-    .card-swatch-row { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
-    .card-swatch { width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--gray-200); cursor: pointer; title: attr(data-hex); }
 
     /* ── Figma Drawer ── */
-    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.2); z-index: 100; display: none; }
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.18); z-index: 100; display: none; }
     .drawer-overlay.open { display: block; }
     .figma-drawer {
-      position: fixed; top: 0; right: -500px; width: 480px; height: 100vh;
+      position: fixed; top: 0; right: -520px; width: 500px; height: 100vh;
       background: var(--white); border-left: var(--border); z-index: 101;
-      display: flex; flex-direction: column; transition: right 0.3s ease; overflow-y: auto;
+      display: flex; flex-direction: column; transition: right 0.28s ease; overflow-y: auto;
     }
     .figma-drawer.open { right: 0; }
     .drawer-header { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: var(--border); }
     .drawer-title { font-size: 14px; font-weight: 600; flex: 1; }
-    .drawer-close { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--gray-400); line-height: 1; }
+    .drawer-close { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--gray-400); line-height: 1; padding: 0; }
     .drawer-body { padding: 20px; flex: 1; }
-    .drawer-step-indicator { display: flex; align-items: center; gap: 0; margin-bottom: 24px; }
+    .drawer-steps { display: flex; align-items: center; gap: 0; margin-bottom: 22px; }
     .drawer-step { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-300); }
     .drawer-step.active { color: var(--black); }
     .drawer-step.done { color: var(--accent); }
@@ -74,106 +91,115 @@
     .drawer-step.active .drawer-step-num { border-color: var(--black); color: var(--black); }
     .drawer-step.done .drawer-step-num { border-color: var(--accent); background: var(--accent); color: white; }
     .drawer-step-sep { flex: 1; height: 1px; background: var(--gray-100); margin: 0 8px; min-width: 12px; }
-    .instruction-box { background: var(--gray-50); border: var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 16px; font-size: 12px; color: var(--gray-700); line-height: 1.8; }
-    .figma-file-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; max-height: 300px; overflow-y: auto; }
-    .figma-file-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius); cursor: pointer; }
-    .figma-file-item:hover { border-color: var(--accent); background: var(--gray-25); }
-    .figma-file-item.selected { border-color: var(--accent); background: var(--accent-light); }
-    .figma-file-name { font-size: 13px; font-weight: 500; flex: 1; }
-    .figma-file-date { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); }
-    .figma-extract-group { margin-bottom: 16px; }
-    .figma-extract-group label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; padding: 10px 12px; border: var(--border); border-radius: var(--radius); margin-bottom: 6px; }
+    .instruction-box { background: var(--gray-50); border: var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 14px; font-size: 12px; color: var(--gray-700); line-height: 1.8; }
+    .figma-file-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .figma-file-input-row input { flex: 1; font-size: 12px; }
+    .swatch-preview-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+    .swatch-sm { width: 20px; height: 20px; border-radius: 3px; border: 1px solid var(--gray-200); }
+    .figma-extract-group label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; padding: 8px 10px; border: var(--border); border-radius: var(--radius); margin-bottom: 6px; }
     .figma-extract-group label:hover { background: var(--gray-25); }
-    .figma-swatch-preview { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
-    .figma-swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid var(--gray-200); }
-
-    /* ── Step indicator ── */
-    .step-indicator { display: flex; align-items: center; gap: 0; margin-bottom: 28px; }
-    .step-item { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-300); }
-    .step-item.active { color: var(--black); }
-    .step-item.done { color: var(--accent); }
-    .step-num { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; background: var(--white); color: var(--gray-400); }
-    .step-item.active .step-num { border-color: var(--black); color: var(--black); }
-    .step-item.done .step-num { border-color: var(--accent); background: var(--accent); color: white; }
-    .step-sep { flex: 1; height: 1px; background: var(--gray-100); margin: 0 12px; min-width: 20px; }
-
-    /* ── Moodboard ── */
-    .moodboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 12px; min-height: 80px; }
-    .moodboard-item { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1; background: var(--gray-100); }
-    .moodboard-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .moodboard-item-remove { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: rgba(0,0,0,0.5); color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; cursor: pointer; opacity: 0; transition: opacity 0.15s; }
-    .moodboard-item:hover .moodboard-item-remove { opacity: 1; }
-    .moodboard-add { border: 2px dashed var(--gray-200); border-radius: var(--radius); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 9px; color: var(--gray-300); text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.15s; }
-    .moodboard-add:hover { border-color: var(--accent); color: var(--accent); }
-    .moodboard-caption { font-size: 11px; color: var(--gray-400); margin-top: 10px; font-style: italic; line-height: 1.5; }
-
-    /* ── Processing ── */
-    .log-box { background: var(--black); border-radius: var(--radius-lg); padding: 20px 24px; font-family: var(--font-mono); font-size: 11px; color: #7dff9f; min-height: 180px; max-height: 300px; overflow-y: auto; line-height: 1.8; }
-    .log-step { color: #7dff9f; }
-    .log-info { color: #aaaaaa; }
-    .log-error { color: #ff7d7d; }
-    .log-cursor { display: inline-block; width: 8px; height: 12px; background: #7dff9f; animation: blink 1s step-start infinite; vertical-align: middle; margin-left: 2px; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .processing-sources { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .proc-source-pill { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--gray-200); font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); }
-    .proc-source-pill.done { border-color: #22c55e; color: #16a34a; background: #f0fdf4; }
-    .proc-source-pill.active { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-
-    /* ── Review ── */
-    .review-tabs { display: flex; gap: 2px; margin-bottom: 20px; border-bottom: var(--border); }
-    .review-tab { padding: 7px 14px; border: none; background: none; cursor: pointer; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-400); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-    .review-tab.active { color: var(--black); border-bottom-color: var(--accent); }
-    .review-panel { display: none; }
-    .review-panel.active { display: block; }
-    .field-proposal { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; padding: 14px 16px; border: var(--border); border-radius: var(--radius); margin-bottom: 8px; background: var(--white); transition: border-color 0.1s; }
-    .field-proposal.accepted { border-color: #22c55e; background: #f0fdf4; }
-    .field-proposal.rejected { border-color: var(--gray-200); background: var(--gray-25); opacity: 0.5; }
-    .fp-field { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 6px; }
-    .fp-value { font-size: 12px; color: var(--gray-600); line-height: 1.5; background: var(--gray-25); padding: 8px 10px; border-radius: var(--radius); }
-    .fp-source { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); margin-top: 6px; }
-    .fp-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-    .fp-btn { padding: 5px 10px; border-radius: var(--radius); font-size: 11px; font-family: var(--font-mono); cursor: pointer; border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-600); transition: all 0.1s; }
-    .fp-btn.accept { border-color: #22c55e; color: #16a34a; }
-    .fp-btn.accept:hover, .fp-btn.accept.active { background: #22c55e; color: white; border-color: #22c55e; }
-    .fp-btn.reject:hover, .fp-btn.reject.active { background: var(--gray-100); }
-    .conf-pip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 9px; color: var(--gray-400); margin-left: 8px; }
-    .conf-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-    .conf-high { background: #22c55e; } .conf-med { background: #f59e0b; } .conf-low { background: #ef4444; }
-    .rule-card { display: grid; grid-template-columns: 10px 1fr auto; gap: 12px; align-items: start; padding: 12px 14px; border: var(--border); border-radius: var(--radius); margin-bottom: 6px; background: var(--white); }
-    .rule-card.accepted { border-color: #22c55e; background: #f0fdf4; }
-    .rule-card.rejected { opacity: 0.45; }
-    .rule-text { font-size: 12px; color: var(--black); line-height: 1.5; margin-bottom: 3px; }
-    .rule-meta { display: flex; gap: 8px; align-items: center; }
-    .rule-source { font-size: 10px; color: var(--gray-400); font-family: var(--font-mono); font-style: italic; }
-    .rule-actions { display: flex; gap: 5px; }
-    .rule-btn { padding: 4px 9px; border-radius: var(--radius); font-size: 10px; font-family: var(--font-mono); cursor: pointer; border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-600); }
-    .rule-btn.accept { border-color: #22c55e; color: #16a34a; }
-    .rule-btn.accept:hover, .rule-btn.accept.active { background: #22c55e; color: white; border-color: #22c55e; }
-    .rule-btn.reject:hover, .rule-btn.reject.active { background: var(--gray-100); }
-    .moodboard-review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
-    .moodboard-review-item { position: relative; border-radius: var(--radius); overflow: hidden; }
-    .moodboard-review-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-    .moodboard-review-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.6); padding: 5px 8px; font-family: var(--font-mono); font-size: 9px; color: white; letter-spacing: 0.04em; text-transform: uppercase; }
-    .moodboard-insight { padding: 10px 14px; border: var(--border); border-radius: var(--radius); margin-top: 8px; background: var(--gray-25); font-size: 12px; color: var(--gray-800); line-height: 1.6; }
-    .moodboard-insight strong { color: var(--black); }
-    .accept-all-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--gray-25); border: var(--border); border-radius: var(--radius); margin-bottom: 14px; }
-    .accept-all-bar span { font-size: 12px; color: var(--gray-600); }
 
     /* ── Sticky bottom bar ── */
     .import-sticky-bar {
-      position: fixed; bottom: -80px; left: 0; right: 0; z-index: 50;
+      position: fixed; bottom: -80px; left: var(--sidebar-width); right: 0; z-index: 50;
       display: flex; align-items: center; gap: 12px; padding: 14px 24px;
       background: var(--white); border-top: var(--border);
-      transition: bottom 0.3s ease;
+      transition: bottom 0.28s ease;
     }
     .import-sticky-bar.visible { bottom: 0; }
     .import-sticky-bar .ready-msg { font-size: 13px; color: var(--gray-600); flex: 1; }
     .import-sticky-bar .ready-msg strong { color: var(--black); }
+    .app-shell.sidebar-collapsed .import-sticky-bar { left: 0; }
+
+    /* ── Review overlay ── */
+    .review-overlay {
+      position: fixed; inset: 0; background: var(--white); z-index: 200;
+      display: flex; flex-direction: column; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .review-overlay.open { opacity: 1; pointer-events: all; }
+    .review-overlay-header {
+      display: flex; align-items: center; gap: 16px; padding: 14px 24px;
+      border-bottom: var(--border); flex-shrink: 0;
+    }
+    .review-overlay-title { font-size: 15px; font-weight: 600; flex: 1; }
+    .review-overlay-body { display: flex; flex: 1; overflow: hidden; }
+    .review-left {
+      width: 260px; flex-shrink: 0; border-right: var(--border);
+      overflow-y: auto; padding: 16px;
+    }
+    .review-right { flex: 1; overflow-y: auto; padding: 24px; }
+    .review-source-item { padding: 10px 12px; border: var(--border); border-radius: var(--radius); margin-bottom: 8px; }
+    .review-source-label { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); margin-bottom: 4px; }
+    .review-source-count { font-size: 11px; color: var(--gray-500); }
+    .review-section-group { margin-bottom: 24px; }
+    .review-section-title { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); padding-bottom: 6px; border-bottom: var(--border); margin-bottom: 10px; }
+    .field-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start;
+      padding: 10px 12px; border: var(--border); border-radius: var(--radius); margin-bottom: 6px;
+      background: var(--white); transition: border-color 0.1s;
+    }
+    .field-row.accepted { border-color: #22c55e; background: #f0fdf4; }
+    .field-row.rejected { opacity: 0.45; }
+    .field-label-line { font-size: 12px; font-weight: 600; color: var(--black); margin-bottom: 4px; }
+    .field-value-line { font-size: 12px; color: var(--gray-600); background: var(--gray-25); padding: 5px 8px; border-radius: 3px; font-family: var(--font-mono); word-break: break-all; }
+    .field-source-line { font-family: var(--font-mono); font-size: 10px; color: var(--gray-400); margin-top: 4px; }
+    .field-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .fp-btn { padding: 4px 9px; border-radius: var(--radius); font-size: 11px; font-family: var(--font-mono); cursor: pointer; border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-600); transition: all 0.1s; }
+    .fp-btn.accept { border-color: #22c55e; color: #16a34a; }
+    .fp-btn.accept.active, .fp-btn.accept:hover { background: #22c55e; color: white; border-color: #22c55e; }
+    .fp-btn.reject:hover, .fp-btn.reject.active { background: var(--gray-100); }
+    .conf-pip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 9px; color: var(--gray-400); margin-left: 6px; }
+    .conf-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    .conf-high { background: #22c55e; } .conf-med { background: #f59e0b; } .conf-low { background: #ef4444; }
+    .rule-row { display: grid; grid-template-columns: 8px 1fr auto; gap: 10px; align-items: start; padding: 10px 12px; border: var(--border); border-radius: var(--radius); margin-bottom: 6px; }
+    .rule-row.accepted { border-color: #22c55e; background: #f0fdf4; }
+    .rule-row.rejected { opacity: 0.45; }
+    .rule-text-line { font-size: 12px; color: var(--black); line-height: 1.5; }
+    .rule-meta-line { font-size: 10px; color: var(--gray-400); font-family: var(--font-mono); margin-top: 3px; }
+    .review-overlay-footer {
+      display: flex; align-items: center; gap: 12px; padding: 14px 24px;
+      border-top: var(--border); flex-shrink: 0; background: var(--white);
+    }
+    .review-tabs { display: flex; gap: 2px; border-bottom: var(--border); margin-bottom: 16px; }
+    .review-tab { padding: 6px 12px; border: none; background: none; cursor: pointer; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-400); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .review-tab.active { color: var(--black); border-bottom-color: var(--accent); }
+    .review-panel { display: none; }
+    .review-panel.active { display: block; }
+    .accept-all-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--gray-25); border: var(--border); border-radius: var(--radius); margin-bottom: 12px; font-size: 12px; color: var(--gray-600); }
+
+    /* ── Moodboard ── */
+    .moodboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; margin-top: 10px; }
+    .moodboard-item { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1; background: var(--gray-100); }
+    .moodboard-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .moodboard-remove { position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: rgba(0,0,0,0.5); color: white; display: flex; align-items: center; justify-content: center; font-size: 9px; cursor: pointer; opacity: 0; transition: opacity 0.15s; border: none; }
+    .moodboard-item:hover .moodboard-remove { opacity: 1; }
+    .moodboard-add { border: 2px dashed var(--gray-200); border-radius: var(--radius); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; font-family: var(--font-mono); font-size: 8px; color: var(--gray-300); text-transform: uppercase; letter-spacing: 0.06em; transition: all 0.15s; }
+    .moodboard-add:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Log box ── */
+    .log-box { background: var(--black); border-radius: var(--radius); padding: 16px 20px; font-family: var(--font-mono); font-size: 11px; color: #7dff9f; min-height: 120px; max-height: 220px; overflow-y: auto; line-height: 1.8; }
+    .log-step { color: #7dff9f; } .log-info { color: #aaa; } .log-error { color: #ff7d7d; }
+    .log-cursor { display: inline-block; width: 7px; height: 12px; background: #7dff9f; animation: blink 1s step-start infinite; vertical-align: middle; margin-left: 2px; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Sidebar collapsed adjustments */
+    .main-content { padding-bottom: 80px; }
+
+    @media (max-width: 900px) {
+      .import-card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .import-card-grid { grid-template-columns: 1fr; }
+      .review-overlay-body { flex-direction: column; }
+      .review-left { width: 100%; border-right: none; border-bottom: var(--border); max-height: 200px; }
+    }
   </style>
 </head>
 <body>
 <div class="app-shell">
 
+  <!-- ── Sidebar ── -->
   <aside class="sidebar">
     <a href="dashboard.html" class="sidebar-logo">Formili</a>
     <div class="sidebar-section">
@@ -185,10 +211,16 @@
       </nav>
     </div>
     <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Build</div>
+      <nav class="sidebar-nav">
+        <a href="moodboard.html">Moodboard</a>
+        <a href="learn-from-samples.html" class="active">Import Brand</a>
+      </nav>
+    </div>
+    <div class="sidebar-section" style="margin-top: 16px;">
       <div class="sidebar-label">Integrate</div>
       <nav class="sidebar-nav">
         <a href="dashboard.html" onclick="showExtensionInstructions ? showExtensionInstructions() : null">Extension Setup</a>
-        <a href="learn-from-samples.html" class="active">Import Brand</a>
       </nav>
     </div>
     <div class="sidebar-section" style="margin-top: 16px;">
@@ -212,25 +244,26 @@
     </div>
   </aside>
 
-  <main class="main-content">
-    <div class="page-header">
-      <div class="page-header-left">
-        <h1>Import Brand</h1>
-        <p class="page-subtitle">Connect any source where your brand already exists. Imported data pre-fills your <a href="dashboard.html" style="color:var(--accent);">Brand Kit →</a></p>
-      </div>
+  <!-- ── Main content ── -->
+  <main class="main-content" style="padding: 0;">
+
+    <!-- Info banner -->
+    <div class="import-banner">
+      <span>Imported data pre-fills your Brand Kit. Review and edit everything before saving.</span>
+      <a href="dashboard.html">View Brand Kit →</a>
     </div>
 
-    <!-- Brand Completeness Bar -->
-    <div class="completeness-bar-wrap" id="completeness-bar-wrap">
-      <div class="completeness-bar-row">
-        <div class="completeness-segments" id="completeness-segments">
-          <div class="completeness-seg" id="seg-foundation"><div class="completeness-seg-fill" id="segfill-foundation"></div></div>
-          <div class="completeness-seg" id="seg-voice"><div class="completeness-seg-fill" id="segfill-voice"></div></div>
-          <div class="completeness-seg" id="seg-logo"><div class="completeness-seg-fill" id="segfill-logo"></div></div>
-          <div class="completeness-seg" id="seg-colours"><div class="completeness-seg-fill" id="segfill-colours"></div></div>
-          <div class="completeness-seg" id="seg-typography"><div class="completeness-seg-fill" id="segfill-typography"></div></div>
-          <div class="completeness-seg" id="seg-imagery"><div class="completeness-seg-fill" id="segfill-imagery"></div></div>
-          <div class="completeness-seg" id="seg-digital"><div class="completeness-seg-fill" id="segfill-digital"></div></div>
+    <!-- Completeness bar -->
+    <div class="completeness-wrap">
+      <div class="completeness-row">
+        <div class="completeness-segs">
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-foundation"></div></div>
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-voice"></div></div>
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-logo"></div></div>
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-colours"></div></div>
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-typography"></div></div>
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-imagery"></div></div>
+          <div class="completeness-seg"><div class="completeness-seg-fill" id="seg-digital"></div></div>
         </div>
         <span class="completeness-pct" id="completeness-pct">0% complete</span>
       </div>
@@ -245,803 +278,743 @@
       </div>
     </div>
 
-    <!-- Step indicator -->
-    <div class="step-indicator">
-      <div class="step-item active" id="si-1"><div class="step-num">1</div>Import Sources</div>
-      <div class="step-sep"></div>
-      <div class="step-item" id="si-2"><div class="step-num">2</div>Analysis</div>
-      <div class="step-sep"></div>
-      <div class="step-item" id="si-3"><div class="step-num">3</div>Review &amp; Apply</div>
+    <!-- Page heading -->
+    <div class="import-page-header">
+      <h1>Import Your Brand</h1>
+      <p>Connect any source where your brand already exists. The more sources you connect, the more complete your brand kit becomes.</p>
     </div>
 
-    <!-- ══ STEP 1 ══ -->
-    <div id="step-upload">
-      <div class="form-section" style="margin-bottom: 16px;">
-        <div class="form-section-header">
-          <div>
-            <h2>Import Your Brand</h2>
-            <p class="form-section-desc" style="margin-top:2px;">Connect any source — the more you add, the more complete your brand kit becomes.</p>
-          </div>
-        </div>
-        <div class="form-section-body">
-          <div class="import-card-grid" id="import-card-grid"></div>
-
-          <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
-            <button class="btn btn-primary" onclick="startAnalysis()">Analyse all sources →</button>
-            <span style="font-size:12px;color:var(--gray-400);" id="upload-hint">Connect at least one source to begin.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Moodboard -->
-      <div class="form-section">
-        <div class="form-section-header">
-          <h2>Moodboard</h2>
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--gray-400);">Optional — reference visuals that represent your desired aesthetic</span>
-        </div>
-        <div class="form-section-body">
-          <p class="form-section-desc">Upload screenshots, competitor brand visuals, ads, or websites you admire. Formili reads these to understand your visual preferences — colour palette, layout style, typography mood, imagery feel.</p>
-          <div class="moodboard-grid" id="moodboard-grid"></div>
-          <div class="moodboard-caption" id="moodboard-caption" style="display:none;"></div>
-          <input type="file" id="moodboard-input" multiple accept="image/*" style="display:none" onchange="handleMoodboardFiles(this.files)">
-        </div>
-      </div>
-    </div><!-- /#step-upload -->
-
-    <!-- ══ STEP 2 ══ -->
-    <div id="step-processing" style="display:none;">
-      <div class="form-section">
-        <div class="form-section-header"><h2>Analysing your sources</h2></div>
-        <div class="form-section-body">
-          <div class="processing-sources" id="proc-sources"></div>
-          <div class="log-box" id="log-box"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ STEP 3 ══ -->
-    <div id="step-review" style="display:none;">
-      <div class="form-section">
-        <div class="form-section-header" style="display:flex;align-items:center;justify-content:space-between;">
-          <h2>Review AI proposals</h2>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-secondary btn-sm" onclick="acceptAllVisible()">Accept all</button>
-            <button class="btn btn-secondary btn-sm" onclick="restartUpload()">Start over</button>
-          </div>
-        </div>
-        <div class="form-section-body">
-          <div class="review-tabs">
-            <button class="review-tab active" onclick="showReviewTab(event,'fields')">Brand Kit Fields <span id="fields-count" style="opacity:0.6;"></span></button>
-            <button class="review-tab" onclick="showReviewTab(event,'rules')">Extracted Rules <span id="rules-count" style="opacity:0.6;"></span></button>
-            <button class="review-tab" onclick="showReviewTab(event,'moodboard')">Moodboard Insights</button>
-          </div>
-
-          <div class="review-panel active" id="rpanel-fields">
-            <div class="accept-all-bar">
-              <span id="fields-summary">—</span>
-              <div style="display:flex;gap:10px;align-items:center;">
-                <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;"><span class="conf-dot conf-high"></span>High</span>
-                <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;"><span class="conf-dot conf-med"></span>Medium</span>
-                <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;"><span class="conf-dot conf-low"></span>Low</span>
-              </div>
-            </div>
-            <div id="fields-list"></div>
-          </div>
-
-          <div class="review-panel" id="rpanel-rules">
-            <div class="accept-all-bar"><span id="rules-summary">—</span></div>
-            <div id="rules-list"></div>
-          </div>
-
-          <div class="review-panel" id="rpanel-moodboard">
-            <div id="moodboard-review-content"></div>
-          </div>
-
-          <div style="margin-top:24px;display:flex;gap:10px;align-items:center;border-top:var(--border);padding-top:20px;">
-            <button class="btn btn-primary" id="save-btn" onclick="saveToKit()">Save accepted to brand kit →</button>
-            <span style="font-size:12px;color:var(--gray-400);" id="save-summary"></span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- 12-card grid -->
+    <div class="import-card-grid" id="import-card-grid"></div>
 
   </main>
 </div>
 
-<!-- Figma Drawer Overlay -->
+<!-- Sticky bottom bar -->
+<div class="import-sticky-bar" id="import-sticky-bar">
+  <span class="ready-msg" id="sticky-msg">No sources ready yet</span>
+  <button class="btn btn-primary" onclick="openReview()">Review &amp; Import to Brand Kit →</button>
+</div>
+
+<!-- Figma Drawer overlay -->
 <div class="drawer-overlay" id="drawer-overlay" onclick="closeFigmaDrawer()"></div>
 <div class="figma-drawer" id="figma-drawer">
   <div class="drawer-header">
-    <span style="font-size:17px;">◈</span>
+    <span style="font-size:16px;">◈</span>
     <span class="drawer-title">Connect Figma</span>
     <button class="drawer-close" onclick="closeFigmaDrawer()">×</button>
   </div>
   <div class="drawer-body">
-    <div class="drawer-step-indicator">
+    <div class="drawer-steps" id="figma-steps">
       <div class="drawer-step active" id="ds-1"><div class="drawer-step-num">1</div>Token</div>
       <div class="drawer-step-sep"></div>
-      <div class="drawer-step" id="ds-2"><div class="drawer-step-num">2</div>Select File</div>
+      <div class="drawer-step" id="ds-2"><div class="drawer-step-num">2</div>File</div>
       <div class="drawer-step-sep"></div>
       <div class="drawer-step" id="ds-3"><div class="drawer-step-num">3</div>Preview</div>
     </div>
 
-    <!-- Figma Step 1: Token -->
-    <div id="figma-step-1">
+    <!-- Step 1: Token -->
+    <div id="figma-s1">
       <div class="instruction-box">
         <strong>How to get your Figma token:</strong><br>
-        1. Open Figma and click your avatar top-left.<br>
+        1. Open Figma → click your avatar top-left.<br>
         2. Go to <strong>Settings → Security</strong>.<br>
         3. Scroll to <em>Personal access tokens</em>.<br>
-        4. Click <em>Generate new token</em>.<br>
-        5. Name it <strong>Formili</strong> and copy it.
+        4. Click <em>Generate new token</em>, name it <strong>Formili</strong>, copy it.
       </div>
       <div class="form-group" style="margin-bottom:12px;">
         <label>Paste your Figma token</label>
         <input type="password" id="figma-token-input" placeholder="figd_••••••••••••••••">
       </div>
-      <button class="btn btn-primary" onclick="figmaFetchFiles()">Fetch files →</button>
-      <div id="figma-step1-error" style="font-size:12px;color:#ef4444;margin-top:8px;display:none;"></div>
-    </div>
-
-    <!-- Figma Step 2: Select File -->
-    <div id="figma-step-2" style="display:none;">
-      <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px;">Select your Brand Library file:</p>
-      <div class="figma-file-list" id="figma-file-list"></div>
-      <button class="btn btn-primary" onclick="figmaExtract()" id="figma-extract-btn" disabled>This is my brand file →</button>
-    </div>
-
-    <!-- Figma Step 3: Extraction Preview -->
-    <div id="figma-step-3" style="display:none;">
-      <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px;">Select which data to import:</p>
-      <div class="figma-extract-group">
-        <label><input type="checkbox" id="figma-import-colours" checked> <strong>Colours</strong>
-          <div class="figma-swatch-preview" id="figma-colour-preview"></div>
-        </label>
-        <label><input type="checkbox" id="figma-import-fonts" checked> <strong>Fonts</strong>
-          <span id="figma-font-names" style="font-size:12px;color:var(--gray-500);margin-left:4px;"></span>
-        </label>
-        <label><input type="checkbox" id="figma-import-logo" checked> <strong>Logo component</strong>
-          <span id="figma-logo-status" style="font-size:12px;color:var(--gray-500);margin-left:4px;"></span>
-        </label>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Figma file URL or key</label>
+        <input type="text" id="figma-file-url-input" placeholder="https://www.figma.com/file/XXXX/Brand-Library">
+        <p style="font-size:11px;color:var(--gray-400);margin-top:4px;">Open your Brand Library in Figma and paste the URL.</p>
       </div>
+      <button class="btn btn-primary" onclick="figmaVerify()">Verify &amp; preview →</button>
+      <div id="figma-s1-error" style="font-size:12px;color:#ef4444;margin-top:8px;display:none;"></div>
+    </div>
+
+    <!-- Step 2: Verify (auto-advances to step 3) -->
+    <div id="figma-s2" style="display:none;">
+      <div class="log-box" id="figma-log" style="min-height:80px;"></div>
+    </div>
+
+    <!-- Step 3: Preview extracted data -->
+    <div id="figma-s3" style="display:none;">
+      <p style="font-size:12px;color:var(--gray-500);margin-bottom:12px;">Select what to import:</p>
+      <div class="figma-extract-group" id="figma-extract-groups"></div>
       <button class="btn btn-primary" onclick="figmaImport()">Import to Brand Kit →</button>
     </div>
   </div>
 </div>
 
-<!-- Sticky Bottom Bar -->
-<div class="import-sticky-bar" id="import-sticky-bar">
-  <span class="ready-msg" id="sticky-ready-msg">No sources ready yet</span>
-  <button class="btn btn-primary" onclick="startAnalysis()">Review &amp; Import to Brand Kit →</button>
+<!-- Review overlay -->
+<div class="review-overlay" id="review-overlay">
+  <div class="review-overlay-header">
+    <button class="btn btn-secondary btn-sm" onclick="closeReview()">← Back to sources</button>
+    <span class="review-overlay-title">Review extracted brand data</span>
+    <span style="font-family:var(--font-mono);font-size:11px;color:var(--gray-400);" id="review-summary-header">—</span>
+  </div>
+  <div class="review-overlay-body">
+    <!-- Left: sources summary -->
+    <div class="review-left">
+      <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px;">Sources</div>
+      <div id="review-sources-list"></div>
+    </div>
+    <!-- Right: field proposals + rules -->
+    <div class="review-right">
+      <div class="review-tabs">
+        <button class="review-tab active" onclick="showReviewTab(event,'fields')" id="tab-fields-btn">Brand Kit Fields <span id="fields-count"></span></button>
+        <button class="review-tab" onclick="showReviewTab(event,'rules')" id="tab-rules-btn">Voice Rules <span id="rules-count"></span></button>
+      </div>
+      <!-- Fields panel -->
+      <div class="review-panel active" id="rpanel-fields">
+        <div class="accept-all-row">
+          <span id="fields-summary">—</span>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;"><span class="conf-dot conf-high"></span>High</span>
+            <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;"><span class="conf-dot conf-med"></span>Medium</span>
+            <span style="font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px;"><span class="conf-dot conf-low"></span>Low</span>
+            <button class="btn btn-secondary btn-sm" onclick="acceptAllFields()">Accept all</button>
+          </div>
+        </div>
+        <div id="fields-list"></div>
+      </div>
+      <!-- Rules panel -->
+      <div class="review-panel" id="rpanel-rules">
+        <div class="accept-all-row">
+          <span id="rules-summary">—</span>
+          <button class="btn btn-secondary btn-sm" onclick="acceptAllRules()">Accept all</button>
+        </div>
+        <div id="rules-list"></div>
+      </div>
+    </div>
+  </div>
+  <div class="review-overlay-footer">
+    <button class="btn btn-primary" id="save-btn" onclick="saveToKit()">Save accepted to Brand Kit →</button>
+    <span style="font-size:12px;color:var(--gray-400);" id="save-summary">—</span>
+    <button class="btn btn-secondary" onclick="closeReview()" style="margin-left:auto;">Cancel</button>
+  </div>
 </div>
 
-<!-- Hidden file inputs for card uploads -->
-<input type="file" id="file-input-pptx" accept=".pptx,.ppt" style="display:none" onchange="handleCardFile('pptx', this)">
-<input type="file" id="file-input-pdf" accept=".pdf,.docx,.doc,.txt" multiple style="display:none" onchange="handleCardFiles('pdf', this)">
-<input type="file" id="file-input-zip" accept=".zip" style="display:none" onchange="handleCardFile('zip', this)">
+<!-- Hidden file inputs -->
+<input type="file" id="file-input-pptx" accept=".pptx,.ppt" style="display:none" onchange="handlePptxFile(this)">
+<input type="file" id="file-input-pdf" accept=".pdf,.docx,.doc,.txt" multiple style="display:none" onchange="handlePdfFiles(this)">
+<input type="file" id="file-input-zip" accept=".zip" style="display:none" onchange="handleZipFile(this)">
 
 <script src="assets/app.js"></script>
 <script>
-  requireAuth();
+requireAuth();
 
-  // ── Source card definitions ──────────────────────────────────────────
-  const SOURCE_CARDS = [
-    { id: 'figma',      icon: '◈', label: 'FIGMA',              desc: 'Colour styles, text styles, variables and logo components from your Brand Library.', interaction: 'drawer',        btnLabel: 'Connect Figma' },
-    { id: 'canva',      icon: '✦', label: 'CANVA BRAND KIT',    desc: 'Colours, fonts and logos from your Canva Brand Kit.', interaction: 'coming_soon' },
-    { id: 'website',    icon: '⊕', label: 'WEBSITE',            desc: 'We scan your CSS to extract colours, fonts, logo and copy for voice analysis.', interaction: 'inline_url',    btnLabel: 'Scan website',  placeholder: 'https://yourcompany.com' },
-    { id: 'pptx',       icon: '⊡', label: 'POWERPOINT / PPTX',  desc: 'Upload any branded presentation — extracts colour theme, fonts and logo.', interaction: 'file',           btnLabel: 'Upload PPTX' },
-    { id: 'pdf',        icon: '⊟', label: 'PDF BRAND BOOK',     desc: 'Upload your brand guidelines PDF — every page read and analysed by AI.', interaction: 'file_multi',    btnLabel: 'Upload PDF' },
-    { id: 'email_sig',  icon: '✉', label: 'EMAIL SIGNATURE',    desc: 'Paste your current email signature — extracts colours, fonts, logo and company details.', interaction: 'inline_paste',  btnLabel: 'Paste signature', placeholder: 'Paste email signature HTML here…' },
-    { id: 'google',     icon: '▣', label: 'GOOGLE SLIDES',      desc: 'Connect Google and select your presentation template to extract its colour theme.', interaction: 'coming_soon' },
-    { id: 'mailchimp',  icon: '✧', label: 'MAILCHIMP',          desc: 'Import brand colours, fonts and logo from your email templates.', interaction: 'coming_soon' },
-    { id: 'notion',     icon: '⊛', label: 'NOTION PAGE',        desc: 'Paste a public Notion page URL containing your brand guidelines.', interaction: 'inline_url',    btnLabel: 'Enter URL',     placeholder: 'https://www.notion.so/your-brand-guide' },
-    { id: 'instagram',  icon: '◉', label: 'INSTAGRAM',          desc: 'Analyse your posts to extract visual aesthetic and caption voice.', interaction: 'coming_soon_handle' },
-    { id: 'favicon',    icon: '◈', label: 'FAVICON COLOUR SCAN',desc: 'Fastest start — enter your domain and we extract your primary brand colour in seconds.', interaction: 'inline_domain', btnLabel: 'Extract colours', placeholder: 'yourcompany.com', badge: 'Quick start' },
-    { id: 'zip',        icon: '⊟', label: 'ZIP ASSETS',         desc: 'Upload a ZIP of brand assets — logos, fonts, colours. We categorise everything automatically.', interaction: 'file',        btnLabel: 'Upload ZIP' },
-  ];
+// ── Source card definitions ──────────────────────────────────
+const SOURCE_CARDS = [
+  { id: 'figma',     icon: '◈', label: 'FIGMA',              desc: 'Colour styles, text styles, and logo components from your Figma Brand Library.', type: 'drawer' },
+  { id: 'website',   icon: '⊕', label: 'WEBSITE',            desc: 'Scan your CSS to extract colours, fonts, logo, and copy for voice analysis.', type: 'inline_url', placeholder: 'https://yourcompany.com', btnLabel: 'Scan website' },
+  { id: 'pptx',      icon: '⊡', label: 'POWERPOINT / PPTX',  desc: 'Upload any branded presentation — extracts colour theme, fonts and logo.', type: 'file', btnLabel: 'Upload PPTX' },
+  { id: 'pdf',       icon: '⊟', label: 'PDF BRAND BOOK',     desc: 'Upload your brand guidelines PDF — every page analysed by AI.', type: 'file_multi', btnLabel: 'Upload PDF' },
+  { id: 'email_sig', icon: '✉', label: 'EMAIL SIGNATURE',    desc: 'Paste your current email signature HTML — extracts colours, fonts and company details.', type: 'inline_paste', placeholder: 'Paste your email signature HTML here…', btnLabel: 'Paste signature' },
+  { id: 'notion',    icon: '⊛', label: 'NOTION PAGE',        desc: 'Paste a public Notion page URL containing your brand guidelines.', type: 'inline_url', placeholder: 'https://www.notion.so/your-brand-guide', btnLabel: 'Enter URL' },
+  { id: 'favicon',   icon: '◈', label: 'FAVICON COLOUR SCAN', desc: 'Fastest start — enter your domain and extract your primary brand colour in seconds.', type: 'inline_domain', placeholder: 'yourcompany.com', btnLabel: 'Extract colours', badge: 'Quick start' },
+  { id: 'zip',       icon: '⊟', label: 'ZIP ASSETS',         desc: 'Upload a ZIP of logos, fonts and brand assets — we categorise everything automatically.', type: 'file', btnLabel: 'Upload ZIP' },
+  { id: 'canva',     icon: '✦', label: 'CANVA BRAND KIT',    desc: 'Colours, fonts and logos from your Canva Brand Kit.', type: 'coming_soon' },
+  { id: 'google',    icon: '▣', label: 'GOOGLE SLIDES',      desc: 'Connect Google and select your presentation template.', type: 'coming_soon' },
+  { id: 'mailchimp', icon: '✧', label: 'MAILCHIMP',          desc: 'Import brand colours, fonts and logo from your email templates.', type: 'coming_soon' },
+  { id: 'instagram', icon: '◉', label: 'INSTAGRAM',          desc: 'Analyse your posts to extract visual aesthetic and caption voice.', type: 'coming_soon_handle' },
+];
 
-  // State
-  const cardData = {};
-  SOURCE_CARDS.forEach(c => { cardData[c.id] = { status: 'idle', files: [], url: null, html: null, domain: null, handle: null, notifyEmail: null }; });
+// ── State ──────────────────────────────────────────────────────
+const cardData = {};
+SOURCE_CARDS.forEach(c => { cardData[c.id] = { status: 'idle', result: null }; });
 
-  let moodboardImages = [];
-  let fieldProposals = [], fieldStates = {};
-  let extractedRules = [], ruleStates = {};
-  let currentReviewTab = 'fields';
-  let figmaSelectedFile = null;
-  let figmaMockData = { colours: ['#1A1A2E', '#16213E', '#0F3460', '#E94560'], fonts: ['Inter', 'Inter Bold'], hasLogo: true };
+let allFieldProposals = [];  // { ...proposal, _state: 'accepted'|'rejected'|'pending', _cardId }
+let allRules = [];           // { ...rule, _state: 'accepted'|'rejected'|'pending' }
+let moodboardImages = [];
+let figmaExtractedData = null;
+const SECTION_FIELD_MAP = {
+  foundation: ['brand_mission','brand_vision','brand_promise','brand_positioning','brand_differentiators','brand_archetype'],
+  voice:      ['tone_formal','tone_bold','tone_concise','brand_personality','reading_level'],
+  logo:       ['logo_rules'],
+  colours:    ['primary_color','secondary_color','accent_color','chart_colors'],
+  typography: ['type_primary','type_secondary','type_mono','approved_fonts'],
+  imagery:    ['imagery_style','imagery_subjects','imagery_avoid'],
+  digital:    ['ui_buttons','motion_personality','layout_grid'],
+};
 
-  // Completeness bar config
-  const SECTION_FIELD_MAP = {
-    foundation: ['brand_mission','brand_vision','brand_promise','brand_positioning'],
-    voice:      ['tone_formal','tone_bold','tone_concise','brand_personality'],
-    logo:       ['logo_rules'],
-    colours:    ['primary_color','secondary_color','accent_color'],
-    typography: ['type_primary','type_heading_case'],
-    imagery:    ['imagery_style'],
-    digital:    ['ui_buttons','motion_personality','layout_grid'],
-  };
+// ── Init ──────────────────────────────────────────────────────
+function init() {
+  initSidebar();
+  renderCards();
+  renderMoodboard();
+  updateStickyBar();
+  updateCompletenessBar();
+}
 
-  function init() {
-    initSidebar();
-    renderCards();
-    renderMoodboard();
-    updateStickyBar();
-    updateCompletenessBar([]);
+// ── Render cards ──────────────────────────────────────────────
+function renderCards() {
+  document.getElementById('import-card-grid').innerHTML =
+    SOURCE_CARDS.map(c => renderCard(c)).join('');
+}
+
+function renderCard(c) {
+  const d = cardData[c.id];
+  const isComingSoon = c.type.startsWith('coming_soon');
+  const isDone = d.status === 'done';
+
+  let badgeHtml = '';
+  if (isComingSoon) badgeHtml = `<span class="card-badge badge-soon">Coming soon</span>`;
+  else if (isDone) badgeHtml = `<span class="card-badge badge-done">✓ Ready</span>`;
+  else if (c.badge) badgeHtml = `<span class="card-badge badge-quick">${c.badge}</span>`;
+
+  let previewHtml = '';
+  if (isDone && d.result) {
+    const colours = d.result.colours || [];
+    const fonts = d.result.fonts || [];
+    if (colours.length) {
+      previewHtml += `<div class="card-swatch-row">${colours.slice(0,6).map(h => `<div class="card-swatch" style="background:${h}" title="${h}"></div>`).join('')}</div>`;
+    }
+    if (fonts.length) {
+      previewHtml += `<div class="card-preview">${fonts.slice(0,3).join(' · ')}</div>`;
+    }
+    const count = (d.result.field_proposals || []).length;
+    if (count) previewHtml += `<div class="card-preview">${count} field proposal${count!==1?'s':''}</div>`;
   }
 
-  // ── Card rendering ───────────────────────────────────────────────────
-  function renderCards() {
-    document.getElementById('import-card-grid').innerHTML = SOURCE_CARDS.map(c => renderCard(c)).join('');
-  }
-
-  function renderCard(c) {
-    const d = cardData[c.id];
-    const isDone = d.status === 'done';
-    const isIdle = d.status === 'idle';
-    const isComingSoon = c.interaction.startsWith('coming_soon');
-
-    let badgeHtml = '';
-    if (isComingSoon) badgeHtml = `<span class="card-badge badge-soon">Coming Soon</span>`;
-    else if (isDone) badgeHtml = `<span class="card-badge badge-done">✓ Ready</span>`;
-    else if (c.badge) badgeHtml = `<span class="card-badge badge-quick">${c.badge}</span>`;
-
-    let actionHtml = '';
-    if (isComingSoon) {
-      const isHandle = c.interaction === 'coming_soon_handle';
-      actionHtml = `
-        <div class="card-inline" id="inline-${c.id}">
-          <label>Notify me when available</label>
-          <div class="notify-row">
-            ${isHandle ? `<input type="text" placeholder="@yourhandle" id="notify-handle-${c.id}">` : ''}
-            <input type="email" placeholder="your@email.com" id="notify-email-${c.id}">
-            <button class="btn btn-secondary btn-sm" onclick="submitNotifyMe('${c.id}')">Notify me</button>
-          </div>
+  let actionHtml = '';
+  if (isComingSoon) {
+    const isHandle = c.type === 'coming_soon_handle';
+    actionHtml = `
+      <div class="card-inline" id="inline-${c.id}">
+        <label>Notify me when available</label>
+        <div class="notify-row">
+          ${isHandle ? `<input type="text" placeholder="@yourhandle" id="notify-handle-${c.id}">` : ''}
+          <input type="email" placeholder="your@email.com" id="notify-email-${c.id}">
+          <button class="btn btn-secondary btn-sm" onclick="submitNotify('${c.id}')">Notify me</button>
         </div>
-        <button class="btn btn-secondary btn-sm" onclick="toggleInline('${c.id}')" style="margin-top:auto;">Notify me</button>`;
-    } else if (c.interaction === 'drawer') {
-      actionHtml = `<button class="btn btn-${isDone ? 'secondary' : 'secondary'} btn-sm" style="margin-top:auto;" onclick="openFigmaDrawer()">${isDone ? '✓ Reconnect' : c.btnLabel}</button>`;
-    } else if (c.interaction === 'file' || c.interaction === 'file_multi') {
-      const fileCount = d.files.length;
-      actionHtml = `
-        ${fileCount ? `<div class="card-preview-summary">✓ ${fileCount} file${fileCount!==1?'s':''} ready</div>` : ''}
-        <button class="btn btn-secondary btn-sm" style="margin-top:auto;" onclick="document.getElementById('file-input-${c.id}').click()">${isDone ? '+ Add more' : c.btnLabel}</button>`;
-    } else if (c.interaction === 'inline_url' || c.interaction === 'inline_domain' || c.interaction === 'inline_paste') {
-      const hasValue = d.url || d.html || d.domain;
-      const inputType = c.interaction === 'inline_paste' ? 'textarea' : 'input';
-      actionHtml = `
-        <div class="card-inline" id="inline-${c.id}">
-          <label>${c.interaction === 'inline_paste' ? 'Paste HTML' : c.interaction === 'inline_domain' ? 'Domain' : 'URL'}</label>
-          ${c.interaction === 'inline_paste'
-            ? `<textarea id="input-${c.id}" placeholder="${escapeHtml(c.placeholder||'')}" rows="5"></textarea>`
-            : `<input type="text" id="input-${c.id}" placeholder="${escapeHtml(c.placeholder||'')}" onkeydown="if(event.key==='Enter')submitCardInput('${c.id}')">`}
-          <button class="btn btn-primary btn-sm" onclick="submitCardInput('${c.id}')">${c.btnLabel}</button>
-          ${isDone ? `<div style="font-family:var(--font-mono);font-size:10px;color:#16a34a;margin-top:6px;">✓ ${escapeHtml(d.url||d.html?.slice(0,40)||d.domain||'')}${(d.url||d.html||d.domain)?.length>40?'…':''}</div>` : ''}
-        </div>
-        <button class="btn btn-secondary btn-sm" style="margin-top:auto;" onclick="toggleInline('${c.id}')">${isDone ? '✓ Edit' : c.btnLabel}</button>`;
-    }
-
-    return `
-      <div class="import-card ${d.status === 'done' ? 'card-done' : isComingSoon ? 'card-coming-soon' : ''}" id="card-${c.id}">
-        <div class="card-top-row">
-          <span class="card-icon">${c.icon}</span>
-          ${badgeHtml}
-        </div>
-        <div class="card-label">${c.label}</div>
-        <div class="card-desc">${c.desc}</div>
-        ${actionHtml}
-        <div class="card-progress" id="progress-${c.id}"><div class="card-progress-fill" id="progressfill-${c.id}"></div></div>
-      </div>`;
-  }
-
-  function refreshCard(id) {
-    const card = SOURCE_CARDS.find(c => c.id === id);
-    if (!card) return;
-    const el = document.getElementById('card-'+id);
-    if (!el) return;
-    el.outerHTML = renderCard(card);
-    // Re-open inline if it was open
-    // (inline state is lost on re-render — acceptable for now)
-    updateStickyBar();
-    updateHint();
-  }
-
-  // ── Inline expansion ─────────────────────────────────────────────────
-  function toggleInline(id) {
-    const inline = document.getElementById('inline-'+id);
-    if (!inline) return;
-    const isOpen = inline.classList.contains('open');
-    // Close all others
-    document.querySelectorAll('.card-inline.open').forEach(el => { if (el !== inline) el.classList.remove('open'); });
-    inline.classList.toggle('open', !isOpen);
-    if (!isOpen) {
-      const inp = document.getElementById('input-'+id);
-      if (inp) setTimeout(() => inp.focus(), 80);
-    }
-  }
-
-  function submitCardInput(id) {
-    const inp = document.getElementById('input-'+id);
-    if (!inp) return;
-    const val = inp.value.trim() || (inp.tagName === 'TEXTAREA' ? inp.value : '');
-    if (!val) { showToast('Please enter a value', 'error'); return; }
-    const card = SOURCE_CARDS.find(c => c.id === id);
-    if (card.interaction === 'inline_paste') cardData[id].html = val;
-    else if (card.interaction === 'inline_domain') cardData[id].domain = val;
-    else cardData[id].url = val;
-    cardData[id].status = 'done';
-    refreshCard(id);
-    showToast(`${card.label} — ready to analyse`, 'success');
-  }
-
-  function submitNotifyMe(id) {
-    const emailEl = document.getElementById(`notify-email-${id}`);
-    const handleEl = document.getElementById(`notify-handle-${id}`);
-    const email = emailEl ? emailEl.value.trim() : '';
-    if (!email || !email.includes('@')) { showToast('Enter a valid email', 'error'); return; }
-    cardData[id].notifyEmail = email;
-    if (handleEl) cardData[id].handle = handleEl.value.trim();
-    showToast(`We'll notify ${email} when this source is available`, 'success');
-    const inline = document.getElementById('inline-'+id);
-    if (inline) inline.classList.remove('open');
-  }
-
-  // ── File card handlers ───────────────────────────────────────────────
-  function handleCardFile(id, input) {
-    if (!input.files || !input.files[0]) return;
-    const f = input.files[0];
-    cardData[id].files = [f];
-    cardData[id].status = 'done';
-    refreshCard(id);
-    showToast(`${f.name} — ready`, 'success');
-    input.value = '';
-  }
-
-  function handleCardFiles(id, input) {
-    if (!input.files || !input.files.length) return;
-    for (const f of input.files) {
-      if (f.size > 20*1024*1024) { showToast(`${f.name}: max 20 MB`, 'error'); continue; }
-      if (!cardData[id].files.find(x => x.name===f.name)) cardData[id].files.push(f);
-    }
-    cardData[id].status = 'done';
-    refreshCard(id);
-    showToast(`${cardData[id].files.length} file(s) added`, 'success');
-    input.value = '';
-  }
-
-  // ── Sticky bottom bar ────────────────────────────────────────────────
-  function updateStickyBar() {
-    const ready = SOURCE_CARDS.filter(c => cardData[c.id].status === 'done').length;
-    const bar = document.getElementById('import-sticky-bar');
-    const msg = document.getElementById('sticky-ready-msg');
-    bar.classList.toggle('visible', ready > 0);
-    if (msg) msg.innerHTML = ready > 0
-      ? `<strong>${ready} source${ready!==1?'s':''} ready</strong> — click to analyse and fill your Brand Kit`
-      : '';
-  }
-
-  function updateHint() {
-    const ready = SOURCE_CARDS.filter(c => cardData[c.id].status === 'done').length;
-    const hint = document.getElementById('upload-hint');
-    if (hint) hint.textContent = ready
-      ? `${ready} source${ready!==1?'s':''} ready — click to analyse.`
-      : 'Connect at least one source to begin.';
-  }
-
-  // ── Brand Completeness Bar ───────────────────────────────────────────
-  function updateCompletenessBar(proposals) {
-    const populated = new Set(proposals.map(p => p.field_id));
-    let filledSections = 0;
-    const sections = Object.keys(SECTION_FIELD_MAP);
-    sections.forEach(sec => {
-      const fields = SECTION_FIELD_MAP[sec];
-      const filled = fields.filter(f => populated.has(f)).length;
-      const pct = Math.round((filled / fields.length) * 100);
-      const fill = document.getElementById(`segfill-${sec}`);
-      if (fill) fill.style.width = pct + '%';
-      const lbl = document.getElementById(`lbl-${sec}`);
-      if (lbl) lbl.classList.toggle('has-data', pct > 0);
-      if (pct > 0) filledSections++;
-    });
-    const overall = Math.round((filledSections / sections.length) * 100);
-    const pctEl = document.getElementById('completeness-pct');
-    if (pctEl) pctEl.textContent = `${overall}% complete`;
-  }
-
-  // ── Figma Drawer ─────────────────────────────────────────────────────
-  function openFigmaDrawer() {
-    document.getElementById('figma-drawer').classList.add('open');
-    document.getElementById('drawer-overlay').classList.add('open');
-  }
-  function closeFigmaDrawer() {
-    document.getElementById('figma-drawer').classList.remove('open');
-    document.getElementById('drawer-overlay').classList.remove('open');
-  }
-  function setDrawerStep(n) {
-    [1,2,3].forEach(i => {
-      const el = document.getElementById(`ds-${i}`);
-      el.classList.remove('active','done');
-      if (i < n) el.classList.add('done');
-      else if (i === n) el.classList.add('active');
-      document.getElementById(`figma-step-${i}`).style.display = i === n ? '' : 'none';
-    });
-  }
-  function figmaFetchFiles() {
-    const token = document.getElementById('figma-token-input').value.trim();
-    if (!token) { showToast('Enter your Figma token', 'error'); return; }
-    // Mock: show fake files
-    setDrawerStep(2);
-    const mockFiles = [
-      { name: 'Brand Library — Formili', lastModified: '2025-11-14' },
-      { name: 'Marketing Assets 2025', lastModified: '2025-10-28' },
-      { name: 'Product UI Kit', lastModified: '2025-09-03' },
-    ];
-    document.getElementById('figma-file-list').innerHTML = mockFiles.map((f, i) => `
-      <div class="figma-file-item" id="figma-file-${i}" onclick="selectFigmaFile(${i}, '${escapeHtml(f.name)}')">
-        <span class="figma-file-name">${escapeHtml(f.name)}</span>
-        <span class="figma-file-date">${f.lastModified}</span>
-      </div>`).join('');
-  }
-  function selectFigmaFile(i, name) {
-    document.querySelectorAll('.figma-file-item').forEach(el => el.classList.remove('selected'));
-    document.getElementById('figma-file-'+i).classList.add('selected');
-    figmaSelectedFile = name;
-    document.getElementById('figma-extract-btn').disabled = false;
-  }
-  function figmaExtract() {
-    if (!figmaSelectedFile) return;
-    setDrawerStep(3);
-    // Mock extracted data
-    const cp = document.getElementById('figma-colour-preview');
-    cp.innerHTML = figmaMockData.colours.map(c => `<div class="figma-swatch" style="background:${c};" title="${c}"></div>`).join('');
-    document.getElementById('figma-font-names').textContent = figmaMockData.fonts.join(', ');
-    document.getElementById('figma-logo-status').textContent = figmaMockData.hasLogo ? 'Found' : 'Not found';
-  }
-  function figmaImport() {
-    const importColours = document.getElementById('figma-import-colours').checked;
-    const importFonts = document.getElementById('figma-import-fonts').checked;
-    const importLogo = document.getElementById('figma-import-logo').checked;
-    if (!importColours && !importFonts && !importLogo) { showToast('Select at least one group', 'error'); return; }
-    cardData['figma'].status = 'done';
-    cardData['figma'].url = 'figma_mock';
-    closeFigmaDrawer();
-    refreshCard('figma');
-    showToast('Figma data ready to analyse', 'success');
-  }
-
-  // ── Moodboard ────────────────────────────────────────────────────────
-  function renderMoodboard() {
-    const grid = document.getElementById('moodboard-grid');
-    const cap = document.getElementById('moodboard-caption');
-    grid.innerHTML = moodboardImages.map((img,i) => `
-      <div class="moodboard-item">
-        <img src="${img.dataUrl}" alt="${escapeHtml(img.filename)}">
-        <div class="moodboard-item-remove" onclick="removeMoodboardImage(${i})">×</div>
-      </div>`).join('') + `
-      <div class="moodboard-add" onclick="document.getElementById('moodboard-input').click()">
-        <div style="font-size:20px;">+</div><div>Add image</div>
-      </div>`;
-    cap.style.display = moodboardImages.length ? '' : 'none';
-    cap.textContent = moodboardImages.length
-      ? `${moodboardImages.length} reference image${moodboardImages.length!==1?'s':''} added. Formili will analyse visual style and cross-reference with your brand kit.`
-      : '';
-  }
-  function handleMoodboardFiles(fileList) {
-    const readers = [];
-    for (const f of fileList) {
-      if (!f.type.startsWith('image/')) { showToast(`${f.name}: images only`, 'error'); continue; }
-      if (f.size > 5*1024*1024) { showToast(`${f.name}: max 5 MB`, 'error'); continue; }
-      readers.push(new Promise(res => {
-        const reader = new FileReader();
-        reader.onload = e => { moodboardImages.push({ dataUrl: e.target.result, filename: f.name }); res(); };
-        reader.readAsDataURL(f);
-      }));
-    }
-    Promise.all(readers).then(() => renderMoodboard());
-    document.getElementById('moodboard-input').value = '';
-  }
-  function removeMoodboardImage(i) { moodboardImages.splice(i,1); renderMoodboard(); }
-
-  // ── Analysis ─────────────────────────────────────────────────────────
-  async function startAnalysis() {
-    const readyCards = SOURCE_CARDS.filter(c => cardData[c.id].status === 'done');
-    if (!readyCards.length) { showToast('Connect at least one source first', 'error'); return; }
-
-    setStep(2);
-    document.getElementById('step-upload').style.display = 'none';
-    document.getElementById('step-processing').style.display = 'block';
-    document.getElementById('import-sticky-bar').classList.remove('visible');
-
-    // Build source pills
-    const sources = [...readyCards];
-    if (moodboardImages.length) sources.push({ id: 'mood', label: 'MOODBOARD', icon: '◉' });
-    document.getElementById('proc-sources').innerHTML = sources.map(c =>
-      `<div class="proc-source-pill" id="ps-${c.id}">${c.icon || '◈'} ${c.label || c.id}</div>`).join('');
-
-    const log = document.getElementById('log-box');
-    log.innerHTML = '';
-    const appendLog = (msg, type='step') => {
-      const line = document.createElement('div');
-      line.className = `log-${type}`; line.textContent = `> ${msg}`;
-      log.appendChild(line); log.scrollTop = log.scrollHeight;
-    };
-    const markSource = (id, state) => {
-      const el = document.getElementById('ps-'+id);
-      if (el) el.className = `proc-source-pill ${state}`;
-    };
-
-    appendLog('Starting brand import analysis…');
-    await sleep(300);
-
-    // Build FormData
-    const formData = new FormData();
-    let primarySource = 'docs';
-    let hasFilesOrData = false;
-
-    for (const c of readyCards) {
-      const d = cardData[c.id];
-      markSource(c.id, 'active');
-      appendLog(`Processing ${SOURCE_CARDS.find(s=>s.id===c.id)?.label || c.id}…`, 'info');
-
-      if (c.id === 'figma') {
-        formData.append('source', 'figma_mock');
-        primarySource = 'figma_mock';
-        hasFilesOrData = true;
-        await sleep(400); appendLog('  ✓ Figma colours and fonts staged'); markSource(c.id, 'done');
-      } else if (d.files.length) {
-        d.files.forEach(f => formData.append('files', f));
-        if (c.id === 'pptx') primarySource = 'pptx';
-        else if (c.id === 'pdf') primarySource = 'docs';
-        hasFilesOrData = true;
-        for (const f of d.files) { appendLog(`  • ${f.name}`, 'info'); await sleep(80); }
-        markSource(c.id, 'done');
-      } else if (d.url) {
-        formData.append('url', d.url);
-        if (c.id === 'website') primarySource = 'website';
-        else if (c.id === 'notion') primarySource = 'notion';
-        hasFilesOrData = true;
-        appendLog(`  • ${d.url}`, 'info'); await sleep(200); markSource(c.id, 'done');
-      } else if (d.html) {
-        formData.append('email_sig_html', d.html);
-        primarySource = 'email_sig';
-        hasFilesOrData = true;
-        appendLog('  • Signature HTML processed', 'info'); await sleep(180); markSource(c.id, 'done');
-      } else if (d.domain) {
-        formData.append('favicon_domain', d.domain);
-        primarySource = 'favicon';
-        hasFilesOrData = true;
-        appendLog(`  • ${d.domain}`, 'info'); await sleep(200); markSource(c.id, 'done');
-      }
-    }
-    if (moodboardImages.length) {
-      markSource('mood', 'active');
-      appendLog(`Analysing ${moodboardImages.length} moodboard image${moodboardImages.length!==1?'s':''}…`, 'info');
-      await sleep(400); appendLog('  ✓ Visual style extracted'); markSource('mood', 'done');
-      formData.append('has_moodboard', '1');
-    }
-
-    if (!hasFilesOrData) {
-      appendLog('No data to submit — check source configuration.', 'error');
-      setTimeout(() => restartUpload(), 3000); return;
-    }
-
-    formData.set('source', primarySource);
-    appendLog('Sending to Claude — extracting brand kit fields and rules…');
-    const cursor = document.createElement('span'); cursor.className = 'log-cursor'; log.appendChild(cursor);
-
-    try {
-      const { token } = getSession();
-      const res = await fetch(`${API_BASE}/brand-kit/learn-from-samples`, {
-        method: 'POST', headers: { 'Authorization': `Bearer ${token}` }, body: formData
-      });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || 'Analysis failed');
-
-      const data = await res.json();
-      cursor.remove();
-      if (data.mock) appendLog('Running in demo mode (no API key configured)', 'info');
-      appendLog(`Done — ${(data.field_proposals||[]).length} field proposals + ${(data.rules||[]).length} rules extracted.`);
-      await sleep(400);
-
-      fieldProposals = data.field_proposals || [];
-      extractedRules = data.rules || [];
-      fieldProposals.forEach((p,i) => { fieldStates[i] = p.confidence >= 0.75 ? 'accepted' : 'pending'; });
-      extractedRules.forEach((r,i) => { ruleStates[i] = r.confidence >= 0.75 ? 'accepted' : 'pending'; });
-
-      updateCompletenessBar(fieldProposals);
-      renderReview();
-      setStep(3);
-      document.getElementById('step-processing').style.display = 'none';
-      document.getElementById('step-review').style.display = 'block';
-
-    } catch (e) {
-      cursor.remove();
-      appendLog(`Error: ${e.message}`, 'error');
-      appendLog('Fix the error and try again.', 'info');
-      setTimeout(() => {
-        setStep(1);
-        document.getElementById('step-upload').style.display = 'block';
-        document.getElementById('step-processing').style.display = 'none';
-        updateStickyBar();
-      }, 3000);
-    }
-  }
-
-  // ── Review ────────────────────────────────────────────────────────────
-  function showReviewTab(e, tab) {
-    currentReviewTab = tab;
-    document.querySelectorAll('.review-tab').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.review-panel').forEach(p => p.classList.remove('active'));
-    e.currentTarget.classList.add('active');
-    document.getElementById('rpanel-'+tab).classList.add('active');
-  }
-
-  function renderReview() { renderFieldsList(); renderRulesList(); renderMoodboardInsights(); updateSaveSummary(); }
-
-  function renderFieldsList() {
-    const list = document.getElementById('fields-list');
-    document.getElementById('fields-count').textContent = `(${fieldProposals.length})`;
-    if (!fieldProposals.length) { list.innerHTML = '<p style="color:var(--gray-400);font-size:13px;padding:20px 0;">No structured field proposals — check Extracted Rules tab.</p>'; return; }
-    const bySec = {};
-    fieldProposals.forEach((p,i) => { if (!bySec[p.section]) bySec[p.section]=[]; bySec[p.section].push({...p,idx:i}); });
-    list.innerHTML = Object.entries(bySec).map(([sec, props]) => `
-      <div style="margin-bottom:20px;">
-        <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px;padding-bottom:6px;border-bottom:var(--border);">${escapeHtml(sec)}</div>
-        ${props.map(p => {
-          const s = fieldStates[p.idx];
-          const cC = p.confidence>=0.75?'conf-high':p.confidence>=0.5?'conf-med':'conf-low';
-          return `<div class="field-proposal ${s}" id="fp-${p.idx}">
-            <div>
-              <div class="fp-field">${escapeHtml(p.field_label)}<span class="conf-pip"><span class="conf-dot ${cC}"></span>${Math.round(p.confidence*100)}%</span></div>
-              <div class="fp-value">${escapeHtml(p.proposed_value)}</div>
-              <div class="fp-source">From: ${escapeHtml(p.source||'')}${p.bucket_label ? ' · '+escapeHtml(p.bucket_label) : ''}</div>
-            </div>
-            <div class="fp-actions">
-              <button class="fp-btn accept ${s==='accepted'?'active':''}" onclick="setFieldState(${p.idx},'accepted')">✓ Accept</button>
-              <button class="fp-btn reject ${s==='rejected'?'active':''}" onclick="setFieldState(${p.idx},'rejected')">✕ Skip</button>
-            </div>
-          </div>`;
-        }).join('')}
-      </div>`).join('');
-    updateFieldSummary();
-  }
-
-  function setFieldState(i, state) {
-    fieldStates[i] = state;
-    const card = document.getElementById(`fp-${i}`);
-    if (!card) return;
-    card.className = `field-proposal ${state}`;
-    card.querySelectorAll('.fp-btn').forEach(b => b.classList.remove('active'));
-    const ab = card.querySelector(`.fp-btn.${state}`); if (ab) ab.classList.add('active');
-    updateFieldSummary(); updateSaveSummary();
-  }
-  function updateFieldSummary() {
-    const acc = Object.values(fieldStates).filter(s=>s==='accepted').length;
-    document.getElementById('fields-summary').textContent = `${acc} of ${fieldProposals.length} field proposals accepted`;
-  }
-
-  function renderRulesList() {
-    const list = document.getElementById('rules-list');
-    document.getElementById('rules-count').textContent = `(${extractedRules.length})`;
-    if (!extractedRules.length) { list.innerHTML = '<p style="color:var(--gray-400);font-size:13px;padding:20px 0;">No freeform rules extracted.</p>'; return; }
-    list.innerHTML = extractedRules.map((r,i) => {
-      const s = ruleStates[i];
-      const dC = r.confidence>=0.75?'conf-high':r.confidence>=0.5?'conf-med':'conf-low';
-      return `<div class="rule-card ${s}" id="rc-${i}">
-        <div class="conf-dot ${dC}" style="margin-top:3px;" title="${Math.round(r.confidence*100)}%"></div>
-        <div>
-          <div class="rule-text">${escapeHtml(r.rule)}</div>
-          <div class="rule-meta">
-            <span class="badge badge-low" style="text-transform:capitalize;">${r.category||''}</span>
-            ${r.source_hint ? `<span class="rule-source">${escapeHtml(r.source_hint)}</span>` : ''}
-          </div>
-        </div>
-        <div class="rule-actions">
-          <button class="rule-btn accept ${s==='accepted'?'active':''}" onclick="setRuleState(${i},'accepted')">✓</button>
-          <button class="rule-btn reject ${s==='rejected'?'active':''}" onclick="setRuleState(${i},'rejected')">✕</button>
-        </div>
-      </div>`;
-    }).join('');
-    updateRuleSummary();
-  }
-  function setRuleState(i, state) {
-    ruleStates[i] = state;
-    const card = document.getElementById(`rc-${i}`);
-    if (!card) return;
-    card.className = `rule-card ${state}`;
-    card.querySelectorAll('.rule-btn').forEach(b => b.classList.remove('active'));
-    const ab = card.querySelector(`.rule-btn.${state}`); if (ab) ab.classList.add('active');
-    updateRuleSummary(); updateSaveSummary();
-  }
-  function updateRuleSummary() {
-    const acc = Object.values(ruleStates).filter(s=>s==='accepted').length;
-    document.getElementById('rules-summary').textContent = `${acc} of ${extractedRules.length} rules accepted`;
-  }
-
-  function renderMoodboardInsights() {
-    const el = document.getElementById('moodboard-review-content');
-    if (!moodboardImages.length) { el.innerHTML = '<p style="color:var(--gray-400);font-size:13px;padding:20px 0;">No moodboard images uploaded.</p>'; return; }
-    const INSIGHTS = [
-      { label: 'Dominant palette', value: '#0066FF (electric blue), #0A0A0A (near-black), #FAFAFA (off-white) — high contrast, minimal.' },
-      { label: 'Typography mood',  value: 'Clean geometric sans-serif with tight tracking. Likely DM Sans, Inter, or similar.' },
-      { label: 'Layout style',     value: 'Generous white space. Grid-based. Content-first — no decorative overload.' },
-      { label: 'Photography style',value: 'Warm, natural light. Real people preferred over stock imagery. Desaturated backgrounds.' },
-      { label: 'Tone inferred',    value: 'Confident and direct. Bold headlines, minimal body copy. Efficiency-first aesthetic.' },
-    ];
-    el.innerHTML = `
-      <div class="moodboard-review-grid">
-        ${moodboardImages.map(img => `
-          <div class="moodboard-review-item">
-            <img src="${img.dataUrl}" alt="${escapeHtml(img.filename)}">
-            <div class="moodboard-review-caption">${escapeHtml(img.filename.split('.')[0])}</div>
-          </div>`).join('')}
       </div>
-      <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray-400);margin-bottom:10px;">AI Visual Analysis</div>
-      ${INSIGHTS.map(ins => `<div class="moodboard-insight"><strong>${ins.label}:</strong> ${ins.value}</div>`).join('')}
-      <p style="font-size:11px;color:var(--gray-400);margin-top:12px;font-style:italic;">These insights are applied as suggestions to matching brand kit fields. Accept them in the Brand Kit Fields tab.</p>`;
+      <div class="card-action-row">
+        <button class="btn btn-secondary btn-sm" onclick="toggleInline('${c.id}')">Notify me</button>
+      </div>`;
+  } else if (c.type === 'drawer') {
+    actionHtml = `<div class="card-action-row"><button class="btn btn-secondary btn-sm" onclick="openFigmaDrawer()">${isDone ? '✓ Reconnect' : 'Connect Figma'}</button></div>`;
+  } else if (c.type === 'file' || c.type === 'file_multi') {
+    const fileKey = c.id === 'pptx' ? 'pptx' : c.id === 'pdf' ? 'pdf' : 'zip';
+    actionHtml = `<div class="card-action-row"><button class="btn btn-secondary btn-sm" onclick="document.getElementById('file-input-${fileKey}').click()">${isDone ? '+ Add more' : c.btnLabel}</button></div>`;
+  } else if (c.type === 'inline_url' || c.type === 'inline_domain' || c.type === 'inline_paste') {
+    const inputEl = c.type === 'inline_paste'
+      ? `<textarea id="input-${c.id}" placeholder="${esc(c.placeholder||'')}" rows="4"></textarea>`
+      : `<input type="text" id="input-${c.id}" placeholder="${esc(c.placeholder||'')}" onkeydown="if(event.key==='Enter')submitCardInput('${c.id}')">`;
+    actionHtml = `
+      <div class="card-inline" id="inline-${c.id}">
+        <label>${c.type === 'inline_paste' ? 'Paste HTML' : c.type === 'inline_domain' ? 'Domain' : 'URL'}</label>
+        ${inputEl}
+        <div class="card-progress" id="progress-${c.id}"><div class="card-progress-fill" id="progressfill-${c.id}"></div></div>
+        <button class="btn btn-primary btn-sm" id="submit-btn-${c.id}" onclick="submitCardInput('${c.id}')">${c.btnLabel}</button>
+      </div>
+      <div class="card-action-row">
+        <button class="btn btn-secondary btn-sm" onclick="toggleInline('${c.id}')">${isDone ? '✓ Edit' : c.btnLabel}</button>
+      </div>`;
   }
 
-  function updateSaveSummary() {
-    const fa = Object.values(fieldStates).filter(s=>s==='accepted').length;
-    const ra = Object.values(ruleStates).filter(s=>s==='accepted').length;
-    document.getElementById('save-summary').textContent = `${fa} field${fa!==1?'s':''} + ${ra} rule${ra!==1?'s':''} will be saved`;
+  return `
+    <div class="import-card ${isDone?'card-done':''} ${isComingSoon?'card-coming-soon':''}" id="card-${c.id}">
+      <div class="card-top-row"><span class="card-icon">${c.icon}</span>${badgeHtml}</div>
+      <div class="card-label">${c.label}</div>
+      <div class="card-desc">${c.desc}</div>
+      ${previewHtml}
+      ${actionHtml}
+    </div>`;
+}
+
+function refreshCard(id) {
+  const card = SOURCE_CARDS.find(c => c.id === id);
+  if (!card) return;
+  const el = document.getElementById('card-'+id);
+  if (!el) return;
+  el.outerHTML = renderCard(card);
+  updateStickyBar();
+  updateCompletenessBar();
+}
+
+// ── Inline expand ─────────────────────────────────────────────
+function toggleInline(id) {
+  const el = document.getElementById('inline-'+id);
+  if (!el) return;
+  const open = el.classList.contains('open');
+  document.querySelectorAll('.card-inline.open').forEach(x => { if (x !== el) x.classList.remove('open'); });
+  el.classList.toggle('open', !open);
+  if (!open) { const inp = document.getElementById('input-'+id); if (inp) setTimeout(() => inp.focus(), 80); }
+}
+
+// ── Card input submit ──────────────────────────────────────────
+async function submitCardInput(id) {
+  const inp = document.getElementById('input-'+id);
+  if (!inp) return;
+  const val = (inp.value || inp.textContent || '').trim();
+  if (!val) { showToast('Enter a value', 'error'); return; }
+
+  const card = SOURCE_CARDS.find(c => c.id === id);
+  const btn = document.getElementById('submit-btn-'+id);
+  const prog = document.getElementById('progress-'+id);
+  const progFill = document.getElementById('progressfill-'+id);
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Analysing…'; }
+  if (prog) prog.classList.add('visible');
+
+  // Animate progress bar
+  let pct = 0;
+  const ticker = setInterval(() => { pct = Math.min(pct + 3, 85); if (progFill) progFill.style.width = pct + '%'; }, 200);
+
+  try {
+    const { token } = getSession();
+    let endpoint = '', body = {};
+
+    if (id === 'website') { endpoint = '/import/website'; body = { url: val }; }
+    else if (id === 'favicon') { endpoint = '/import/favicon'; body = { domain: val }; }
+    else if (id === 'notion') { endpoint = '/import/notion'; body = { url: val }; }
+    else if (id === 'email_sig') { endpoint = '/import/email-signature'; body = { html: val }; }
+
+    const result = await fetch(API_BASE + endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify(body)
+    }).then(r => r.json());
+
+    clearInterval(ticker);
+    if (progFill) progFill.style.width = '100%';
+
+    mergeProposals(id, result.field_proposals || [], result.rules || []);
+    cardData[id].status = 'done';
+    cardData[id].result = result;
+    refreshCard(id);
+    showToast(`${card.label} — ${(result.field_proposals||[]).length} proposals extracted`, 'success');
+
+  } catch (e) {
+    clearInterval(ticker);
+    if (btn) { btn.disabled = false; btn.textContent = card.btnLabel; }
+    if (prog) prog.classList.remove('visible');
+    showToast('Analysis failed: ' + (e.message||'server error'), 'error');
+  }
+}
+
+// ── File upload handlers ───────────────────────────────────────
+async function handlePptxFile(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  input.value = '';
+  await uploadFile('pptx', file, '/import/pptx');
+}
+
+async function handlePdfFiles(input) {
+  if (!input.files || !input.files.length) return;
+  for (const file of input.files) {
+    await uploadFile('pdf', file, '/brand-kit/learn-from-samples', 'pdf');
+  }
+  input.value = '';
+}
+
+async function handleZipFile(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  input.value = '';
+  await uploadFile('zip', file, '/import/zip');
+}
+
+async function uploadFile(cardId, file, endpoint, source) {
+  const { token } = getSession();
+  cardData[cardId].status = 'uploading';
+  refreshCard(cardId);
+
+  const formData = new FormData();
+  if (source) {
+    formData.append('files', file);
+    formData.append('source', source);
+  } else {
+    formData.append('file', file);
   }
 
-  function acceptAllVisible() {
-    if (currentReviewTab === 'fields') fieldProposals.forEach((_,i) => setFieldState(i,'accepted'));
-    else if (currentReviewTab === 'rules') extractedRules.forEach((_,i) => setRuleState(i,'accepted'));
-  }
-
-  // ── Save ──────────────────────────────────────────────────────────────
-  async function saveToKit() {
-    const aFields = fieldProposals.filter((_,i) => fieldStates[i]==='accepted')
-      .map(p => ({ field_id: p.field_id, section: p.section, field_label: p.field_label, proposed_value: p.proposed_value, confidence: p.confidence, source: p.source }));
-    const aRules = extractedRules.filter((_,i) => ruleStates[i]==='accepted')
-      .map(r => ({ rule: r.rule, category: r.category, confidence: r.confidence }));
-
-    if (!aFields.length && !aRules.length) { showToast('Accept at least one item to save', 'error'); return; }
-
-    const btn = document.getElementById('save-btn');
-    setLoading(btn, true);
-    try {
-      if (aRules.length) await api.post('/brand-kit/save-learned-rules', { rules: aRules });
-      if (aFields.length) {
-        // Store as plain array — dashboard reads this directly
-        localStorage.setItem('pending_field_proposals', JSON.stringify(aFields));
-      }
-      showToast(`Saved — opening brand kit for review…`, 'success');
-      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1400);
-    } catch(e) {
-      showToast(e.message || 'Failed to save', 'error');
-      setLoading(btn, false);
-    }
-  }
-
-  // ── Helpers ───────────────────────────────────────────────────────────
-  function setStep(n) {
-    [1,2,3].forEach(i => {
-      const el = document.getElementById(`si-${i}`);
-      el.classList.remove('active','done');
-      if (i < n) el.classList.add('done');
-      else if (i === n) el.classList.add('active');
+  try {
+    const res = await fetch(API_BASE + endpoint, {
+      method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: formData
     });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.detail || 'Upload failed');
+
+    mergeProposals(cardId, result.field_proposals || [], result.rules || []);
+    cardData[cardId].status = 'done';
+    cardData[cardId].result = result;
+    refreshCard(cardId);
+    showToast(`${file.name} — ${(result.field_proposals||[]).length} proposals extracted`, 'success');
+  } catch (e) {
+    cardData[cardId].status = 'idle';
+    refreshCard(cardId);
+    showToast('Upload failed: ' + (e.message||''), 'error');
+  }
+}
+
+// ── Notify me (coming soon) ────────────────────────────────────
+function submitNotify(id) {
+  const email = document.getElementById('notify-email-'+id)?.value.trim();
+  if (!email || !email.includes('@')) { showToast('Enter a valid email', 'error'); return; }
+  showToast(`We'll notify ${email} when this is available`, 'success');
+  document.getElementById('inline-'+id)?.classList.remove('open');
+}
+
+// ── Figma drawer ───────────────────────────────────────────────
+function openFigmaDrawer() {
+  document.getElementById('figma-drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('open');
+}
+function closeFigmaDrawer() {
+  document.getElementById('figma-drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+}
+function setFigmaStep(n) {
+  [1,2,3].forEach(i => {
+    const el = document.getElementById('ds-'+i);
+    el.classList.remove('active','done');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+    document.getElementById('figma-s'+i).style.display = i === n ? '' : 'none';
+  });
+}
+
+async function figmaVerify() {
+  const token = document.getElementById('figma-token-input').value.trim();
+  const fileUrl = document.getElementById('figma-file-url-input').value.trim();
+  const errEl = document.getElementById('figma-s1-error');
+  errEl.style.display = 'none';
+
+  if (!token) { errEl.textContent = 'Enter your Figma token.'; errEl.style.display = ''; return; }
+  if (!fileUrl) { errEl.textContent = 'Enter your Figma file URL.'; errEl.style.display = ''; return; }
+
+  // Extract file key from URL (format: figma.com/file/FILEKEY/name or /design/FILEKEY/name)
+  const keyMatch = fileUrl.match(/figma\.com\/(?:file|design)\/([a-zA-Z0-9]+)/);
+  if (!keyMatch) { errEl.textContent = 'Could not parse file key from URL. Make sure it\'s a Figma file URL.'; errEl.style.display = ''; return; }
+  const fileKey = keyMatch[1];
+
+  setFigmaStep(2);
+  const logEl = document.getElementById('figma-log');
+  const appendLog = (msg) => { logEl.innerHTML += `<div>&gt; ${esc(msg)}</div>`; logEl.scrollTop = logEl.scrollHeight; };
+  appendLog('Connecting to Figma…');
+
+  try {
+    const { token: authToken } = getSession();
+    appendLog('Extracting colour and text styles…');
+    const res = await fetch(API_BASE + '/import/figma/extract', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+      body: JSON.stringify({ token, file_key: fileKey })
+    });
+    const result = await res.json();
+    if (!res.ok) throw new Error(result.detail || 'Figma extract failed');
+
+    appendLog(`Found ${result.colours.length} colours, ${result.fonts.length} font styles.`);
+    if (result.logo_component) appendLog(`Logo component found: "${result.logo_component.name}"`);
+    appendLog('Done. Review below.');
+
+    figmaExtractedData = result;
+    buildFigmaStep3(result);
+    setFigmaStep(3);
+  } catch (e) {
+    appendLog('Error: ' + e.message);
+    setTimeout(() => setFigmaStep(1), 2000);
+  }
+}
+
+function buildFigmaStep3(result) {
+  const g = document.getElementById('figma-extract-groups');
+  const swatches = result.colours.slice(0,8).map(h => `<div class="swatch-sm" style="background:${h}" title="${h}"></div>`).join('');
+  g.innerHTML = `
+    <label><input type="checkbox" id="figma-import-colours" checked>
+      <div><strong>Colours</strong> (${result.colours.length} found)
+        <div class="swatch-preview-row">${swatches}</div>
+      </div>
+    </label>
+    <label><input type="checkbox" id="figma-import-fonts" checked>
+      <strong>Fonts</strong> — ${result.fonts.slice(0,4).join(', ') || 'none found'}
+    </label>
+    ${result.logo_component ? `<label><input type="checkbox" id="figma-import-logo" checked><strong>Logo component</strong> — "${esc(result.logo_component.name)}"</label>` : ''}
+  `;
+}
+
+function figmaImport() {
+  if (!figmaExtractedData) return;
+  const importColours = document.getElementById('figma-import-colours')?.checked;
+  const importFonts = document.getElementById('figma-import-fonts')?.checked;
+  if (!importColours && !importFonts) { showToast('Select at least one group', 'error'); return; }
+
+  let proposals = figmaExtractedData.field_proposals || [];
+  if (!importColours) proposals = proposals.filter(p => p.section !== 'Colours');
+  if (!importFonts) proposals = proposals.filter(p => p.section !== 'Typography');
+
+  mergeProposals('figma', proposals, []);
+  cardData['figma'].status = 'done';
+  cardData['figma'].result = { ...figmaExtractedData, field_proposals: proposals };
+  closeFigmaDrawer();
+  refreshCard('figma');
+  showToast(`Figma — ${proposals.length} proposals ready`, 'success');
+}
+
+// ── Proposal management ───────────────────────────────────────
+function mergeProposals(cardId, proposals, rules) {
+  // Remove any previous proposals from this card
+  allFieldProposals = allFieldProposals.filter(p => p._cardId !== cardId);
+  allRules = allRules.filter(r => r._cardId !== cardId);
+
+  proposals.forEach((p, i) => {
+    const existing = allFieldProposals.findIndex(x => x.field_id === p.field_id);
+    const entry = { ...p, _state: p.confidence >= 0.75 ? 'accepted' : 'pending', _cardId: cardId, _idx: allFieldProposals.length };
+    if (existing >= 0) {
+      // Conflict — keep both if different source
+      allFieldProposals.push({ ...entry, _conflict_with: existing });
+    } else {
+      allFieldProposals.push(entry);
+    }
+  });
+  rules.forEach(r => allRules.push({ ...r, _state: r.confidence >= 0.75 ? 'accepted' : 'pending', _cardId: cardId }));
+  updateCompletenessBar();
+}
+
+// ── Completeness bar ──────────────────────────────────────────
+function updateCompletenessBar() {
+  const accepted = new Set(allFieldProposals.filter(p => p._state !== 'rejected').map(p => p.field_id));
+  let filled = 0;
+  const sections = Object.keys(SECTION_FIELD_MAP);
+  sections.forEach(sec => {
+    const fields = SECTION_FIELD_MAP[sec];
+    const pct = Math.round((fields.filter(f => accepted.has(f)).length / fields.length) * 100);
+    const fill = document.getElementById('seg-'+sec);
+    if (fill) fill.style.width = pct + '%';
+    const lbl = document.getElementById('lbl-'+sec);
+    if (lbl) lbl.classList.toggle('has-data', pct > 0);
+    if (pct > 0) filled++;
+  });
+  const overall = Math.round((filled / sections.length) * 100);
+  const el = document.getElementById('completeness-pct');
+  if (el) el.textContent = overall + '% complete';
+}
+
+// ── Sticky bar ────────────────────────────────────────────────
+function updateStickyBar() {
+  const ready = SOURCE_CARDS.filter(c => cardData[c.id].status === 'done').length;
+  const bar = document.getElementById('import-sticky-bar');
+  const msg = document.getElementById('sticky-msg');
+  bar.classList.toggle('visible', ready > 0);
+  if (msg) msg.innerHTML = ready > 0
+    ? `<strong>${ready} source${ready!==1?'s':''} ready</strong> — review ${allFieldProposals.length} proposals before saving`
+    : '';
+}
+
+// ── Moodboard ─────────────────────────────────────────────────
+function renderMoodboard() {
+  const grid = document.getElementById('moodboard-grid');
+  if (!grid) return;
+  grid.innerHTML = moodboardImages.map((img, i) => `
+    <div class="moodboard-item">
+      <img src="${img.dataUrl}" alt="${esc(img.name)}">
+      <button class="moodboard-remove" onclick="removeMoodboard(${i})">×</button>
+    </div>`).join('') + `<div class="moodboard-add" onclick="document.getElementById('moodboard-input').click()"><div style="font-size:18px;">+</div><div>Add image</div></div>`;
+}
+function handleMoodboardFiles(files) {
+  const readers = [];
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    readers.push(new Promise(res => {
+      const reader = new FileReader();
+      reader.onload = e => { moodboardImages.push({ dataUrl: e.target.result, name: f.name }); res(); };
+      reader.readAsDataURL(f);
+    }));
+  }
+  Promise.all(readers).then(() => renderMoodboard());
+  document.getElementById('moodboard-input').value = '';
+}
+function removeMoodboard(i) { moodboardImages.splice(i, 1); renderMoodboard(); }
+
+// ── Review overlay ────────────────────────────────────────────
+function openReview() {
+  renderReview();
+  document.getElementById('review-overlay').classList.add('open');
+}
+function closeReview() {
+  document.getElementById('review-overlay').classList.remove('open');
+}
+
+function renderReview() {
+  // Sources summary
+  const sourcesList = document.getElementById('review-sources-list');
+  const activeSources = SOURCE_CARDS.filter(c => cardData[c.id].status === 'done');
+  sourcesList.innerHTML = activeSources.map(c => {
+    const count = allFieldProposals.filter(p => p._cardId === c.id).length;
+    return `<div class="review-source-item"><div class="review-source-label">${c.label}</div><div class="review-source-count">${count} proposal${count!==1?'s':''}</div></div>`;
+  }).join('');
+
+  renderFieldsList();
+  renderRulesList();
+  updateReviewSummary();
+}
+
+function showReviewTab(e, tab) {
+  document.querySelectorAll('.review-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.review-panel').forEach(p => p.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  document.getElementById('rpanel-'+tab).classList.add('active');
+}
+
+function renderFieldsList() {
+  const list = document.getElementById('fields-list');
+  const countEl = document.getElementById('fields-count');
+  if (countEl) countEl.textContent = `(${allFieldProposals.length})`;
+
+  if (!allFieldProposals.length) {
+    list.innerHTML = '<p style="color:var(--gray-400);font-size:13px;padding:20px 0;">No field proposals — connect a source first.</p>';
+    return;
   }
 
-  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+  const bySec = {};
+  allFieldProposals.forEach((p, i) => {
+    const sec = p.section || 'Other';
+    if (!bySec[sec]) bySec[sec] = [];
+    bySec[sec].push({ ...p, _globalIdx: i });
+  });
 
-  function restartUpload() {
-    SOURCE_CARDS.forEach(c => { cardData[c.id] = { status: 'idle', files: [], url: null, html: null, domain: null, handle: null, notifyEmail: null }; });
-    moodboardImages=[]; fieldProposals=[]; extractedRules=[]; fieldStates={}; ruleStates={};
-    renderCards(); renderMoodboard(); setStep(1);
-    ['step-review','step-processing'].forEach(id => document.getElementById(id).style.display='none');
-    document.getElementById('step-upload').style.display='block';
-    updateCompletenessBar([]);
-    updateStickyBar();
+  list.innerHTML = Object.entries(bySec).map(([sec, items]) => `
+    <div class="review-section-group">
+      <div class="review-section-title">${esc(sec)}</div>
+      ${items.map(p => {
+        const state = p._state;
+        const cc = p.confidence >= 0.75 ? 'conf-high' : p.confidence >= 0.5 ? 'conf-med' : 'conf-low';
+        return `<div class="field-row ${state}" id="fr-${p._globalIdx}">
+          <div>
+            <div class="field-label-line">${esc(p.field_label||p.field_id)}<span class="conf-pip"><span class="conf-dot ${cc}"></span>${Math.round(p.confidence*100)}%</span></div>
+            <div class="field-value-line">${esc(String(p.proposed_value||''))}</div>
+            <div class="field-source-line">from ${esc(p.source||p._cardId)}</div>
+          </div>
+          <div class="field-actions">
+            <button class="fp-btn accept ${state==='accepted'?'active':''}" onclick="setFieldState(${p._globalIdx},'accepted')">✓</button>
+            <button class="fp-btn reject ${state==='rejected'?'active':''}" onclick="setFieldState(${p._globalIdx},'rejected')">✕</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+
+  updateFieldSummary();
+}
+
+function setFieldState(idx, state) {
+  if (!allFieldProposals[idx]) return;
+  allFieldProposals[idx]._state = state;
+  const row = document.getElementById('fr-'+idx);
+  if (row) {
+    row.className = 'field-row ' + state;
+    row.querySelectorAll('.fp-btn').forEach(b => b.classList.remove('active'));
+    const ab = row.querySelector('.fp-btn.'+state); if (ab) ab.classList.add('active');
+  }
+  updateFieldSummary();
+  updateReviewSummary();
+  updateCompletenessBar();
+}
+
+function updateFieldSummary() {
+  const acc = allFieldProposals.filter(p => p._state === 'accepted').length;
+  const el = document.getElementById('fields-summary');
+  if (el) el.textContent = `${acc} of ${allFieldProposals.length} proposals accepted`;
+}
+
+function acceptAllFields() {
+  allFieldProposals.forEach((_, i) => setFieldState(i, 'accepted'));
+}
+
+function renderRulesList() {
+  const list = document.getElementById('rules-list');
+  const countEl = document.getElementById('rules-count');
+  if (countEl) countEl.textContent = `(${allRules.length})`;
+
+  if (!allRules.length) {
+    list.innerHTML = '<p style="color:var(--gray-400);font-size:13px;padding:20px 0;">No voice rules extracted yet.</p>';
+    return;
   }
 
-  function logout() { clearSession(); window.location.href = 'login.html'; }
-  function escapeHtml(str) { return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  list.innerHTML = allRules.map((r, i) => {
+    const cc = r.confidence >= 0.75 ? 'conf-high' : r.confidence >= 0.5 ? 'conf-med' : 'conf-low';
+    return `<div class="rule-row ${r._state}" id="rr-${i}">
+      <span class="conf-dot ${cc}" style="margin-top:3px;" title="${Math.round(r.confidence*100)}%"></span>
+      <div>
+        <div class="rule-text-line">${esc(r.rule||'')}</div>
+        <div class="rule-meta-line">${esc(r.category||'')}${r.source_hint ? ' · ' + esc(r.source_hint) : ''}</div>
+      </div>
+      <div class="field-actions">
+        <button class="fp-btn accept ${r._state==='accepted'?'active':''}" onclick="setRuleState(${i},'accepted')">✓</button>
+        <button class="fp-btn reject ${r._state==='rejected'?'active':''}" onclick="setRuleState(${i},'rejected')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
 
-  init();
+  updateRuleSummary();
+}
+
+function setRuleState(i, state) {
+  if (!allRules[i]) return;
+  allRules[i]._state = state;
+  const row = document.getElementById('rr-'+i);
+  if (row) {
+    row.className = 'rule-row ' + state;
+    row.querySelectorAll('.fp-btn').forEach(b => b.classList.remove('active'));
+    const ab = row.querySelector('.fp-btn.'+state); if (ab) ab.classList.add('active');
+  }
+  updateRuleSummary();
+  updateReviewSummary();
+}
+
+function updateRuleSummary() {
+  const acc = allRules.filter(r => r._state === 'accepted').length;
+  const el = document.getElementById('rules-summary');
+  if (el) el.textContent = `${acc} of ${allRules.length} rules accepted`;
+}
+
+function acceptAllRules() {
+  allRules.forEach((_, i) => setRuleState(i, 'accepted'));
+}
+
+function updateReviewSummary() {
+  const fa = allFieldProposals.filter(p => p._state === 'accepted').length;
+  const ra = allRules.filter(r => r._state === 'accepted').length;
+  const el = document.getElementById('review-summary-header');
+  if (el) el.textContent = `${fa} field${fa!==1?'s':''} · ${ra} rule${ra!==1?'s':''} accepted`;
+  const ss = document.getElementById('save-summary');
+  if (ss) ss.textContent = `${fa + ra} item${fa+ra!==1?'s':''} will be saved`;
+}
+
+// ── Save to brand kit ─────────────────────────────────────────
+async function saveToKit() {
+  const acceptedFields = allFieldProposals.filter(p => p._state === 'accepted').map(p => ({
+    field_id: p.field_id, proposed_value: String(p.proposed_value||''), source: p.source || p._cardId
+  }));
+  const acceptedRules = allRules.filter(r => r._state === 'accepted').map(r => ({
+    rule: r.rule, category: r.category, confidence: r.confidence
+  }));
+
+  if (!acceptedFields.length && !acceptedRules.length) {
+    showToast('Accept at least one item to save', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('save-btn');
+  setLoading(btn, true);
+  try {
+    const result = await api.post('/import/apply', { fields: acceptedFields, rules: acceptedRules });
+    showToast(`Saved ${result.applied_fields.length} fields — opening Brand Kit…`, 'success');
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+  } catch (e) {
+    showToast(e.message || 'Save failed', 'error');
+    setLoading(btn, false);
+  }
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+function logout() { clearSession(); window.location.href = 'login.html'; }
+function esc(str) { return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+init();
 </script>
 </body>
 </html>

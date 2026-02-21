@@ -113,6 +113,56 @@
     .logo-upload-clear:hover { color: var(--black); }
     .logo-upload-area.has-image .logo-upload-clear { display: block; }
 
+    /* ── Onboarding completion bar ── */
+    .completion-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 0 18px; font-size: 12px; color: var(--gray-500);
+    }
+    .completion-bar-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+    .completion-bar-score { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--black); }
+    .completion-bar a {
+      margin-left: auto; color: var(--gray-400); text-decoration: none; font-size: 11px;
+      font-family: var(--font-mono);
+    }
+    .completion-bar a:hover { color: var(--black); }
+
+    /* ── Logo colour variants grid ── */
+    .logo-variants-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 4px;
+    }
+    .logo-variant-slot { display: flex; flex-direction: column; gap: 5px; }
+    .variant-slot-label {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500);
+    }
+    .logo-variant-slot .logo-upload-area { min-height: 70px; padding: 8px; }
+    .logo-variant-slot .logo-upload-area img { max-height: 40px; max-width: 90%; }
+    .logo-variant-slot .logo-upload-label { font-size: 11px; }
+    .logo-variant-slot .logo-upload-sub { display: none; }
+    .logo-variant-slot input[type="text"] { font-size: 11px; color: var(--gray-600); }
+
+    /* ── Logo misuse examples ── */
+    .dont-examples-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .dont-example-card {
+      display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start;
+      border: var(--border); border-radius: var(--radius); padding: 12px; background: var(--gray-50);
+    }
+    .dont-img-wrap { position: relative; }
+    .dont-img-wrap .logo-upload-area { min-height: 80px; padding: 8px; }
+    .dont-img-wrap .logo-upload-area img { max-height: 50px; max-width: 90%; }
+    .dont-img-wrap .logo-upload-label { font-size: 11px; }
+    .dont-img-wrap .logo-upload-sub { display: none; }
+    .dont-badge {
+      display: inline-block; background: #ef4444; color: #fff; border-radius: 3px;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+      padding: 2px 6px; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .remove-dont-btn {
+      display: block; margin-top: 8px; font-size: 11px; font-family: var(--font-mono);
+      color: var(--gray-400); background: none; border: none; cursor: pointer; padding: 0;
+    }
+    .remove-dont-btn:hover { color: #ef4444; }
+
     /* AI-learned rules */
     .learned-rules-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .learned-rule-item {
@@ -384,6 +434,31 @@
     }
     .audience-card-remove:hover { color: var(--black); }
     .audience-card .form-grid { margin-top: 0; }
+
+    /* ── Onboarding resume prompt ── */
+    .ob-resume-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.32); z-index: 600;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .ob-resume-card {
+      background: var(--white); border-radius: var(--radius-lg); padding: 32px 28px;
+      max-width: 420px; width: 100%; box-shadow: var(--shadow-lg);
+    }
+    .ob-resume-icon { font-size: 28px; margin-bottom: 12px; }
+    .ob-resume-title { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .ob-resume-sub { font-size: 13px; color: var(--gray-600); line-height: 1.55; margin-bottom: 24px; }
+    .ob-resume-actions { display: flex; flex-direction: column; gap: 10px; }
+    .ob-resume-btn-primary {
+      width: 100%; padding: 12px; background: var(--black); color: var(--white);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      border: none; border-radius: var(--radius); cursor: pointer; transition: opacity 0.15s;
+    }
+    .ob-resume-btn-primary:hover { opacity: 0.85; }
+    .ob-resume-btn-skip {
+      width: 100%; padding: 10px; background: none; color: var(--gray-500);
+      font-size: 12px; border: none; cursor: pointer; transition: color 0.12s;
+    }
+    .ob-resume-btn-skip:hover { color: var(--black); }
   </style>
 </head>
 <body>
@@ -403,10 +478,16 @@
     </div>
 
     <div class="sidebar-section" style="margin-top: 16px;">
+      <div class="sidebar-label">Build</div>
+      <nav class="sidebar-nav">
+        <a href="moodboard.html">Moodboard</a>
+        <a href="learn-from-samples.html">Import Brand</a>
+      </nav>
+    </div>
+    <div class="sidebar-section" style="margin-top: 16px;">
       <div class="sidebar-label">Integrate</div>
       <nav class="sidebar-nav">
         <a href="#" onclick="showExtensionInstructions()">Extension Setup</a>
-        <a href="learn-from-samples.html">Learn from Docs</a>
       </nav>
     </div>
 
@@ -523,6 +604,14 @@
     <div class="kit-section-content">
 
     <!-- ── 0. BRAND FOUNDATION ───────────────────────────────── -->
+    <!-- Onboarding completion bar — shown only after onboarding -->
+    <div class="completion-bar" id="completion-bar" style="display:none;">
+      <span class="completion-bar-dot"></span>
+      <span>Quick setup complete</span>
+      <span class="completion-bar-score" id="completion-score"></span>
+      <a href="#" onclick="showSection('brand-foundation'); return false;">Add more detail to strengthen enforcement →</a>
+    </div>
+
     <div class="form-section section-anchor" id="brand-foundation">
       <div class="form-section-header"><h2>Brand Foundation</h2></div>
       <div class="form-section-body">
@@ -794,8 +883,74 @@
             <input type="text" id="logo_min_size" placeholder="Digital: 120px wide. Print: 30mm wide. Below this, use icon only.">
           </div>
           <div class="form-group full-width">
-            <label>Colour Variants Available <span class="label-hint">— press Enter to add</span></label>
-            <div class="tag-input-container" id="logo-variants-input"></div>
+            <label>Logo Colour Variants <span class="label-hint">— upload each version and note when to use it</span></label>
+            <div class="logo-variants-grid">
+              <div class="logo-variant-slot">
+                <span class="variant-slot-label">Dark</span>
+                <div class="logo-upload-area" id="logo-variant-dark-area" onclick="triggerVariantUpload('dark', event)">
+                  <span class="logo-upload-clear" onclick="clearVariantUpload('dark', event)">×</span>
+                  <img id="logo-variant-dark-img" alt="">
+                  <div class="logo-upload-placeholder" id="logo-variant-dark-ph">
+                    <div class="logo-upload-icon">↑</div>
+                    <div class="logo-upload-label">Upload</div>
+                  </div>
+                </div>
+                <input type="file" id="logo-variant-dark-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleVariantUpload('dark', this)">
+                <input type="text" id="logo_variant_dark_usage" placeholder="e.g. Use on white/light backgrounds">
+              </div>
+              <div class="logo-variant-slot">
+                <span class="variant-slot-label">Light / Reversed</span>
+                <div class="logo-upload-area" id="logo-variant-light-area" onclick="triggerVariantUpload('light', event)">
+                  <span class="logo-upload-clear" onclick="clearVariantUpload('light', event)">×</span>
+                  <img id="logo-variant-light-img" alt="">
+                  <div class="logo-upload-placeholder" id="logo-variant-light-ph">
+                    <div class="logo-upload-icon">↑</div>
+                    <div class="logo-upload-label">Upload</div>
+                  </div>
+                </div>
+                <input type="file" id="logo-variant-light-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleVariantUpload('light', this)">
+                <input type="text" id="logo_variant_light_usage" placeholder="e.g. Use on dark/coloured backgrounds">
+              </div>
+              <div class="logo-variant-slot">
+                <span class="variant-slot-label">Positive</span>
+                <div class="logo-upload-area" id="logo-variant-positive-area" onclick="triggerVariantUpload('positive', event)">
+                  <span class="logo-upload-clear" onclick="clearVariantUpload('positive', event)">×</span>
+                  <img id="logo-variant-positive-img" alt="">
+                  <div class="logo-upload-placeholder" id="logo-variant-positive-ph">
+                    <div class="logo-upload-icon">↑</div>
+                    <div class="logo-upload-label">Upload</div>
+                  </div>
+                </div>
+                <input type="file" id="logo-variant-positive-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleVariantUpload('positive', this)">
+                <input type="text" id="logo_variant_positive_usage" placeholder="e.g. Full colour, standard use">
+              </div>
+              <div class="logo-variant-slot">
+                <span class="variant-slot-label">Negative</span>
+                <div class="logo-upload-area" id="logo-variant-negative-area" onclick="triggerVariantUpload('negative', event)">
+                  <span class="logo-upload-clear" onclick="clearVariantUpload('negative', event)">×</span>
+                  <img id="logo-variant-negative-img" alt="">
+                  <div class="logo-upload-placeholder" id="logo-variant-negative-ph">
+                    <div class="logo-upload-icon">↑</div>
+                    <div class="logo-upload-label">Upload</div>
+                  </div>
+                </div>
+                <input type="file" id="logo-variant-negative-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleVariantUpload('negative', this)">
+                <input type="text" id="logo_variant_negative_usage" placeholder="e.g. White version, dark backgrounds only">
+              </div>
+              <div class="logo-variant-slot">
+                <span class="variant-slot-label">Monochrome</span>
+                <div class="logo-upload-area" id="logo-variant-mono-area" onclick="triggerVariantUpload('mono', event)">
+                  <span class="logo-upload-clear" onclick="clearVariantUpload('mono', event)">×</span>
+                  <img id="logo-variant-mono-img" alt="">
+                  <div class="logo-upload-placeholder" id="logo-variant-mono-ph">
+                    <div class="logo-upload-icon">↑</div>
+                    <div class="logo-upload-label">Upload</div>
+                  </div>
+                </div>
+                <input type="file" id="logo-variant-mono-file" accept=".svg,.png,.jpg,.jpeg,.webp" style="display:none" onchange="handleVariantUpload('mono', this)">
+                <input type="text" id="logo_variant_mono_usage" placeholder="e.g. Single-colour print, embroidery">
+              </div>
+            </div>
           </div>
           <div class="form-group full-width">
             <label>Approved Background Colours <span class="label-hint">— colours the logo may sit on (press Enter)</span></label>
@@ -804,6 +959,11 @@
           <div class="form-group full-width">
             <label>What You Must Never Do <span class="label-hint">— one rule per line</span></label>
             <textarea id="logo_dont_dos" rows="4" placeholder="Never stretch or distort the logo&#10;Never rotate it&#10;Never add drop shadows or effects&#10;Never change the logo colours&#10;Never place it on a busy or patterned background&#10;Never outline or add a stroke"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Logo Misuse Examples <span class="label-hint">— upload visual examples of incorrect usage</span></label>
+            <div class="dont-examples-wrap" id="dont-examples-wrap"></div>
+            <button class="add-row-btn" onclick="addDontExample()" style="margin-top:8px;">+ Add misuse example</button>
           </div>
           <div class="form-group full-width">
             <label>File Formats</label>
@@ -1578,8 +1738,10 @@
   requireAuth();
 
   let currentKit = null;
-  let bannedWordsInput, approvedFontsInput, legalPhrasesInput, logoVariantsInput, logoBgInput, illusLibsInput, socialHashtagsInput, videoPlatformsInput;
-  let logoImages = {};  // in-memory store: { primary, secondary, icon, wordmark } as base64 data URLs
+  let bannedWordsInput, approvedFontsInput, legalPhrasesInput, logoBgInput, illusLibsInput, socialHashtagsInput, videoPlatformsInput;
+  let logoImages = {};     // { primary, secondary, icon, wordmark } as base64
+  let variantImages = {};  // { dark, light, positive, negative, mono } as base64
+  let dontExamples = [];   // [{ image: base64|null, reason: "" }]
   let brandValues = [];
   let customSections = [];
 
@@ -1601,7 +1763,7 @@
     'brand-foundation': ['brand_vision', 'brand_positioning', 'brand_differentiators', 'brand_audience_secondary', 'brand_is_not', 'brand_archetype'],
     'voice-tone':       ['tone_concise', 'reading_level', 'emoji_policy', 'exclamation_policy', 'active_voice', 'oxford_comma', 'british_english', 'tone_context_rules'],
     'terminology':      ['preferred_alternatives', 'customer_term', 'number_rules'],
-    'logo':             ['logo-secondary-area', 'logo-icon-area', 'logo-wordmark-area', 'logo_min_size', 'logo-variants-input', 'logo-bg-input', 'logo_file_formats', 'logo_rules'],
+    'logo':             ['logo-secondary-area', 'logo-icon-area', 'logo-wordmark-area', 'logo_min_size', 'logo-bg-input', 'logo_file_formats', 'logo_rules'],
     'colours':          ['secondary-colours', 'accent-colours', 'neutral-colours', 'sem_success', 'colour_usage_rules', 'colour_forbidden_combos', 'colour_accessible_pairs', 'chart_colors'],
     'typography':       ['type_secondary', 'type_mono', 'type_fallbacks', 'type_max_line', 'type_licensing', 'type-scale-body', 'approved-fonts-input'],
     'imagery':          ['imagery_subjects', 'imagery_colour', 'imagery_sources', 'imagery_ratios', 'imagery_composition'],
@@ -1821,6 +1983,120 @@
     logoImages[key] = null;
   }
 
+  // ── Logo Colour Variants ────────────────────────────────────
+  function triggerVariantUpload(key, e) {
+    if (e.target.classList.contains('logo-upload-clear')) return;
+    document.getElementById(`logo-variant-${key}-file`).click();
+  }
+  function handleVariantUpload(key, input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { showToast('File too large — max 2 MB', 'error'); return; }
+    const reader = new FileReader();
+    reader.onload = e => setVariantPreview(key, e.target.result);
+    reader.readAsDataURL(file);
+    input.value = '';
+  }
+  function setVariantPreview(key, dataUrl) {
+    const area = document.getElementById(`logo-variant-${key}-area`);
+    const img  = document.getElementById(`logo-variant-${key}-img`);
+    const ph   = document.getElementById(`logo-variant-${key}-ph`);
+    if (!area) return;
+    img.src = dataUrl;
+    ph.style.display = 'none';
+    area.classList.add('has-image');
+    variantImages[key] = dataUrl;
+  }
+  function clearVariantUpload(key, e) {
+    e.stopPropagation();
+    const area = document.getElementById(`logo-variant-${key}-area`);
+    const img  = document.getElementById(`logo-variant-${key}-img`);
+    const ph   = document.getElementById(`logo-variant-${key}-ph`);
+    img.src = '';
+    ph.style.display = '';
+    area.classList.remove('has-image');
+    variantImages[key] = null;
+  }
+
+  // ── Logo Misuse Examples ────────────────────────────────────
+  function renderDontExamples() {
+    const wrap = document.getElementById('dont-examples-wrap');
+    if (!wrap) return;
+    wrap.innerHTML = dontExamples.map((ex, i) => `
+      <div class="dont-example-card">
+        <div class="dont-img-wrap">
+          <span class="dont-badge">✕ DON'T</span>
+          <div class="logo-upload-area" id="dont-${i}-area" onclick="triggerDontUpload(${i}, event)">
+            <span class="logo-upload-clear" onclick="clearDontUpload(${i}, event)">×</span>
+            <img id="dont-${i}-img" src="${ex.image || ''}" alt="" ${ex.image ? '' : 'style="display:none"'}>
+            <div class="logo-upload-placeholder" id="dont-${i}-ph" ${ex.image ? 'style="display:none"' : ''}>
+              <div class="logo-upload-icon">↑</div>
+              <div class="logo-upload-label">Bad example</div>
+            </div>
+          </div>
+          ${ex.image ? `<script>document.getElementById('dont-${i}-area').classList.add('has-image');<\/script>` : ''}
+          <input type="file" id="dont-${i}-file" accept=".png,.jpg,.jpeg,.webp" style="display:none" onchange="handleDontUpload(${i}, this)">
+        </div>
+        <div>
+          <textarea rows="3" placeholder="Describe what's wrong — e.g. Never stretch or distort the logo horizontally"
+            oninput="dontExamples[${i}].reason = this.value">${escapeHtml(ex.reason)}</textarea>
+          <button class="remove-dont-btn" onclick="removeDontExample(${i})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  function addDontExample() {
+    dontExamples.push({ image: null, reason: '' });
+    renderDontExamples();
+  }
+  function removeDontExample(idx) {
+    dontExamples.splice(idx, 1);
+    renderDontExamples();
+  }
+  function triggerDontUpload(idx, e) {
+    if (e.target.classList.contains('logo-upload-clear')) return;
+    document.getElementById(`dont-${idx}-file`).click();
+  }
+  function handleDontUpload(idx, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      dontExamples[idx].image = e.target.result;
+      renderDontExamples();
+    };
+    reader.readAsDataURL(file);
+    input.value = '';
+  }
+  function clearDontUpload(idx, e) {
+    e.stopPropagation();
+    dontExamples[idx].image = null;
+    renderDontExamples();
+  }
+
+  // ── Onboarding completion bar ───────────────────────────────
+  function initCompletionBar(user, kit) {
+    if (!user || !user.onboarding_complete) return;
+    const score = computeBrandScore(kit);
+    const bar = document.getElementById('completion-bar');
+    const scoreEl = document.getElementById('completion-score');
+    if (bar) bar.style.display = 'flex';
+    if (scoreEl) scoreEl.textContent = `· Brand score ${score}`;
+  }
+
+  function computeBrandScore(kit) {
+    let s = 20;
+    if (kit.company_name_usage) s += 15;
+    if (kit.banned_words && kit.banned_words.length) s += 15;
+    if (kit.primary_color) s += 10;
+    if (kit.customer_term) s += 5;
+    if (kit.tone_formal !== undefined && kit.tone_formal !== 50) s += 5;
+    if (kit.brand_foundation && kit.brand_foundation.mission) s += 15;
+    if (kit.logo_system && kit.logo_system.primary_image) s += 10;
+    if (kit.extended_colours && kit.extended_colours.primary && kit.extended_colours.primary.length) s += 5;
+    return Math.min(s, 100);
+  }
+
   const TYPE_SCALE_LEVELS = ['H1','H2','H3','H4','H5','H6','Body','Caption','Label','Small'];
   const SPACING_VALUES = ['2','4','6','8','12','16','20','24','32','40','48','64','80','96','128'];
 
@@ -1856,6 +2132,21 @@
         currentKit = kits[0];
       }
       populateForm(currentKit);
+      initCompletionBar(user, currentKit);
+
+      // Prompt users who haven't finished onboarding
+      if (user && !user.onboarding_complete) {
+        // Re-verify with server in case localStorage is stale
+        try {
+          const meRes = await api.get('/auth/me');
+          if (meRes.user && !meRes.user.onboarding_complete) {
+            showOnboardingPrompt();
+          }
+        } catch (_) {
+          // Fall back to localStorage value
+          if (!user.onboarding_complete) showOnboardingPrompt();
+        }
+      }
     } catch (e) {
       const msg = e.message || '';
       if (msg.includes('401') || msg.includes('authenticated') || msg.includes('token')) {
@@ -2270,15 +2561,27 @@
     val('logo_file_formats', logo.file_formats || '');
     val('logo_rules', kit.logo_rules || '');
 
-    logoVariantsInput = initTagInput('logo-variants-input', logo.colour_variants || []);
     logoBgInput = initTagInput('logo-bg-input', logo.approved_backgrounds || []);
 
-    // Logo images
+    // Logo images (primary/secondary/icon/wordmark)
     logoImages = {};
     ['primary', 'secondary', 'icon', 'wordmark'].forEach(key => {
       const saved = logo[`${key}_image`];
       if (saved) setLogoPreview(key, saved);
     });
+
+    // Logo colour variants
+    variantImages = {};
+    const variants = logo.variants || {};
+    ['dark', 'light', 'positive', 'negative', 'mono'].forEach(key => {
+      const vd = variants[key] || {};
+      if (vd.image) setVariantPreview(key, vd.image);
+      val(`logo_variant_${key}_usage`, vd.usage || '');
+    });
+
+    // Logo misuse examples
+    dontExamples = (logo.dont_use_examples || []).map(d => ({ image: d.image || null, reason: d.reason || '' }));
+    renderDontExamples();
 
     // AI-learned rules
     const learned = kit.learned_custom_rules || [];
@@ -2510,7 +2813,6 @@
         wordmark: v('logo_wordmark_desc'),
         clear_space: v('logo_clear_space'),
         min_size: v('logo_min_size'),
-        colour_variants: logoVariantsInput ? logoVariantsInput.getTags() : [],
         approved_backgrounds: logoBgInput ? logoBgInput.getTags() : [],
         dont_dos: v('logo_dont_dos').split('\n').filter(Boolean),
         file_formats: v('logo_file_formats'),
@@ -2518,6 +2820,14 @@
         secondary_image: logoImages.secondary || null,
         icon_image: logoImages.icon || null,
         wordmark_image: logoImages.wordmark || null,
+        variants: {
+          dark:     { image: variantImages.dark     || null, usage: v('logo_variant_dark_usage') },
+          light:    { image: variantImages.light    || null, usage: v('logo_variant_light_usage') },
+          positive: { image: variantImages.positive || null, usage: v('logo_variant_positive_usage') },
+          negative: { image: variantImages.negative || null, usage: v('logo_variant_negative_usage') },
+          mono:     { image: variantImages.mono     || null, usage: v('logo_variant_mono_usage') },
+        },
+        dont_use_examples: dontExamples.map(d => ({ image: d.image || null, reason: d.reason })),
       },
 
       // Extended colours
@@ -2782,6 +3092,24 @@
     } catch (e) { showToast(e.message, 'error'); }
   }
 
+  // ── Onboarding resume prompt ──────────────────────────────────
+  function showOnboardingPrompt() {
+    // Only show once per session (dismiss is stored in sessionStorage)
+    if (sessionStorage.getItem('ob_prompt_dismissed') === '1') return;
+    const overlay = document.getElementById('ob-resume-overlay');
+    if (overlay) overlay.style.display = 'flex';
+  }
+
+  function dismissOnboardingPrompt() {
+    sessionStorage.setItem('ob_prompt_dismissed', '1');
+    const overlay = document.getElementById('ob-resume-overlay');
+    if (overlay) overlay.style.display = 'none';
+  }
+
+  function goToOnboarding() {
+    window.location.href = 'onboarding.html';
+  }
+
   function logout() {
     clearSession();
     window.location.href = 'login.html';
@@ -2793,5 +3121,19 @@
 
   init();
 </script>
+
+<!-- Onboarding resume prompt (shown when onboarding_complete is false) -->
+<div id="ob-resume-overlay" class="ob-resume-overlay" style="display:none;">
+  <div class="ob-resume-card">
+    <div class="ob-resume-icon">✦</div>
+    <h2 class="ob-resume-title">Complete your brand setup</h2>
+    <p class="ob-resume-sub">You're 2 minutes away from having your brand voice enforced across every tool your team uses. Want to finish the quick setup now?</p>
+    <div class="ob-resume-actions">
+      <button class="ob-resume-btn-primary" onclick="goToOnboarding()">Yes, complete setup →</button>
+      <button class="ob-resume-btn-skip" onclick="dismissOnboardingPrompt()">Skip for now — I'll do it later</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

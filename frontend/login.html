@@ -108,7 +108,7 @@
     try {
       const data = await api.post('/auth/login', { email, password });
       saveSession(data);
-      window.location.href = 'dashboard.html';
+      window.location.href = data.user.onboarding_complete ? 'dashboard.html' : 'onboarding.html';
     } catch (e) {
       showToast(e.message, 'error');
       setLoading(btn, false);
@@ -126,7 +126,7 @@
     try {
       const data = await api.post('/auth/signup', { company_name, email, password });
       saveSession(data);
-      window.location.href = 'dashboard.html';
+      window.location.href = 'onboarding.html';
     } catch (e) {
       showToast(e.message, 'error');
       setLoading(btn, false);

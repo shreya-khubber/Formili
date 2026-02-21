@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formili — Get Started</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --accent: #0066FF;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --radius: 8px;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    /* ── Card ── */
+    .ob-card {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+    }
+
+    /* ── Dot progress ── */
+    .ob-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+    .ob-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1.5px solid var(--gray-200);
+      transition: all 0.2s ease;
+    }
+    .ob-dot.done { background: var(--black); border-color: var(--black); }
+    .ob-dot.active { background: var(--black); border-color: var(--black); }
+
+    /* ── Steps container ── */
+    .ob-steps {
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+    }
+    .ob-step {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      transition: transform 250ms ease, opacity 250ms ease;
+      padding: 0 2px;
+    }
+    .ob-step.active  { transform: translateX(0);     opacity: 1; pointer-events: all; }
+    .ob-step.before  { transform: translateX(-110%); opacity: 0; pointer-events: none; }
+    .ob-step.after   { transform: translateX(110%);  opacity: 0; pointer-events: none; }
+
+    /* ── Step content typography ── */
+    .ob-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .ob-heading {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .ob-sub {
+      font-size: 15px;
+      color: var(--gray-500);
+      line-height: 1.55;
+      margin-bottom: 32px;
+    }
+
+    /* ── Inputs ── */
+    .ob-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      outline: none;
+      color: var(--black);
+      background: var(--white);
+      transition: border-color 0.15s;
+      margin-bottom: 12px;
+    }
+    .ob-input:focus { border-color: var(--black); }
+    .ob-input-hint {
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-top: -4px;
+      margin-bottom: 0;
+    }
+
+    /* ── Pill buttons (step 3) ── */
+    .ob-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .ob-pill {
+      padding: 16px 20px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+    .ob-pill:hover { border-color: var(--black); color: var(--black); }
+    .ob-pill.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ── Slider (step 4) ── */
+    .ob-slider { width: 100%; height: 4px; cursor: pointer; margin: 8px 0; accent-color: var(--black); }
+    .ob-slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--gray-400);
+      margin-top: 8px;
+    }
+    .ob-tone-hint {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-top: 20px;
+      line-height: 1.5;
+      min-height: 44px;
+      transition: opacity 0.2s;
+    }
+
+    /* ── Nav buttons ── */
+    .ob-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 36px;
+      gap: 12px;
+    }
+    .ob-btn-primary {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 28px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .ob-btn-primary:hover { opacity: 0.85; }
+    .ob-btn-primary:disabled { opacity: 0.4; cursor: default; }
+    .ob-btn-back {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--gray-400);
+      cursor: pointer;
+      padding: 8px 0;
+      transition: color 0.15s;
+    }
+    .ob-btn-back:hover { color: var(--black); }
+
+    /* ── Welcome step ── */
+    .ob-welcome-btn {
+      display: block;
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.15s;
+    }
+    .ob-welcome-btn:hover { opacity: 0.85; }
+    .ob-skip-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--gray-400);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ob-skip-link:hover { color: var(--gray-600); }
+
+    /* ── Init overlay (shown while auth check runs) ── */
+    #ob-init-overlay {
+      position: fixed; inset: 0;
+      background: var(--white);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 14px; z-index: 999;
+    }
+    #ob-init-overlay .ob-init-spinner {
+      width: 28px; height: 28px;
+      border: 2.5px solid var(--gray-200);
+      border-top-color: var(--black);
+      border-radius: 50%;
+      animation: ob-spin 0.7s linear infinite;
+    }
+    @keyframes ob-spin { to { transform: rotate(360deg); } }
+    #ob-init-overlay .ob-init-label {
+      font-family: var(--font-mono);
+      font-size: 11px; color: var(--gray-400);
+      letter-spacing: 0.08em;
+    }
+    #ob-init-overlay .ob-init-error {
+      display: none;
+      font-size: 13px; color: #dc2626;
+      text-align: center; max-width: 340px;
+      line-height: 1.5; padding: 0 24px;
+    }
+    #ob-init-overlay .ob-init-retry {
+      display: none;
+      background: var(--black); color: var(--white);
+      border: none; border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 11px;
+      padding: 9px 18px; cursor: pointer; letter-spacing: 0.04em;
+    }
+
+    /* ── Completion screen ── */
+    #step-complete { display: none; }
+    .ob-check {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: #dcfce7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .ob-complete-heading {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .ob-complete-sub {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 28px;
+    }
+
+    /* ── Live demo ── */
+    .ob-demo {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .ob-demo-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .ob-demo-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--gray-600);
+    }
+    .ob-violation {
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 3px;
+      padding: 1px 4px;
+      position: relative;
+      cursor: default;
+    }
+    .ob-violation.severe {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .ob-score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .ob-score-bad { color: #dc2626; font-weight: 700; }
+    .ob-score-good { color: #16a34a; font-weight: 700; }
+
+    /* ── Extension CTA ── */
+    .ob-ext-section {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .ob-ext-heading {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .ob-ext-body {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .ob-ext-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .ob-ext-btn {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 20px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .ob-ext-btn:hover { opacity: 0.85; }
+    .ob-later-link {
+      font-size: 13px;
+      color: var(--gray-400);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .ob-later-link:hover { color: var(--black); }
+  </style>
+</head>
+<body>
+
+<!-- Auth-check overlay — hidden as soon as init() resolves -->
+<div id="ob-init-overlay">
+  <div class="ob-init-spinner"></div>
+  <span class="ob-init-label">Getting ready…</span>
+  <span class="ob-init-error" id="ob-init-error"></span>
+  <button class="ob-init-retry" id="ob-init-retry" onclick="window.location.href='login.html'">Go to login →</button>
+</div>
+
+<div class="ob-card">
+
+  <!-- Dot progress (5 dots, hidden on welcome) -->
+  <div class="ob-dots" id="ob-dots">
+    <span class="ob-dot" id="dot-1"></span>
+    <span class="ob-dot" id="dot-2"></span>
+    <span class="ob-dot" id="dot-3"></span>
+    <span class="ob-dot" id="dot-4"></span>
+    <span class="ob-dot" id="dot-5"></span>
+  </div>
+
+  <!-- Steps -->
+  <div class="ob-steps" id="ob-steps">
+
+    <!-- Step 1: Welcome -->
+    <div class="ob-step active" id="step-1">
+      <p class="ob-label">Formili</p>
+      <h1 class="ob-heading">Welcome to Formili.</h1>
+      <p class="ob-sub">Get your brand enforcer running in 2 minutes.</p>
+      <button class="ob-welcome-btn" onclick="goNext()">Get started →</button>
+      <a class="ob-skip-link" onclick="skipOnboarding()">
+        Already have a brand book? Skip to full editor →
+      </a>
+    </div>
+
+    <!-- Step 2: Company name -->
+    <div class="ob-step after" id="step-2">
+      <p class="ob-label">Step 1 of 5</p>
+      <h2 class="ob-heading">What is your company name?</h2>
+      <input class="ob-input" type="text" id="ob-company-name"
+        placeholder="e.g. Formili"
+        autofocus>
+      <p class="ob-sub" style="margin-bottom:16px;">How should it always be written?</p>
+      <input class="ob-input" type="text" id="ob-company-usage"
+        placeholder="e.g. Always Formili — never formili or FORMILI">
+      <p class="ob-input-hint">This becomes a core enforcement rule for your whole team.</p>
+    </div>
+
+    <!-- Step 3: Customer term -->
+    <div class="ob-step after" id="step-3">
+      <p class="ob-label">Step 2 of 5</p>
+      <h2 class="ob-heading">What do you call your customers?</h2>
+      <p class="ob-sub">Pick one — this will be enforced across all team writing.</p>
+      <div class="ob-pills">
+        <button class="ob-pill" onclick="selectTerm(this,'clients')">Clients</button>
+        <button class="ob-pill active" onclick="selectTerm(this,'customers')">Customers</button>
+        <button class="ob-pill" onclick="selectTerm(this,'users')">Users</button>
+        <button class="ob-pill" onclick="selectTerm(this,'members')">Members</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Tone -->
+    <div class="ob-step after" id="step-4">
+      <p class="ob-label">Step 3 of 5</p>
+      <h2 class="ob-heading">How formal is your brand voice?</h2>
+      <p class="ob-sub" style="margin-bottom:24px;">Drag the slider to set your tone.</p>
+      <input class="ob-slider" type="range" id="ob-tone" min="0" max="100" value="50"
+        oninput="updateToneHint(this.value)">
+      <div class="ob-slider-labels"><span>Casual</span><span>Formal</span></div>
+      <p class="ob-tone-hint" id="ob-tone-hint">Balanced — professional but human.</p>
+    </div>
+
+    <!-- Step 5: Banned words -->
+    <div class="ob-step after" id="step-5">
+      <p class="ob-label">Step 4 of 5</p>
+      <h2 class="ob-heading">Any words your team should never use?</h2>
+      <input class="ob-input" type="text" id="ob-banned"
+        placeholder="e.g. leverage, circle back, synergy, cheap"
+        style="margin-top:12px;">
+      <p class="ob-input-hint">Separate with commas. You can always add more later.</p>
+    </div>
+
+  </div>
+
+  <!-- Nav (hidden on welcome step) -->
+  <div class="ob-nav" id="ob-nav" style="display:none;">
+    <button class="ob-btn-back" id="ob-back" onclick="goBack()">← Back</button>
+    <button class="ob-btn-primary" id="ob-next" onclick="goNext()">Next →</button>
+  </div>
+
+</div>
+
+<!-- Completion screen (full card replacement) -->
+<div id="step-complete" class="ob-card">
+  <div class="ob-check">✓</div>
+  <h2 class="ob-complete-heading">Your brand enforcer is live.</h2>
+  <p class="ob-complete-sub">Here's a preview of what Formili catches in real writing.</p>
+
+  <div class="ob-demo">
+    <span class="ob-demo-label">Live enforcement demo</span>
+    <div class="ob-demo-text" id="ob-demo-text"></div>
+    <div class="ob-score-row">
+      <span>Brand score on this text: <span class="ob-score-bad" id="ob-score-counter">38</span></span>
+      <span>After fixes: <span class="ob-score-good">94</span></span>
+    </div>
+  </div>
+
+  <div class="ob-ext-section">
+    <h3 class="ob-ext-heading">Next: Install the Chrome extension</h3>
+    <p class="ob-ext-body">Formili catches violations as you type in Gmail, Docs, Notion, and everywhere your team writes.</p>
+    <div class="ob-ext-actions">
+      <a class="ob-ext-btn" href="#" onclick="installExtension()">Install extension →</a>
+      <a class="ob-later-link" href="dashboard.html">Do this later →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = 'http://localhost:8001';
+
+// ── State ────────────────────────────────────────────────────
+let step = 1;
+const TOTAL_STEPS = 5;
+let selectedTerm = 'customers';
+
+const obData = {
+  companyName: '',
+  companyUsage: '',
+  customerTerm: 'customers',
+  tone: 50,
+  bannedWords: [],
+};
+
+// ── Session ───────────────────────────────────────────────────
+function getSession() {
+  const token = localStorage.getItem('bve_token');
+  let user = null, company = null;
+  try { user = JSON.parse(localStorage.getItem('bve_user') || 'null'); } catch (_) { localStorage.removeItem('bve_user'); }
+  try { company = JSON.parse(localStorage.getItem('bve_company') || 'null'); } catch (_) { localStorage.removeItem('bve_company'); }
+  return { token, user, company };
+}
+
+function showInitError(msg) {
+  const overlay = document.getElementById('ob-init-overlay');
+  const spinner = overlay.querySelector('.ob-init-spinner');
+  const label = overlay.querySelector('.ob-init-label');
+  const errEl = document.getElementById('ob-init-error');
+  const retry = document.getElementById('ob-init-retry');
+  spinner.style.display = 'none';
+  label.style.display = 'none';
+  errEl.style.display = 'block';
+  errEl.textContent = msg;
+  retry.style.display = 'block';
+}
+
+function dismissInitOverlay() {
+  const overlay = document.getElementById('ob-init-overlay');
+  if (overlay) overlay.style.display = 'none';
+}
+
+function setOverlayStatus(msg) {
+  const lbl = document.querySelector('#ob-init-overlay .ob-init-label');
+  if (lbl) lbl.textContent = msg;
+}
+
+window.onerror = (msg, src, line) => {
+  showInitError('JS Error: ' + msg + ' (line ' + line + ')');
+};
+window.onunhandledrejection = (e) => {
+  showInitError('Unhandled error: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)));
+};
+
+async function init() {
+  const { token } = getSession();
+
+  if (!token) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  setOverlayStatus('Connecting to server…');
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const res = await fetch(API_BASE + '/auth/me', {
+      headers: { 'Authorization': 'Bearer ' + token },
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) {
+      if (res.status === 401) {
+        ['bve_token', 'bve_user', 'bve_company'].forEach(k => localStorage.removeItem(k));
+        window.location.href = 'login.html';
+        return;
+      }
+      throw new Error('Server returned ' + res.status);
+    }
+
+    const me = await res.json();
+    localStorage.setItem('bve_user', JSON.stringify(me.user));
+    localStorage.setItem('bve_company', JSON.stringify(me.company));
+
+    if (me.user && me.user.onboarding_complete) {
+      window.location.href = 'dashboard.html';
+      return;
+    }
+
+    dismissInitOverlay();
+    updateDots();
+
+  } catch (e) {
+    clearTimeout(timeoutId);
+    console.error('Onboarding init error:', e);
+
+    if (e.name === 'AbortError') {
+      showInitError('Connection timed out — backend not responding at ' + API_BASE + '\n\nMake sure the server is running.');
+      return;
+    }
+
+    // Network/server error — try cached session
+    const { user } = getSession();
+    if (!user) {
+      showInitError('Could not connect to the server.\n\nError: ' + (e && e.message ? e.message : String(e)));
+      return;
+    }
+    if (user.onboarding_complete) {
+      window.location.href = 'dashboard.html';
+      return;
+    }
+    dismissInitOverlay();
+    updateDots();
+  }
+}
+
+// ── Navigation ────────────────────────────────────────────────
+function goNext() {
+  if (step === 1) {
+    // Welcome → step 2
+    transitionTo(2);
+    return;
+  }
+  if (step === TOTAL_STEPS) {
+    finish();
+    return;
+  }
+  transitionTo(step + 1);
+}
+
+function goBack() {
+  if (step <= 2) return;
+  transitionTo(step - 1);
+}
+
+function transitionTo(next) {
+  const prev = step;
+  getStepEl(prev).classList.remove('active');
+  getStepEl(prev).classList.add('before');
+  getStepEl(next).classList.remove('after', 'before');
+  getStepEl(next).classList.add('active');
+  step = next;
+  updateDots();
+  updateNav();
+  focusStep(next);
+}
+
+function getStepEl(n) { return document.getElementById('step-' + n); }
+
+function focusStep(n) {
+  setTimeout(() => {
+    const inputs = getStepEl(n).querySelectorAll('input');
+    if (inputs.length) inputs[0].focus();
+  }, 260);
+}
+
+function updateDots() {
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const dot = document.getElementById('dot-' + i);
+    if (!dot) continue;
+    dot.classList.remove('active', 'done');
+    if (i < step) dot.classList.add('done');
+    else if (i === step) dot.classList.add('active');
+  }
+  // Hide dots on welcome
+  document.getElementById('ob-dots').style.visibility = step === 1 ? 'hidden' : 'visible';
+}
+
+function updateNav() {
+  const nav = document.getElementById('ob-nav');
+  const back = document.getElementById('ob-back');
+  const next = document.getElementById('ob-next');
+  if (step === 1) { nav.style.display = 'none'; return; }
+  nav.style.display = 'flex';
+  back.style.display = step === 2 ? 'none' : '';
+  next.textContent = step === TOTAL_STEPS ? 'Finish →' : 'Next →';
+}
+
+// ── Step 3: term selection ────────────────────────────────────
+function selectTerm(btn, term) {
+  selectedTerm = term;
+  document.querySelectorAll('.ob-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── Step 4: tone hint ─────────────────────────────────────────
+function updateToneHint(val) {
+  const v = parseInt(val, 10);
+  let hint;
+  if (v <= 30)      hint = 'Conversational and approachable, like a knowledgeable friend.';
+  else if (v <= 60) hint = 'Balanced — professional but human.';
+  else              hint = 'Formal and precise — authoritative and expert.';
+  document.getElementById('ob-tone-hint').textContent = hint;
+}
+
+// ── Skip onboarding ───────────────────────────────────────────
+async function skipOnboarding() {
+  const { token } = getSession();
+  try {
+    await fetch(API_BASE + '/user/complete-onboarding', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    const u = JSON.parse(localStorage.getItem('bve_user') || '{}');
+    u.onboarding_complete = true;
+    localStorage.setItem('bve_user', JSON.stringify(u));
+  } catch (_) {}
+  window.location.href = 'dashboard.html';
+}
+
+// ── Finish & save ─────────────────────────────────────────────
+async function finish() {
+  // Collect data
+  obData.companyName  = document.getElementById('ob-company-name').value.trim();
+  obData.companyUsage = document.getElementById('ob-company-usage').value.trim();
+  obData.customerTerm = selectedTerm;
+  obData.tone         = parseInt(document.getElementById('ob-tone').value, 10);
+  const bannedRaw     = document.getElementById('ob-banned').value.trim();
+  obData.bannedWords  = bannedRaw ? bannedRaw.split(',').map(w => w.trim()).filter(Boolean) : [];
+
+  const nextBtn = document.getElementById('ob-next');
+  nextBtn.disabled = true;
+  nextBtn.textContent = 'Saving…';
+
+  const { token } = getSession();
+
+  try {
+    // 1. Get or create brand kit
+    let kitsRes = await fetch(API_BASE + '/brand-kit', {
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    let kits = await kitsRes.json();
+    let kit = Array.isArray(kits) ? kits[0] : null;
+
+    // 2. Build payload
+    const payload = {
+      company_name_usage: obData.companyUsage || obData.companyName,
+      customer_term: obData.customerTerm,
+      tone_formal: obData.tone,
+      banned_words: obData.bannedWords,
+    };
+
+    // 3. Save kit
+    if (kit) {
+      await fetch(API_BASE + '/brand-kit/' + kit.id, {
+        method: 'PUT',
+        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } else {
+      await fetch(API_BASE + '/brand-kit', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    // 4. Mark onboarding complete
+    await fetch(API_BASE + '/user/complete-onboarding', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token }
+    });
+    const u = JSON.parse(localStorage.getItem('bve_user') || '{}');
+    u.onboarding_complete = true;
+    localStorage.setItem('bve_user', JSON.stringify(u));
+
+    // 5. Show completion screen
+    showCompletion();
+  } catch (e) {
+    nextBtn.disabled = false;
+    nextBtn.textContent = 'Finish →';
+    console.error('Onboarding finish error:', e);
+    alert('Something went wrong saving your brand setup. Please check the backend is running and try again.\n\nError: ' + (e && e.message ? e.message : String(e)));
+  }
+}
+
+// ── Completion screen ─────────────────────────────────────────
+function showCompletion() {
+  document.querySelector('.ob-card').style.display = 'none';
+  const comp = document.getElementById('step-complete');
+  comp.style.display = 'block';
+  renderDemo();
+  animateScore(38, 94, 1500);
+}
+
+const SAMPLE_TEXT =
+  'We simply need to leverage our core synergies, circle back with stakeholders, ' +
+  'and make this happen — our cheap pricing is definitely a no-brainer.';
+
+const REPLACEMENTS = {
+  'leverage': 'use',
+  'synergies': 'strengths',
+  'synergy': 'collaboration',
+  'circle back': 'follow up',
+  'stakeholders': 'decision-makers',
+  'cheap': 'affordable',
+  'simply': '(remove)',
+  'no-brainer': 'clear choice',
+  'definitely': '(remove)',
+  'just': '(remove)',
+  'discount': 'offer',
+  'seamless': 'smooth',
+};
+
+function renderDemo() {
+  // Combine user's words with the sample's known violations
+  const userWords = obData.bannedWords.slice(0, 3);
+  const allWords = [...new Set([...userWords, 'leverage', 'synergies', 'cheap', 'circle back'])];
+
+  // Build highlighted sentence
+  let text = SAMPLE_TEXT;
+  // Sort by length descending so multi-word phrases match first
+  const sorted = allWords.slice().sort((a, b) => b.length - a.length);
+  const parts = [];
+
+  // Tokenise using regex to find matches
+  let remaining = text;
+  while (remaining.length) {
+    let matched = false;
+    for (const w of sorted) {
+      const idx = remaining.toLowerCase().indexOf(w.toLowerCase());
+      if (idx === 0) {
+        const original = remaining.slice(0, w.length);
+        const isUserWord = userWords.map(x => x.toLowerCase()).includes(w.toLowerCase());
+        const replacement = REPLACEMENTS[w.toLowerCase()] || (isUserWord ? '[rephrase]' : '');
+        parts.push({ type: 'violation', text: original, replacement, severe: isUserWord });
+        remaining = remaining.slice(w.length);
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      // Find next potential match
+      let nextIdx = remaining.length;
+      for (const w of sorted) {
+        const i = remaining.toLowerCase().indexOf(w.toLowerCase(), 1);
+        if (i !== -1 && i < nextIdx) nextIdx = i;
+      }
+      parts.push({ type: 'text', text: remaining.slice(0, nextIdx) });
+      remaining = remaining.slice(nextIdx);
+    }
+  }
+
+  const html = parts.map(p => {
+    if (p.type === 'text') return escHtml(p.text);
+    const cls = 'ob-violation' + (p.severe ? ' severe' : '');
+    const title = p.replacement ? `→ "${p.replacement}"` : '';
+    return `<span class="${cls}" title="${escHtml(title)}">${escHtml(p.text)}</span>`;
+  }).join('');
+
+  document.getElementById('ob-demo-text').innerHTML = '"' + html + '"';
+}
+
+function animateScore(from, to, duration) {
+  const el = document.getElementById('ob-score-counter');
+  const start = performance.now();
+  function frame(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; // ease in-out
+    el.textContent = Math.round(from + (to - from) * ease);
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function installExtension() {
+  // Placeholder — link to actual Chrome Web Store URL when available
+  alert('Extension coming soon — check back shortly.');
+}
+
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ── Keyboard ──────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && step >= 1 && document.getElementById('step-complete').style.display !== 'block') {
+    e.preventDefault();
+    goNext();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
